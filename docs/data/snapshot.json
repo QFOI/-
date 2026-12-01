@@ -2,11 +2,11 @@
   "metadata": {
     "as_of_date": "2026-12-01",
     "version": "2026.12.1",
-    "generated_at": "2026-12-01T21:14:47+00:00",
+    "generated_at": "2026-12-01T21:16:08+00:00",
     "table_counts": {
-      "connector_runs": 22,
+      "connector_runs": 23,
       "mops_monthly_revenue": 18,
-      "sec_facts": 32,
+      "sec_facts": 33,
       "trade_customs": 8,
       "logistics_telemetry": 12,
       "satellite_observations": 12,
@@ -1031,7 +1031,7 @@
       "summary": "物理守恒核验显示：2026 年核心木桶短板为 [CoWoS / EMIB-T 封装上限]，但 2027 年随着 CoWoS+EMIB-T 扩至 2710k 片，核心瓶颈已切换至 [HBM 比特供给上限]（海外封顶 20.94M 颗，全球合计 23.29M 颗）。",
       "metric_value": "2026: CoWoS / EMIB-T 封装上限 -> 2027: HBM 比特供给上限",
       "threshold_rule": "binding_constraint(2026) != binding_constraint(2027)",
-      "created_at": "2026-12-01T21:14:47+00:00"
+      "created_at": "2026-12-01T21:16:07+00:00"
     },
     {
       "alert_id": "MEM_NAND_2027_REVERSAL",
@@ -1042,7 +1042,7 @@
       "summary": "NAND 现货近期回调 -22.0%，2027 比特供给增速达 +27.5% （YMTC 独揽 2027 全球新增 NAND 晶圆的 64.9%），叠加中国 CSP 砍单，1Q27 合约价预计率先转跌。",
       "metric_value": "Spot -22.0% | 2027 Bit Supply +27.5%",
       "threshold_rule": "spot_drop <= -15% AND bit_supply_2027 >= 25%",
-      "created_at": "2026-12-01T21:14:47+00:00"
+      "created_at": "2026-12-01T21:16:07+00:00"
     },
     {
       "alert_id": "GEO_GALLIUM_GERMANIUM_WINDOW",
@@ -1053,7 +1053,7 @@
       "summary": "中国商务部两用物项临时暂停窗口（2026-11-28 至 2027-01-27）正在倒计时。中国掌控 99% 原生镓供给，若 2027-01-27 后未续期，GaAs/GaN 射频功率与光通信激光器供应链将再受冲击。",
       "metric_value": "57 days left (ends 2027-01-27)",
       "threshold_rule": "0 <= days_remaining <= 65",
-      "created_at": "2026-12-01T21:14:47+00:00"
+      "created_at": "2026-12-01T21:16:07+00:00"
     },
     {
       "alert_id": "LOGISTICS_CHOKEPOINT_STRESS",
@@ -1064,7 +1064,7 @@
       "summary": "检测到 3 个半导体核心运输节点处于 CRITICAL 级负荷（ICN, TPE, bab_el_mandeb）：TPE/ICN 赴美全货机满载推高 Drewry 空运至 $4.47/kg（亚欧 +15%），红海绕行与霍尔木兹液氦溢价仍存。",
       "metric_value": "3 CRITICAL hubs (ICN, TPE, bab_el_mandeb)",
       "threshold_rule": "any(hub.congestion_level == 'CRITICAL')",
-      "created_at": "2026-12-01T21:14:47+00:00"
+      "created_at": "2026-12-01T21:16:07+00:00"
     },
     {
       "alert_id": "MEM_DRAM_CROWDING_OUT",
@@ -1075,7 +1075,7 @@
       "summary": "HBM 占用三大原厂 DRAM 晶圆由 23% 升至 30%，导致非 HBM 通用 DRAM 晶圆净变动 -2.4%，直接引发 2026 手机（-14.0%）与 PC（-13.5%）需求破坏。",
       "metric_value": "Big3 Conv DRAM WPM YoY -2.4%",
       "threshold_rule": "big3_conventional_dram_wpm_yoy < 0%",
-      "created_at": "2026-12-01T21:14:47+00:00"
+      "created_at": "2026-12-01T21:16:07+00:00"
     },
     {
       "alert_id": "MOPS_ODM_FOUNDRY_SPREAD",
@@ -1086,7 +1086,7 @@
       "summary": "台湾五大 AI 服务器 ODM 最新月营收平均同比 +97.0%，高于 TSMC 单月同比 +59.7% （剪刀差 +37.3 pct），印证整机柜（GB300/VR200）高单价交付正加速变现，需持续跟踪存货周转。",
       "metric_value": "ODM Avg +97.0% vs TSMC +59.7%",
       "threshold_rule": "|odm_avg_yoy - tsmc_yoy| >= 25 pct",
-      "created_at": "2026-12-01T21:14:47+00:00"
+      "created_at": "2026-12-01T21:16:07+00:00"
     }
   ],
   "connector_runs": [
@@ -1157,7 +1157,7 @@
       "fetched_at": "2026-12-01T21:14:34+00:00"
     },
     {
-      "run_id": "105a0eb1c73c",
+      "run_id": "d5ff05352902",
       "connector_name": "sec_edgar",
       "dimension": 7,
       "compliance_tier": "S",
@@ -1165,7 +1165,7 @@
       "status": "ok",
       "records_ingested": 32,
       "message": "Live ingestion succeeded (32 records)",
-      "fetched_at": "2026-12-01T21:14:34+00:00"
+      "fetched_at": "2026-12-01T21:16:01+00:00"
     },
     {
       "run_id": "4c7b7fdac9cb",
@@ -1449,7 +1449,7 @@
       "value": 1988.0,
       "unit": "USD_M",
       "source_mode": "live",
-      "fetched_at": "2026-12-01T21:14:34+00:00"
+      "fetched_at": "2026-12-01T21:16:01+00:00"
     },
     {
       "cik": "0000006951",
@@ -1462,7 +1462,7 @@
       "value": 6564.0,
       "unit": "USD_M",
       "source_mode": "live",
-      "fetched_at": "2026-12-01T21:14:34+00:00"
+      "fetched_at": "2026-12-01T21:16:01+00:00"
     },
     {
       "cik": "0000006951",
@@ -1475,7 +1475,7 @@
       "value": 9115.0,
       "unit": "USD_M",
       "source_mode": "live",
-      "fetched_at": "2026-12-01T21:14:34+00:00"
+      "fetched_at": "2026-12-01T21:16:01+00:00"
     },
     {
       "cik": "0000002488",
@@ -1488,7 +1488,7 @@
       "value": 1845.0,
       "unit": "USD_M",
       "source_mode": "live",
-      "fetched_at": "2026-12-01T21:14:34+00:00"
+      "fetched_at": "2026-12-01T21:16:01+00:00"
     },
     {
       "cik": "0000002488",
@@ -1501,7 +1501,7 @@
       "value": 11463.0,
       "unit": "USD_M",
       "source_mode": "live",
-      "fetched_at": "2026-12-01T21:14:34+00:00"
+      "fetched_at": "2026-12-01T21:16:01+00:00"
     },
     {
       "cik": "0000002488",
@@ -1514,7 +1514,7 @@
       "value": 13377.0,
       "unit": "USD_M",
       "source_mode": "live",
-      "fetched_at": "2026-12-01T21:14:34+00:00"
+      "fetched_at": "2026-12-01T21:16:01+00:00"
     },
     {
       "cik": "0001047127",
@@ -1527,7 +1527,7 @@
       "value": 1236.81,
       "unit": "USD_M",
       "source_mode": "live",
-      "fetched_at": "2026-12-01T21:14:34+00:00"
+      "fetched_at": "2026-12-01T21:16:01+00:00"
     },
     {
       "cik": "0001047127",
@@ -1540,7 +1540,7 @@
       "value": 603.79,
       "unit": "USD_M",
       "source_mode": "live",
-      "fetched_at": "2026-12-01T21:14:34+00:00"
+      "fetched_at": "2026-12-01T21:16:01+00:00"
     },
     {
       "cik": "0001047127",
@@ -1553,7 +1553,7 @@
       "value": 1990.56,
       "unit": "USD_M",
       "source_mode": "live",
-      "fetched_at": "2026-12-01T21:14:34+00:00"
+      "fetched_at": "2026-12-01T21:16:01+00:00"
     },
     {
       "cik": "0001730168",
@@ -1566,7 +1566,7 @@
       "value": 1013.0,
       "unit": "USD_M",
       "source_mode": "live",
-      "fetched_at": "2026-12-01T21:14:34+00:00"
+      "fetched_at": "2026-12-01T21:16:01+00:00"
     },
     {
       "cik": "0001730168",
@@ -1579,7 +1579,7 @@
       "value": 4523.0,
       "unit": "USD_M",
       "source_mode": "live",
-      "fetched_at": "2026-12-01T21:14:34+00:00"
+      "fetched_at": "2026-12-01T21:16:01+00:00"
     },
     {
       "cik": "0001730168",
@@ -1592,7 +1592,7 @@
       "value": 29591.0,
       "unit": "USD_M",
       "source_mode": "live",
-      "fetched_at": "2026-12-01T21:14:34+00:00"
+      "fetched_at": "2026-12-01T21:16:01+00:00"
     },
     {
       "cik": "0000050863",
@@ -1605,7 +1605,7 @@
       "value": 10216.0,
       "unit": "USD_M",
       "source_mode": "live",
-      "fetched_at": "2026-12-01T21:14:34+00:00"
+      "fetched_at": "2026-12-01T21:16:01+00:00"
     },
     {
       "cik": "0000050863",
@@ -1618,7 +1618,7 @@
       "value": 13068.0,
       "unit": "USD_M",
       "source_mode": "live",
-      "fetched_at": "2026-12-01T21:14:34+00:00"
+      "fetched_at": "2026-12-01T21:16:01+00:00"
     },
     {
       "cik": "0000050863",
@@ -1631,7 +1631,7 @@
       "value": 16513.0,
       "unit": "USD_M",
       "source_mode": "live",
-      "fetched_at": "2026-12-01T21:14:34+00:00"
+      "fetched_at": "2026-12-01T21:16:01+00:00"
     },
     {
       "cik": "0000319201",
@@ -1644,7 +1644,7 @@
       "value": 194.76,
       "unit": "USD_M",
       "source_mode": "live",
-      "fetched_at": "2026-12-01T21:14:34+00:00"
+      "fetched_at": "2026-12-01T21:16:01+00:00"
     },
     {
       "cik": "0000319201",
@@ -1657,7 +1657,7 @@
       "value": 4090.43,
       "unit": "USD_M",
       "source_mode": "live",
-      "fetched_at": "2026-12-01T21:14:34+00:00"
+      "fetched_at": "2026-12-01T21:16:01+00:00"
     },
     {
       "cik": "0000319201",
@@ -1670,7 +1670,7 @@
       "value": 4136.02,
       "unit": "USD_M",
       "source_mode": "live",
-      "fetched_at": "2026-12-01T21:14:34+00:00"
+      "fetched_at": "2026-12-01T21:16:01+00:00"
     },
     {
       "cik": "0000707549",
@@ -1683,7 +1683,7 @@
       "value": 4550.54,
       "unit": "USD_M",
       "source_mode": "live",
-      "fetched_at": "2026-12-01T21:14:34+00:00"
+      "fetched_at": "2026-12-01T21:16:01+00:00"
     },
     {
       "cik": "0000707549",
@@ -1696,7 +1696,7 @@
       "value": 8219.42,
       "unit": "USD_M",
       "source_mode": "live",
-      "fetched_at": "2026-12-01T21:14:34+00:00"
+      "fetched_at": "2026-12-01T21:16:01+00:00"
     },
     {
       "cik": "0000723125",
@@ -1709,7 +1709,7 @@
       "value": 30712.0,
       "unit": "USD_M",
       "source_mode": "live",
-      "fetched_at": "2026-12-01T21:14:34+00:00"
+      "fetched_at": "2026-12-01T21:16:01+00:00"
     },
     {
       "cik": "0000723125",
@@ -1722,7 +1722,7 @@
       "value": 10372.0,
       "unit": "USD_M",
       "source_mode": "live",
-      "fetched_at": "2026-12-01T21:14:34+00:00"
+      "fetched_at": "2026-12-01T21:16:01+00:00"
     },
     {
       "cik": "0000723125",
@@ -1735,7 +1735,7 @@
       "value": 133188.0,
       "unit": "USD_M",
       "source_mode": "live",
-      "fetched_at": "2026-12-01T21:14:34+00:00"
+      "fetched_at": "2026-12-01T21:16:01+00:00"
     },
     {
       "cik": "0001045810",
@@ -1748,7 +1748,7 @@
       "value": 372.0,
       "unit": "USD_M",
       "source_mode": "live",
-      "fetched_at": "2026-12-01T21:14:34+00:00"
+      "fetched_at": "2026-12-01T21:16:01+00:00"
     },
     {
       "cik": "0001045810",
@@ -1761,7 +1761,7 @@
       "value": 31575.0,
       "unit": "USD_M",
       "source_mode": "live",
-      "fetched_at": "2026-12-01T21:14:34+00:00"
+      "fetched_at": "2026-12-01T21:16:01+00:00"
     },
     {
       "cik": "0001045810",
@@ -1769,12 +1769,12 @@
       "company_name": "NVIDIA",
       "role": "ai_accelerator",
       "metric": "revenue_usd_m",
-      "period_end": "2022-01-30",
-      "fiscal_period": "FY2022",
-      "value": 26914.0,
+      "period_end": "2026-07-26",
+      "fiscal_period": "Q22027",
+      "value": 96221.0,
       "unit": "USD_M",
       "source_mode": "live",
-      "fetched_at": "2026-12-01T21:14:34+00:00"
+      "fetched_at": "2026-12-01T21:16:01+00:00"
     },
     {
       "cik": "0001046179",
@@ -1787,7 +1787,7 @@
       "value": 29155.4,
       "unit": "USD_M",
       "source_mode": "live",
-      "fetched_at": "2026-12-01T21:14:34+00:00"
+      "fetched_at": "2026-12-01T21:16:01+00:00"
     },
     {
       "cik": "0001046179",
@@ -1800,7 +1800,7 @@
       "value": 8779.2,
       "unit": "USD_M",
       "source_mode": "live",
-      "fetched_at": "2026-12-01T21:14:34+00:00"
+      "fetched_at": "2026-12-01T21:16:01+00:00"
     },
     {
       "cik": "0001046179",
@@ -1813,7 +1813,7 @@
       "value": 88268.0,
       "unit": "USD_M",
       "source_mode": "live",
-      "fetched_at": "2026-12-01T21:14:34+00:00"
+      "fetched_at": "2026-12-01T21:16:01+00:00"
     },
     {
       "cik": "0000097476",
@@ -1826,7 +1826,7 @@
       "value": 1653.0,
       "unit": "USD_M",
       "source_mode": "live",
-      "fetched_at": "2026-12-01T21:14:34+00:00"
+      "fetched_at": "2026-12-01T21:16:01+00:00"
     },
     {
       "cik": "0000097476",
@@ -1839,7 +1839,7 @@
       "value": 4672.0,
       "unit": "USD_M",
       "source_mode": "live",
-      "fetched_at": "2026-12-01T21:14:34+00:00"
+      "fetched_at": "2026-12-01T21:16:01+00:00"
     },
     {
       "cik": "0000097476",
@@ -1852,7 +1852,7 @@
       "value": 6055.0,
       "unit": "USD_M",
       "source_mode": "live",
-      "fetched_at": "2026-12-01T21:14:34+00:00"
+      "fetched_at": "2026-12-01T21:16:01+00:00"
     }
   ],
   "trade_customs": [

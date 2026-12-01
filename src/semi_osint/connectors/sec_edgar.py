@@ -19,6 +19,7 @@ METRIC_TAG_CANDIDATES: dict[str, list[tuple[str, str]]] = {
     ],
     "capex_usd_m": [
         ("us-gaap", "PaymentsToAcquirePropertyPlantAndEquipment"),
+        ("us-gaap", "PaymentsToAcquirePropertyPlantAndEquipmentAndIntangibleAssets"),
         ("ifrs-full", "PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities"),
     ],
     "inventory_usd_m": [
@@ -41,25 +42,26 @@ def parse_sec_companyfacts(
     out: list[dict[str, Any]] = []
 
     for metric, candidates in METRIC_TAG_CANDIDATES.items():
-        latest_entry: dict[str, Any] | None = None
+        all_valid: list[dict[str, Any]] = []
         for taxonomy, tag in candidates:
             tag_obj = facts.get(taxonomy, {}).get(tag)
             if not tag_obj:
                 continue
             units = tag_obj.get("units", {})
             usd_rows = units.get("USD") or []
-            valid = [
+            all_valid.extend(
                 r
                 for r in usd_rows
                 if r.get("form") in {"10-Q", "10-K", "20-F", "6-K"}
                 and r.get("end")
                 and r.get("val") is not None
-            ]
-            if not valid:
-                continue
-            valid.sort(key=lambda r: (str(r.get("end", "")), str(r.get("filed", ""))))
-            latest_entry = valid[-1]
-            break
+            )
+
+        if all_valid:
+            all_valid.sort(key=lambda r: (str(r.get("end", "")), str(r.get("filed", ""))))
+            latest_entry = all_valid[-1]
+        else:
+            latest_entry = None
 
         if latest_entry:
             fp = str(latest_entry.get("fp") or "FY")
