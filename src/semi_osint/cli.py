@@ -15,13 +15,14 @@ import typer
 from rich.console import Console
 from rich.table import Table
 
-from semi_osint.config import Settings, load_baselines, load_watchlist
+from semi_osint.config import Settings, load_baselines, load_llm_chips, load_watchlist
 from semi_osint.connectors import CONNECTOR_REGISTRY, ConnectorResult, RunMode
 from semi_osint.dashboard.builder import build_dashboard_snapshot
 from semi_osint.http_client import RateLimitedHttpClient
 from semi_osint.models.alerts import AlertItem, evaluate_alerts, render_markdown_brief
 from semi_osint.models.china_ecosystem import compute_china_ecosystem
 from semi_osint.models.conservation import compute_full_conservation_snapshot
+from semi_osint.models.llm_compute import compute_llm_chip_tracker
 from semi_osint.models.memory_divergence import compute_memory_divergence
 from semi_osint.storage.db import SemiOsintDB
 
@@ -141,16 +142,19 @@ def reconcile(
     db_path: str | None = typer.Option(None, "--db", help="Override SQLite database path"),
 ) -> None:
     """Run 4-way physical conservation, memory divergence, and China ecosystem models."""
-    _, db, _, baselines = _init_runtime(db_path)
+    settings, db, _, baselines = _init_runtime(db_path)
+    llm_cfg = load_llm_chips(root=settings.root_dir)
     conservation = compute_full_conservation_snapshot(baselines)
     memory_div = compute_memory_divergence(baselines)
     china_eco = compute_china_ecosystem(baselines)
+    llm_compute = compute_llm_chip_tracker(llm_cfg)
 
     run_id = uuid.uuid4().hex[:12]
     payload = {
         "conservation": conservation,
         "memory_divergence": memory_div,
         "china_ecosystem": china_eco,
+        "llm_compute": llm_compute,
     }
     db.save_reconciliation(
         run_id=run_id,
@@ -163,6 +167,8 @@ def reconcile(
     ai26 = conservation["ai_reconciliation"]["y2026"]
     ai27 = conservation["ai_reconciliation"]["y2027"]
     units = conservation["unit_ledger"]["totals"]
+    llm26 = llm_compute["rollups"]["y2026"]
+    llm27 = llm_compute["rollups"]["y2027"]
 
     table = Table(title=f"Physical Conservation Reconciliation (run={run_id}, as_of={conservation['as_of_date']})")
     table.add_column("Domain", style="cyan")
@@ -193,6 +199,12 @@ def reconcile(
         f"{ai26['global_effective_accel_m']}M ({ai26['binding_constraint']})",
         f"{ai27['global_effective_accel_m']}M ({ai27['binding_constraint']})",
         "Bottleneck shifts CoWoS -> HBM4 / ABF",
+    )
+    table.add_row(
+        "LLM Train vs Inference",
+        f"Infer {llm26['inference_unit_share_pct']}% ({llm26['silicon_power_gw_total']} GW)",
+        f"Infer {llm27['inference_unit_share_pct']}% ({llm27['silicon_power_gw_total']} GW)",
+        f"20 SKUs | Custom ASIC {llm27['custom_asic_share_of_overseas_hbm_pct']}% of overseas HBM",
     )
     table.add_row(
         "Memory Divergence",

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Semi-OSINT | LLM 训练与推理芯片专项追踪终端 (2025–2027E)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="brand-mark" aria-hidden="true">AI</div>
+      <div>
+        <h1 class="brand-title">LLM 训练与推理芯片专项统计追踪终端</h1>
+        <p class="brand-sub">20 款旗舰 SKU 物理台账 · 训练(Prefill) vs 推理(Decode) 架构分裂 · HBM4/SRAM/GDDR7 供需守恒</p>
+      </div>
+    </div>
+    <div class="topbar-meta">
+      <div class="meta-chip">
+        <span class="meta-label">数据基准日</span>
+        <span id="llm-as-of" class="meta-val mono">—</span>
+      </div>
+      <div class="meta-chip">
+        <span class="meta-label">追踪 SKU</span>
+        <span id="llm-sku-count" class="meta-val mono">—</span>
+      </div>
+      <div class="meta-chip">
+        <span class="meta-label">HBM 守恒校核</span>
+        <span id="llm-reconcile-status" class="meta-val mono">—</span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabbar" aria-label="页面导航">
+    <a class="tab-btn" style="text-decoration:none" href="index.html">
+      <span class="tab-num">←</span> 返回全产业链总控台
+    </a>
+    <a class="tab-btn tab-page-link active" href="llm-chips.html">
+      <span class="tab-num">LLM</span> 训练与推理芯片专项追踪 (2025–2027E)
+    </a>
+  </nav>
+
+  <main class="workspace" style="display:flex;flex-direction:column;gap:18px;">
+    <!-- Top 4 KPIs -->
+    <div id="llm-kpis" class="kpi-grid"></div>
+
+    <!-- Row 1: Training vs Inference Split + Architecture Family Crossover -->
+    <div class="grid-2">
+      <article class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>全球 LLM 算力“训推结构大迁移” (2025 → 2027E)</h2>
+            <p class="panel-desc">按工作负载拆分：预训练/RL后训练 vs 在线推理 (Prefill + Reasoning Decode)</p>
+          </div>
+          <div class="segmented" role="group" aria-label="切换统计维度">
+            <button class="seg-btn active split-metric-btn" type="button" data-metric="units">颗数 (M)</button>
+            <button class="seg-btn split-metric-btn" type="button" data-metric="fp4">FP4 算力</button>
+            <button class="seg-btn split-metric-btn" type="button" data-metric="hbm">HBM 消耗</button>
+            <button class="seg-btn split-metric-btn" type="button" data-metric="power">芯片功耗</button>
+          </div>
+        </div>
+        <div id="chart-train-infer-split" class="chart-box"></div>
+        <div id="split-footnote" class="panel-desc"></div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>通用 GPU vs 云厂自研 ASIC vs 国产芯片 vs 非 HBM 推理</h2>
+            <p class="panel-desc">2027E 推理去 GPU 化加速：云厂定制 ASIC 占海外 HBM 颗数升至 41%+，但 NVIDIA 仍稳居营收大头</p>
+          </div>
+          <div class="segmented" role="group" aria-label="切换颗粒与营收">
+            <button class="seg-btn active fam-mode-btn" type="button" data-mode="units">出货颗数 (M)</button>
+            <button class="seg-btn fam-mode-btn" type="button" data-mode="rev">芯片营收 ($B)</button>
+          </div>
+        </div>
+        <div id="chart-family-mix" class="chart-box"></div>
+        <div id="family-mini-strip" class="mini-kpi-strip"></div>
+      </article>
+    </div>
+
+    <!-- Row 2: Interactive Prefill/Training vs Decode Physics Frontier -->
+    <article class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>LLM 芯片物理性能前沿图：显存带宽 (Decode 瓶颈) vs FP4 算力 (Training/Prefill)</h2>
+          <p class="panel-desc">气泡面积代表当年预计出货量；点击任意气泡查看完整制程、封装、机柜与客户明细（纯 SRAM 晶圆级芯片单列右侧说明）</p>
+        </div>
+        <div class="controls-inline">
+          <div class="segmented" role="group" aria-label="切换气泡年份">
+            <button class="seg-btn frontier-yr-btn" type="button" data-yr="2026">2026E 出货</button>
+            <button class="seg-btn active frontier-yr-btn" type="button" data-yr="2027">2027E 出货</button>
+          </div>
+        </div>
+      </div>
+      <div class="frontier-layout">
+        <div>
+          <div id="chart-frontier" class="chart-box"></div>
+          <div id="non-hbm-callouts" class="mini-kpi-strip"></div>
+        </div>
+        <aside id="sku-inspector" class="inspector-box"></aside>
+      </div>
+    </article>
+
+    <!-- Row 3: Interactive LLM Serving / Cluster Sizing Calculator -->
+    <article class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>大模型推理集群物理需求换算沙盘（按日 Token 吞吐量推算所需芯片数与机房功耗）</h2>
+          <p class="panel-desc">基于显存容量（权重 + KV-Cache）与 Decode 带宽双约束，实时横向对比主流推理/训推旗舰芯片</p>
+        </div>
+        <span class="tag tag-cyan">Decode 物理反推</span>
+      </div>
+      <div class="calc-grid">
+        <div class="slider-list">
+          <div class="slider-item">
+            <div class="slider-head">
+              <span class="slider-name">目标大模型架构</span>
+            </div>
+            <select id="calc-model" class="select-input" style="width:100%" aria-label="目标大模型"></select>
+            <div id="calc-model-hint" class="slider-hint"></div>
+          </div>
+          <div class="slider-item">
+            <div class="slider-head">
+              <span class="slider-name">平台日均输出 Token 量</span>
+              <span id="calc-tok-val" class="slider-val">100B tok/day</span>
+            </div>
+            <input id="calc-tok" type="range" min="10" max="500" step="10" value="100" />
+            <div class="slider-hint">相当于大型头部模型 API 或企业级 Agent 推理平台吞吐</div>
+          </div>
+          <div class="slider-item">
+            <div class="slider-head">
+              <span class="slider-name">平均上下文长度 (KV-Cache 压力)</span>
+              <span id="calc-ctx-val" class="slider-val">16k tokens</span>
+            </div>
+            <input id="calc-ctx" type="range" min="4" max="128" step="4" value="16" />
+            <div class="slider-hint">长文本推理 (Coding/Reasoning) 显著放大显存容量需求</div>
+          </div>
+          <div class="slider-item">
+            <div class="slider-head">
+              <span class="slider-name">系统平均有效利用率 (MFU/MBU)</span>
+              <span id="calc-util-val" class="slider-val">35%</span>
+            </div>
+            <input id="calc-util" type="range" min="15" max="60" step="5" value="35" />
+            <div class="slider-hint">考虑波峰波谷、KV-Cache 碎片与通信开销后的实际带宽利用率</div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>候选芯片方案</th>
+                <th>显存规格</th>
+                <th class="num">估算所需芯片数</th>
+                <th class="num">总显存容量 (TB)</th>
+                <th class="num">芯片总功耗 (MW)</th>
+                <th class="num">估算芯片采购额 ($M)</th>
+                <th>核心瓶颈特征</th>
+              </tr>
+            </thead>
+            <tbody id="calc-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </article>
+
+    <!-- Row 4: Full 20-SKU Master Ledger -->
+    <article class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>全球 20 款 LLM 训练与推理芯片全量追踪总账（2025–2027E）</h2>
+          <p class="panel-desc">HBM 芯片合计严格对齐四向物理守恒总账（26E 15.59M / 27E 23.29M）；非 HBM 专用推理芯片独立分列不重复计入 HBM 封顶</p>
+        </div>
+        <div class="controls-inline">
+          <input id="llm-search" type="search" class="text-input" placeholder="搜索厂商/型号/客户/制程..." />
+          <button id="llm-export-csv" class="btn-secondary" type="button">导出 20-SKU CSV</button>
+        </div>
+      </div>
+      <div class="pill-bar" id="llm-role-pills">
+        <button class="pill-btn active" type="button" data-filter="ALL">全部 20 款 SKU</button>
+        <button class="pill-btn" type="button" data-filter="training">训练主力 / 训推一体</button>
+        <button class="pill-btn" type="button" data-filter="inference_pure">纯推理 / 推理主导 (≥70%)</button>
+        <button class="pill-btn" type="button" data-filter="hyperscaler_asic">云厂自研 ASIC</button>
+        <button class="pill-btn" type="button" data-filter="china_domestic">中国本土生态</button>
+        <button class="pill-btn" type="button" data-filter="specialized_non_hbm">非 HBM 绕开瓶颈</button>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table" id="llm-sku-table">
+          <thead>
+            <tr>
+              <th>厂商 / 型号</th>
+              <th>训/推定位</th>
+              <th>制程 · 封装</th>
+              <th class="num sortable" data-sort="memory_gb">显存容量</th>
+              <th class="num sortable" data-sort="bandwidth_tb_s">带宽 (TB/s)</th>
+              <th class="num sortable" data-sort="fp4_pflops">FP4 (PF)</th>
+              <th class="num sortable" data-sort="tdp_w">TDP (W)</th>
+              <th class="num sortable" data-sort="shipments_2026_k">26E (千颗)</th>
+              <th class="num sortable" data-sort="shipments_2027_k">27E (千颗)</th>
+              <th class="num sortable" data-sort="rev_2027_usd_b">27E 营收 ($B)</th>
+              <th>核心客户与供给追踪</th>
+            </tr>
+          </thead>
+          <tbody id="llm-sku-tbody"></tbody>
+        </table>
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <span>SEMI-OSINT LLM Training &amp; Inference Silicon Tracker · 1:1 Reconciled with Global HBM/CoWoS Conservation Engine</span>
+    <span><a href="index.html" style="color:var(--accent-blue);text-decoration:none">← 返回全产业链 4 视图总控台</a></span>
+  </footer>
+
+  <script src="data/snapshot.js"></script>
+  <script src="llm-chips.js"></script>
+</body>
+</html>

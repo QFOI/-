@@ -107,9 +107,12 @@ uv run semi-osint serve --port 8080
 
 ---
 
-## GitHub Actions 自动同步与 GitHub Pages 部署
+## 在线看板与 GitHub Pages 自动部署
 
-1. 在仓库 **Settings → Pages** 中将 Source 设为 **Deploy from a branch** → 分支 `main`，目录 `/docs`。
+- **全产业链 4 视图总控台**：<https://qfoi.github.io/-/>
+- **LLM 训练与推理芯片专项追踪页**：<https://qfoi.github.io/-/llm-chips.html>（20 款旗舰 SKU 训推拆分、物理前沿图、大模型推理集群换算器与全量台账）
+
+1. 仓库已启用 GitHub Pages（`main` 分支 `/docs` 目录）。
 2. （可选）在 **Settings → Secrets and variables → Actions** 配置 `SEC_USER_AGENT`、`AISSTREAM_API_KEY`、`FRED_API_KEY`、`SEMI_ALERT_WEBHOOK_URL` 等 Secret。
 3. `.github/workflows/osint-sync.yml` 将于每日 UTC 06:00 及每月 11 日 UTC 08:00（台湾 MOPS 财报截止次日）自动同步并更新 `docs/data/` 与 `data/reports/latest_brief.md`。
 
@@ -120,5 +123,5 @@ uv run semi-osint serve --port 8080
 ```bash
 uv run ruff check src tests
 uv run pytest -v
-node --check docs/app.js
+node --check docs/app.js && node --check docs/llm-chips.js
 ```

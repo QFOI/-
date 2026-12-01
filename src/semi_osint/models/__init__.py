@@ -8,6 +8,7 @@ from .conservation import (
     compute_full_conservation_snapshot,
     compute_silicon_conservation,
 )
+from .llm_compute import compute_llm_chip_tracker
 from .memory_divergence import compute_memory_divergence
 
 __all__ = [
@@ -16,6 +17,7 @@ __all__ = [
     "compute_ai_bottleneck_reconciliation",
     "compute_china_ecosystem",
     "compute_full_conservation_snapshot",
+    "compute_llm_chip_tracker",
     "compute_memory_divergence",
     "compute_silicon_conservation",
     "evaluate_alerts",

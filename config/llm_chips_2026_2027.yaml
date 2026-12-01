@@ -1,0 +1,550 @@
+# ==============================================================================
+# Verified 2026-12-01 LLM Training vs. Inference Chip SKU Ledger (2025-2027E)
+# Reconciles 1:1 with baselines_2026_2027.yaml HBM AI accelerator physical caps:
+#   - Overseas HBM-bearing accelerators: 2026E 14.14M -> 2027E 20.94M
+#   - China domestic accelerators:       2026E  1.45M -> 2027E  2.35M
+#   - Non-HBM specialized inference silicon (SRAM / GDDR7 / Wafer-Scale) tracked
+#     separately so HBM4/CoWoS-L conservation constraints are never double-counted.
+# Sources: NVIDIA GTC/CES 2026, Microsoft Maia 200 (Jan 2026), OpenAI/Broadcom
+#          Jalapeno (Jun 2026), Meta MTIA Roadmap (Mar 2026), AWS Trainium3,
+#          Google TPU v7/v8t/v8i Supply Chain (Nov 2026), AMD Helios MI450,
+#          Huawei Ascend 910C/950, Cerebras Hot Chips 2026, Groq 3 LPX.
+# ==============================================================================
+
+metadata:
+  as_of_date: "2026-12-01"
+  version: "2026.12.1-llm"
+  reconciliation_targets_m:
+    overseas_hbm_2026_m: 14.14
+    overseas_hbm_2027_m: 20.94
+    china_domestic_2026_m: 1.45
+    china_domestic_2027_m: 2.35
+
+workload_benchmarks:
+  # Canonical LLM serving physics for the interactive Token & Cluster Calculator
+  - id: "dense_70b"
+    name: "Llama-3/4 70B Dense (FP8)"
+    active_params_b: 70.0
+    total_params_b: 70.0
+    bytes_per_param: 1.0
+    kv_cache_mb_per_1k_tok: 320.0
+    flops_per_token_g: 140.0
+  - id: "moe_671b"
+    name: "DeepSeek-V3/R1 671B MoE (FP8/FP4)"
+    active_params_b: 37.0
+    total_params_b: 671.0
+    bytes_per_param: 0.75
+    kv_cache_mb_per_1k_tok: 70.0
+    flops_per_token_g: 74.0
+  - id: "frontier_1p5t"
+    name: "Frontier 1.5T Reasoning MoE (NVFP4)"
+    active_params_b: 120.0
+    total_params_b: 1500.0
+    bytes_per_param: 0.55
+    kv_cache_mb_per_1k_tok: 140.0
+    flops_per_token_g: 240.0
+
+skus:
+  # ---------------------- MERCHANT GPUs (HBM-BEARING) ----------------------
+  - sku_id: "nvda_b200_gb200"
+    vendor: "NVIDIA"
+    model: "Blackwell B200 / GB200"
+    family: "merchant_gpu"
+    region: "Overseas"
+    workload_role: "hybrid_train_infer"
+    training_share_pct: 55.0
+    inference_share_pct: 45.0
+    foundry_node: "TSMC 4NP"
+    packaging: "CoWoS-L"
+    uses_hbm: true
+    memory_type: "HBM3E"
+    memory_gb: 192
+    bandwidth_tb_s: 8.0
+    fp8_pflops: 5.0
+    fp4_pflops: 10.0
+    tdp_w: 1200
+    est_asp_usd_k: 34.0
+    rack_system: "GB200 NVL72 (120kW)"
+    shipments_2025_k: 2850.0
+    shipments_2026_k: 3200.0
+    shipments_2027_k: 850.0
+    key_customers: "MSFT, Meta, xAI, OCI, AWS, Google"
+    bottleneck_note: "2026主力出货，2027逐步让位于GB300与Rubin VR200"
+
+  - sku_id: "nvda_b300_gb300"
+    vendor: "NVIDIA"
+    model: "Blackwell Ultra B300 / GB300"
+    family: "merchant_gpu"
+    region: "Overseas"
+    workload_role: "hybrid_train_infer"
+    training_share_pct: 35.0
+    inference_share_pct: 65.0
+    foundry_node: "TSMC 4NP"
+    packaging: "CoWoS-L"
+    uses_hbm: true
+    memory_type: "HBM3E 12-Hi"
+    memory_gb: 288
+    bandwidth_tb_s: 8.0
+    fp8_pflops: 7.5
+    fp4_pflops: 15.0
+    tdp_w: 1400
+    est_asp_usd_k: 41.0
+    rack_system: "GB300 NVL72 (140kW)"
+    shipments_2025_k: 350.0
+    shipments_2026_k: 3650.0
+    shipments_2027_k: 3400.0
+    key_customers: "OpenAI/Azure, CoreWeave, Meta, xAI"
+    bottleneck_note: "288GB大容量HBM3E主攻长上下文推理与RL后训练"
+
+  - sku_id: "nvda_vr200_rubin"
+    vendor: "NVIDIA"
+    model: "Vera Rubin VR200 (R200)"
+    family: "merchant_gpu"
+    region: "Overseas"
+    workload_role: "hybrid_train_infer"
+    training_share_pct: 32.0
+    inference_share_pct: 68.0
+    foundry_node: "TSMC N3P"
+    packaging: "CoWoS-L"
+    uses_hbm: true
+    memory_type: "HBM4"
+    memory_gb: 288
+    bandwidth_tb_s: 22.0
+    fp8_pflops: 25.0
+    fp4_pflops: 50.0
+    tdp_w: 1850
+    est_asp_usd_k: 52.0
+    rack_system: "VR200 NVL72 (220-260kW, NVLink 6)"
+    shipments_2025_k: 0.0
+    shipments_2026_k: 450.0
+    shipments_2027_k: 5950.0
+    key_customers: "AWS, Azure, GCP, OCI, CoreWeave, xAI"
+    bottleneck_note: "22 TB/s HBM4 带宽 (2.75x B300) 与 7x ATE 测试时长受限于 HBM4/载板"
+
+  - sku_id: "nvda_h200_tail"
+    vendor: "NVIDIA"
+    model: "Hopper H200 / H100 Tail"
+    family: "merchant_gpu"
+    region: "Overseas"
+    workload_role: "hybrid_train_infer"
+    training_share_pct: 55.0
+    inference_share_pct: 45.0
+    foundry_node: "TSMC 4N"
+    packaging: "CoWoS-S"
+    uses_hbm: true
+    memory_type: "HBM3E"
+    memory_gb: 141
+    bandwidth_tb_s: 4.8
+    fp8_pflops: 2.0
+    fp4_pflops: 2.0
+    tdp_w: 700
+    est_asp_usd_k: 26.0
+    rack_system: "HGX H200 8-GPU"
+    shipments_2025_k: 2400.0
+    shipments_2026_k: 420.0
+    shipments_2027_k: 80.0
+    key_customers: "Enterprise & Sovereign Clouds"
+    bottleneck_note: "2025训练主力生命周期尾单，2026-2027转向存量集群与低成本推理"
+
+  - sku_id: "amd_mi355x"
+    vendor: "AMD"
+    model: "Instinct MI350X / MI355X"
+    family: "merchant_gpu"
+    region: "Overseas"
+    workload_role: "inference_decode"
+    training_share_pct: 30.0
+    inference_share_pct: 70.0
+    foundry_node: "TSMC N3P"
+    packaging: "SoIC + CoWoS-S/L"
+    uses_hbm: true
+    memory_type: "HBM3E"
+    memory_gb: 288
+    bandwidth_tb_s: 8.0
+    fp8_pflops: 10.0
+    fp4_pflops: 20.0
+    tdp_w: 1200
+    est_asp_usd_k: 22.0
+    rack_system: "8x MI355X Liquid-Cooled"
+    shipments_2025_k: 380.0
+    shipments_2026_k: 950.0
+    shipments_2027_k: 620.0
+    key_customers: "Meta, Microsoft, Oracle, OpenAI"
+    bottleneck_note: "高性价比288GB推理主力，ROCm栈主攻vLLM/SGLang推理"
+
+  - sku_id: "amd_mi450_helios"
+    vendor: "AMD"
+    model: "Instinct MI450 / MI455X (Helios)"
+    family: "merchant_gpu"
+    region: "Overseas"
+    workload_role: "hybrid_train_infer"
+    training_share_pct: 35.0
+    inference_share_pct: 65.0
+    foundry_node: "TSMC N2/N3"
+    packaging: "SoIC + CoWoS-L"
+    uses_hbm: true
+    memory_type: "HBM4"
+    memory_gb: 432
+    bandwidth_tb_s: 19.6
+    fp8_pflops: 20.0
+    fp4_pflops: 40.0
+    tdp_w: 1600
+    est_asp_usd_k: 35.0
+    rack_system: "Helios 72-GPU Rack (31TB HBM4)"
+    shipments_2025_k: 0.0
+    shipments_2026_k: 80.0
+    shipments_2027_k: 1450.0
+    key_customers: "OpenAI (warrant deal), Meta, Oracle, MSFT"
+    bottleneck_note: "单卡432GB HBM4超大显存，对超大参数MoE模型KV-Cache具备强优势"
+
+  # ---------------------- HYPERSCALER CUSTOM ASICs (HBM) ----------------------
+  - sku_id: "google_tpu_v7"
+    vendor: "Google"
+    model: "TPU v7 Ironwood (+ v6e tail)"
+    family: "hyperscaler_asic"
+    region: "Overseas"
+    workload_role: "hybrid_train_infer"
+    training_share_pct: 35.0
+    inference_share_pct: 65.0
+    foundry_node: "TSMC N3P"
+    packaging: "CoWoS-S/L"
+    uses_hbm: true
+    memory_type: "HBM3E"
+    memory_gb: 192
+    bandwidth_tb_s: 7.4
+    fp8_pflops: 4.6
+    fp4_pflops: 9.2
+    tdp_w: 950
+    est_asp_usd_k: 9.0
+    rack_system: "Ironwood Pod (up to 9,216 chips)"
+    shipments_2025_k: 1950.0
+    shipments_2026_k: 2950.0
+    shipments_2027_k: 750.0
+    key_customers: "Google DeepMind, Anthropic, Apple"
+    bottleneck_note: "2026主力TPU，云端定价$12/hr显著低于B200"
+
+  - sku_id: "google_tpu_v8t"
+    vendor: "Google (MediaTek)"
+    model: "TPU v8t (Sunfish · 训练专用)"
+    family: "hyperscaler_asic"
+    region: "Overseas"
+    workload_role: "training_dominant"
+    training_share_pct: 85.0
+    inference_share_pct: 15.0
+    foundry_node: "TSMC N3P/N2"
+    packaging: "CoWoS-L / EMIB-T"
+    uses_hbm: true
+    memory_type: "HBM4"
+    memory_gb: 256
+    bandwidth_tb_s: 12.0
+    fp8_pflops: 9.5
+    fp4_pflops: 19.0
+    tdp_w: 1150
+    est_asp_usd_k: 12.0
+    rack_system: "TPU v8 Training SuperPod"
+    shipments_2025_k: 0.0
+    shipments_2026_k: 100.0
+    shipments_2027_k: 1550.0
+    key_customers: "Google Gemini Training, Anthropic"
+    bottleneck_note: "Google十年来首次训推硬件拆分：联发科合作主攻高密训练"
+
+  - sku_id: "google_tpu_v8i"
+    vendor: "Google (Broadcom)"
+    model: "TPU v8i (Zebrafish · 推理专用)"
+    family: "hyperscaler_asic"
+    region: "Overseas"
+    workload_role: "inference_only"
+    training_share_pct: 5.0
+    inference_share_pct: 95.0
+    foundry_node: "TSMC N3P/N2"
+    packaging: "CoWoS-L + EMIB-T"
+    uses_hbm: true
+    memory_type: "HBM4"
+    memory_gb: 288
+    bandwidth_tb_s: 14.5
+    fp8_pflops: 8.5
+    fp4_pflops: 17.0
+    tdp_w: 980
+    est_asp_usd_k: 15.0
+    rack_system: "TPU v8i Reasoning Inference Pod"
+    shipments_2025_k: 0.0
+    shipments_2026_k: 350.0
+    shipments_2027_k: 2510.0
+    key_customers: "Google Search/YouTube/Gemini, Anthropic"
+    bottleneck_note: "博通合作高带宽推理旗舰，2027导入Intel EMIB-T缓解CoWoS瓶颈"
+
+  - sku_id: "aws_trainium3"
+    vendor: "AWS (Annapurna)"
+    model: "Trainium3 (+ Trn2 / early Trn4)"
+    family: "hyperscaler_asic"
+    region: "Overseas"
+    workload_role: "hybrid_train_infer"
+    training_share_pct: 45.0
+    inference_share_pct: 55.0
+    foundry_node: "TSMC N3"
+    packaging: "CoWoS-R"
+    uses_hbm: true
+    memory_type: "HBM3E"
+    memory_gb: 144
+    bandwidth_tb_s: 4.9
+    fp8_pflops: 2.52
+    fp4_pflops: 5.0
+    tdp_w: 750
+    est_asp_usd_k: 7.5
+    rack_system: "Trn3 UltraServer (144 chips, 362 PFLOPS)"
+    shipments_2025_k: 780.0
+    shipments_2026_k: 1420.0
+    shipments_2027_k: 2050.0
+    key_customers: "Anthropic (Project Rainier), OpenAI (2GW deal), AWS"
+    bottleneck_note: "AWS 芯片业务年化超$25B；Trn3 积压订单超$225B，Trn4于2027试产"
+
+  - sku_id: "msft_maia_200"
+    vendor: "Microsoft"
+    model: "Maia 200 (纯推理 3nm ASIC)"
+    family: "hyperscaler_asic"
+    region: "Overseas"
+    workload_role: "inference_only"
+    training_share_pct: 0.0
+    inference_share_pct: 100.0
+    foundry_node: "TSMC N3"
+    packaging: "CoWoS-S/L"
+    uses_hbm: true
+    memory_type: "HBM3E"
+    memory_gb: 216
+    bandwidth_tb_s: 7.0
+    fp8_pflops: 5.07
+    fp4_pflops: 10.15
+    tdp_w: 750
+    est_asp_usd_k: 10.5
+    rack_system: "Maia 200 Ethernet Pod (6,144 chips)"
+    shipments_2025_k: 40.0
+    shipments_2026_k: 260.0
+    shipments_2027_k: 520.0
+    key_customers: "Azure OpenAI (GPT-5.2 Serving), Copilot"
+    bottleneck_note: "2026年1月发布：272MB片上SRAM+标准以太网2.8TB/s互联，性价比+30%"
+
+  - sku_id: "openai_jalapeno"
+    vendor: "OpenAI (Broadcom)"
+    model: "Jalapeno Intelligence ASIC"
+    family: "hyperscaler_asic"
+    region: "Overseas"
+    workload_role: "inference_only"
+    training_share_pct: 0.0
+    inference_share_pct: 100.0
+    foundry_node: "TSMC N3P"
+    packaging: "CoWoS-L"
+    uses_hbm: true
+    memory_type: "HBM3E/HBM4"
+    memory_gb: 192
+    bandwidth_tb_s: 8.5
+    fp8_pflops: 6.0
+    fp4_pflops: 14.0
+    tdp_w: 700
+    est_asp_usd_k: 11.0
+    rack_system: "OpenAI Custom Inference Pod (10GW Roadmap)"
+    shipments_2025_k: 0.0
+    shipments_2026_k: 60.0
+    shipments_2027_k: 580.0
+    key_customers: "OpenAI ChatGPT / API Inference"
+    bottleneck_note: "2026年6月发布，9个月AI辅助流片；目标推理成本较通用GPU减半"
+
+  - sku_id: "meta_mtia_450"
+    vendor: "Meta (Broadcom)"
+    model: "MTIA 400 / 450 / 500 (GenAI推理)"
+    family: "hyperscaler_asic"
+    region: "Overseas"
+    workload_role: "inference_only"
+    training_share_pct: 10.0
+    inference_share_pct: 90.0
+    foundry_node: "TSMC N3"
+    packaging: "CoWoS-S/L"
+    uses_hbm: true
+    memory_type: "HBM3E"
+    memory_gb: 192
+    bandwidth_tb_s: 6.4
+    fp8_pflops: 4.5
+    fp4_pflops: 9.0
+    tdp_w: 650
+    est_asp_usd_k: 8.5
+    rack_system: "Meta Grand Teton / Custom Rack"
+    shipments_2025_k: 150.0
+    shipments_2026_k: 250.0
+    shipments_2027_k: 630.0
+    key_customers: "Meta Llama Inference & Ads Ranking"
+    bottleneck_note: "MTIA 450/500 针对生成式AI推理大幅翻倍HBM带宽，2027大规模上量"
+
+  # ---------------------- CHINA DOMESTIC ECOSYSTEM ----------------------
+  - sku_id: "huawei_ascend_910c"
+    vendor: "Huawei HiSilicon"
+    model: "Ascend 910C (双Die主力)"
+    family: "china_domestic"
+    region: "China"
+    workload_role: "hybrid_train_infer"
+    training_share_pct: 45.0
+    inference_share_pct: 55.0
+    foundry_node: "SMIC N+2/N+3"
+    packaging: "Domestic 2.5D"
+    uses_hbm: true
+    memory_type: "HBM2E/3 Stockpile"
+    memory_gb: 128
+    bandwidth_tb_s: 3.2
+    fp8_pflops: 1.6
+    fp4_pflops: 1.6
+    tdp_w: 750
+    est_asp_usd_k: 16.0
+    rack_system: "CloudMatrix 384 SuperNode"
+    shipments_2025_k: 420.0
+    shipments_2026_k: 920.0
+    shipments_2027_k: 550.0
+    key_customers: "中国电信/移动、DeepSeek/字节/阿里/国资智算"
+    bottleneck_note: "靠384卡超节点互联补齐单卡差距，受限于HBM存量消耗"
+
+  - sku_id: "huawei_ascend_950_960"
+    vendor: "Huawei HiSilicon"
+    model: "Ascend 950PR / 950DT & 960"
+    family: "china_domestic"
+    region: "China"
+    workload_role: "hybrid_train_infer"
+    training_share_pct: 40.0
+    inference_share_pct: 60.0
+    foundry_node: "SMIC N+3"
+    packaging: "Domestic 2.5D/3D"
+    uses_hbm: true
+    memory_type: "HiBL / CXMT HBM3"
+    memory_gb: 144
+    bandwidth_tb_s: 4.0
+    fp8_pflops: 2.0
+    fp4_pflops: 4.0
+    tdp_w: 850
+    est_asp_usd_k: 19.0
+    rack_system: "Atlas 950 SuperPoD (2 TB/s UnifiedBus)"
+    shipments_2025_k: 0.0
+    shipments_2026_k: 150.0
+    shipments_2027_k: 1100.0
+    key_customers: "华为云、中国主流大模型与央国企集群"
+    bottleneck_note: "950PR主攻Prefill/推荐、950DT主攻Decode/训练；自研内存栈破局HBM封锁"
+
+  - sku_id: "cambricon_590_690"
+    vendor: "Cambricon 寒武纪"
+    model: "Siyuan 590 / 690"
+    family: "china_domestic"
+    region: "China"
+    workload_role: "inference_decode"
+    training_share_pct: 25.0
+    inference_share_pct: 75.0
+    foundry_node: "SMIC 7nm-class"
+    packaging: "Domestic CoWoS-eq"
+    uses_hbm: true
+    memory_type: "HBM / Domestic"
+    memory_gb: 96
+    bandwidth_tb_s: 2.4
+    fp8_pflops: 1.2
+    fp4_pflops: 2.0
+    tdp_w: 500
+    est_asp_usd_k: 13.0
+    rack_system: "8-Card Server / Domestic Cluster"
+    shipments_2025_k: 80.0
+    shipments_2026_k: 220.0
+    shipments_2027_k: 380.0
+    key_customers: "字节跳动、互联网推理集群与智算中心"
+    bottleneck_note: "受益本土推理爆发涨价，出货上限受SMIC先进产能分配约束"
+
+  - sku_id: "china_other_ai"
+    vendor: "Kunlunxin / T-Head / Hygon"
+    model: "昆仑芯 P800/M300 · 平头哥 PPU · 海光 DCU"
+    family: "china_domestic"
+    region: "China"
+    workload_role: "inference_decode"
+    training_share_pct: 20.0
+    inference_share_pct: 80.0
+    foundry_node: "Domestic 7nm/14nm"
+    packaging: "Domestic OSAT"
+    uses_hbm: true
+    memory_type: "HBM2E/3"
+    memory_gb: 96
+    bandwidth_tb_s: 2.2
+    fp8_pflops: 1.0
+    fp4_pflops: 1.8
+    tdp_w: 450
+    est_asp_usd_k: 10.5
+    rack_system: "32k-Card Domestic Inference Cluster"
+    shipments_2025_k: 90.0
+    shipments_2026_k: 160.0
+    shipments_2027_k: 320.0
+    key_customers: "百度、阿里云、金融与政务私有云"
+    bottleneck_note: "百度确认2027推出昆仑芯M300并筹划独立分拆上市"
+
+  # --------------- NON-HBM SPECIALIZED INFERENCE SILICON (BYPASSES HBM) ---------------
+  - sku_id: "groq_lpu_3"
+    vendor: "Groq"
+    model: "Groq LPU v2 / Groq 3 LPX (纯 SRAM)"
+    family: "specialized_non_hbm"
+    region: "Overseas"
+    workload_role: "inference_decode"
+    training_share_pct: 0.0
+    inference_share_pct: 100.0
+    foundry_node: "Samsung 4nm / GF 14nm"
+    packaging: "Standard Flip-Chip (无CoWoS)"
+    uses_hbm: false
+    memory_type: "On-Chip SRAM"
+    memory_gb: 0.5
+    bandwidth_tb_s: 80.0
+    fp8_pflops: 0.75
+    fp4_pflops: 1.5
+    tdp_w: 280
+    est_asp_usd_k: 4.5
+    rack_system: "Groq 3 LPX Rack (256 LPUs, 128GB SRAM, 640TB/s)"
+    shipments_2025_k: 180.0
+    shipments_2026_k: 420.0
+    shipments_2027_k: 950.0
+    key_customers: "超低延迟实时语音/Agent推理云、中东主权云"
+    bottleneck_note: "完全绕开HBM与CoWoS-L瓶颈，单用户Decode速度破1000+ tok/s"
+
+  - sku_id: "cerebras_cs4_wse3"
+    vendor: "Cerebras"
+    model: "WSE-3 / CS-4 晶圆级引擎 (SRAM)"
+    family: "specialized_non_hbm"
+    region: "Overseas"
+    workload_role: "inference_decode"
+    training_share_pct: 25.0
+    inference_share_pct: 75.0
+    foundry_node: "TSMC 5nm/3nm Wafer-Scale"
+    packaging: "Full 300mm Wafer-Scale"
+    uses_hbm: false
+    memory_type: "44GB On-Wafer SRAM"
+    memory_gb: 44
+    bandwidth_tb_s: 21000.0
+    fp8_pflops: 125.0
+    fp4_pflops: 250.0
+    tdp_w: 23000
+    est_asp_usd_k: 2200.0
+    rack_system: "CS-4 Rack (3x WSE-3T, 132GB SRAM)"
+    shipments_2025_k: 1.2
+    shipments_2026_k: 3.5
+    shipments_2027_k: 9.0
+    key_customers: "OpenAI (750MW 推理协议), G42, Meta API"
+    bottleneck_note: "整片12寸晶圆直做单芯片：21 PB/s片上带宽彻底消灭Memory Wall"
+
+  - sku_id: "nvda_gddr_infer"
+    vendor: "NVIDIA"
+    model: "RTX Pro 6000 Blackwell / L40S (GDDR7)"
+    family: "specialized_non_hbm"
+    region: "Overseas"
+    workload_role: "inference_prefill"
+    training_share_pct: 0.0
+    inference_share_pct: 100.0
+    foundry_node: "TSMC 4NP"
+    packaging: "Standard BGA (无CoWoS)"
+    uses_hbm: false
+    memory_type: "GDDR7 ECC"
+    memory_gb: 96
+    bandwidth_tb_s: 1.8
+    fp8_pflops: 1.8
+    fp4_pflops: 3.6
+    tdp_w: 600
+    est_asp_usd_k: 9.0
+    rack_system: "8x PCIe Enterprise Inference Server"
+    shipments_2025_k: 950.0
+    shipments_2026_k: 1450.0
+    shipments_2027_k: 2200.0
+    key_customers: "企业私有化部署、多模态视觉与长文本Prefill"
+    bottleneck_note: "采用96GB GDDR7绕开HBM短缺，承接企业私有化推理下沉市场"

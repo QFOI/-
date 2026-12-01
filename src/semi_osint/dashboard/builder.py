@@ -6,10 +6,11 @@ import json
 from pathlib import Path
 from typing import Any
 
-from semi_osint.config import Settings, load_baselines
+from semi_osint.config import Settings, load_baselines, load_llm_chips
 from semi_osint.models.alerts import evaluate_alerts
 from semi_osint.models.china_ecosystem import compute_china_ecosystem
 from semi_osint.models.conservation import compute_full_conservation_snapshot
+from semi_osint.models.llm_compute import compute_llm_chip_tracker
 from semi_osint.models.memory_divergence import compute_memory_divergence
 from semi_osint.storage.db import SemiOsintDB, utc_now_iso
 
@@ -27,9 +28,11 @@ def build_dashboard_snapshot(
     open `docs/index.html` directly via `file://` without CORS errors.
     """
     cfg = baselines or load_baselines(root=settings.root_dir)
+    llm_cfg = load_llm_chips(root=settings.root_dir)
     conservation = compute_full_conservation_snapshot(cfg)
     memory_div = compute_memory_divergence(cfg)
     china_eco = compute_china_ecosystem(cfg)
+    llm_compute = compute_llm_chip_tracker(llm_cfg)
 
     connector_runs = db.latest_connector_runs()
     mops = db.latest_mops()
@@ -68,6 +71,7 @@ def build_dashboard_snapshot(
         "conservation": conservation,
         "memory_divergence": memory_div,
         "china_ecosystem": china_eco,
+        "llm_compute": llm_compute,
         "company_capacities": cfg["company_capacities"],
         "global_chokepoints_18": cfg["global_chokepoints_18"],
         "equipment_sales_usd_b": cfg["equipment_sales_usd_b"],

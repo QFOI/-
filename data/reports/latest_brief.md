@@ -25,19 +25,19 @@
   - 指标：`3 CRITICAL hubs (ICN, TPE, bab_el_mandeb)` | 规则：`any(hub.congestion_level == 'CRITICAL')`
   - 研判：检测到 3 个半导体核心运输节点处于 CRITICAL 级负荷（ICN, TPE, bab_el_mandeb）：TPE/ICN 赴美全货机满载推高 Drewry 空运至 $4.47/kg（亚欧 +15%），红海绕行与霍尔木兹液氦溢价仍存。
 - **[WATCH] `MOPS_ODM_FOUNDRY_SPREAD` — 台股 MOPS AI 服务器 ODM 营收增速显著领跑代工（机柜放量验证）**
-  - 指标：`ODM Avg +97.0% vs TSMC +59.7%` | 规则：`|odm_avg_yoy - tsmc_yoy| >= 25 pct`
-  - 研判：台湾五大 AI 服务器 ODM 最新月营收平均同比 +97.0%，高于 TSMC 单月同比 +59.7% （剪刀差 +37.3 pct），印证整机柜（GB300/VR200）高单价交付正加速变现，需持续跟踪存货周转。
+  - 指标：`ODM Avg +93.5% vs TSMC +43.8%` | 规则：`|odm_avg_yoy - tsmc_yoy| >= 25 pct`
+  - 研判：台湾五大 AI 服务器 ODM 最新月营收平均同比 +93.5%，高于 TSMC 单月同比 +43.8% （剪刀差 +49.7 pct），印证整机柜（GB300/VR200）高单价交付正加速变现，需持续跟踪存货周转。
 
 ## 3. 10 维 OSINT 连接器运行状态
 | 维度 | 连接器 | 合规级别 | 模式 | 状态 | 入库条数 | 说明 |
 | :---: | :--- | :---: | :---: | :---: | :---: | :--- |
-| D1 | `satellite_stac` | S | live | ok | 12 | Live ingestion succeeded (12 records) |
-| D2 | `maritime_ais` | A | replay | degraded | 5 | Live unavailable (AISSTREAM_API_KEY not configured); degraded cleanly to verified replay snapshot |
-| D3 | `air_cargo_adsb` | A | replay | degraded | 7 | Live unavailable (Request failed for https://opensky-network.org/api/states/all: ); degraded cleanly to verified replay snapshot |
-| D4 | `customs_trade` | B | replay | degraded | 8 | Live unavailable (UN Comtrade public preview returned no HS 8542 records); degraded cleanly to verified replay snapshot |
-| D5 | `twse_mops` | S | live | ok | 18 | Live ingestion succeeded (18 records) |
-| D6 | `power_water` | B | replay | degraded | 4 | Live unavailable (HTTP 403 from https://www.taipower.com.tw/d006/loadGraph/loadGraph/data/loadpara.json); degraded cleanly to verified replay snapshot |
-| D7 | `sec_edgar` | S | live | ok | 32 | Live ingestion succeeded (32 records) |
-| D8 | `commodities_materials` | A | replay | degraded | 6 | Live unavailable (FRED_API_KEY not configured); degraded cleanly to verified replay snapshot |
-| D8 | `market_pricing` | B | replay | degraded | 6 | Live unavailable (Curated benchmark feed (TrendForce/DRAMeXchange/SupplyICs): use replay snapshot or CSV import); degraded cleanly to verified replay snapshot |
-| D9 | `telemetry_alt` | B | replay | degraded | 7 | Live unavailable (Curated alternative telemetry feed (Ancapex/TechInsights/IDC/Counterpoint): using verified snapshot); degraded cleanly to verified replay snapshot |
+| D1 | `satellite_stac` | S | replay | ok | 12 | Loaded verified replay fixture (satellite_stac.json) |
+| D2 | `maritime_ais` | A | replay | ok | 5 | Loaded verified replay fixture (maritime_ais.json) |
+| D3 | `air_cargo_adsb` | A | replay | ok | 7 | Loaded verified replay fixture (air_cargo_adsb.json) |
+| D4 | `customs_trade` | B | replay | ok | 8 | Loaded verified replay fixture (customs_trade.json) |
+| D5 | `twse_mops` | S | replay | ok | 18 | Loaded verified replay fixture (twse_mops.json) |
+| D6 | `power_water` | B | replay | ok | 4 | Loaded verified replay fixture (power_water.json) |
+| D7 | `sec_edgar` | S | replay | ok | 12 | Loaded verified replay fixture (sec_edgar.json) |
+| D8 | `commodities_materials` | A | replay | ok | 6 | Loaded verified replay fixture (commodities_materials.json) |
+| D8 | `market_pricing` | B | replay | ok | 6 | Loaded verified replay fixture (market_pricing.json) |
+| D9 | `telemetry_alt` | B | replay | ok | 7 | Loaded verified replay fixture (telemetry_alt.json) |

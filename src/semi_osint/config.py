@@ -84,3 +84,7 @@ def load_watchlist(root: Path | None = None) -> dict[str, Any]:
 
 def load_baselines(root: Path | None = None) -> dict[str, Any]:
     return load_yaml_config("baselines_2026_2027.yaml", root=root)
+
+
+def load_llm_chips(root: Path | None = None) -> dict[str, Any]:
+    return load_yaml_config("llm_chips_2026_2027.yaml", root=root)
