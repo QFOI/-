@@ -1,0 +1,20 @@
+[
+  { "ticker": "2317", "market": "TWSE", "company_name": "Hon Hai 鸿海", "sector_role": "ai_server_odm", "period_ym": "2026-10", "revenue_ntd_k": 1025000000.0, "mom_pct": 8.4, "yoy_pct": 46.2, "cum_revenue_ntd_k": 7680000000.0 },
+  { "ticker": "2330", "market": "TWSE", "company_name": "TSMC 台积电", "sector_role": "foundry", "period_ym": "2026-10", "revenue_ntd_k": 512000000.0, "mom_pct": 6.1, "yoy_pct": 43.8, "cum_revenue_ntd_k": 4350000000.0 },
+  { "ticker": "3231", "market": "TWSE", "company_name": "Wistron 纬创", "sector_role": "ai_server_odm", "period_ym": "2026-10", "revenue_ntd_k": 402600000.0, "mom_pct": 14.2, "yoy_pct": 117.56, "cum_revenue_ntd_k": 2840000000.0 },
+  { "ticker": "2382", "market": "TWSE", "company_name": "Quanta 广达", "sector_role": "ai_server_odm", "period_ym": "2026-10", "revenue_ntd_k": 268000000.0, "mom_pct": 9.3, "yoy_pct": 72.4, "cum_revenue_ntd_k": 2150000000.0 },
+  { "ticker": "6669", "market": "TWSE", "company_name": "Wiwynn 纬颖", "sector_role": "ai_server_odm", "period_ym": "2026-10", "revenue_ntd_k": 148500000.0, "mom_pct": 11.5, "yoy_pct": 94.8, "cum_revenue_ntd_k": 1120000000.0 },
+  { "ticker": "2376", "market": "TWSE", "company_name": "Gigabyte 技嘉", "sector_role": "ai_server_odm", "period_ym": "2026-10", "revenue_ntd_k": 67000000.0, "mom_pct": 12.1, "yoy_pct": 136.72, "cum_revenue_ntd_k": 524000000.0 },
+  { "ticker": "3711", "market": "TWSE", "company_name": "ASE 日月光投控", "sector_role": "osat", "period_ym": "2026-10", "revenue_ntd_k": 76800000.0, "mom_pct": 5.2, "yoy_pct": 28.4, "cum_revenue_ntd_k": 675000000.0 },
+  { "ticker": "2454", "market": "TWSE", "company_name": "MediaTek 联发科", "sector_role": "ic_design", "period_ym": "2026-10", "revenue_ntd_k": 49200000.0, "mom_pct": -4.1, "yoy_pct": -6.8, "cum_revenue_ntd_k": 486000000.0 },
+  { "ticker": "2303", "market": "TWSE", "company_name": "UMC 联电", "sector_role": "foundry", "period_ym": "2026-10", "revenue_ntd_k": 25800000.0, "mom_pct": 3.8, "yoy_pct": 24.9, "cum_revenue_ntd_k": 236000000.0 },
+  { "ticker": "3037", "market": "TWSE", "company_name": "Unimicron 欣兴", "sector_role": "substrate", "period_ym": "2026-10", "revenue_ntd_k": 15400000.0, "mom_pct": 4.9, "yoy_pct": 38.5, "cum_revenue_ntd_k": 136000000.0 },
+  { "ticker": "2449", "market": "TWSE", "company_name": "KYEC 京元电", "sector_role": "test", "period_ym": "2026-10", "revenue_ntd_k": 4850000.0, "mom_pct": 9.4, "yoy_pct": 64.2, "cum_revenue_ntd_k": 39800000.0 },
+  { "ticker": "8046", "market": "TWSE", "company_name": "Nan Ya PCB 南电", "sector_role": "substrate", "period_ym": "2026-10", "revenue_ntd_k": 5120000.0, "mom_pct": 6.2, "yoy_pct": 42.1, "cum_revenue_ntd_k": 43800000.0 },
+  { "ticker": "3189", "market": "TWSE", "company_name": "Kinsus 景硕", "sector_role": "substrate", "period_ym": "2026-10", "revenue_ntd_k": 3480000.0, "mom_pct": 5.1, "yoy_pct": 33.6, "cum_revenue_ntd_k": 30200000.0 },
+  { "ticker": "2408", "market": "TWSE", "company_name": "Nanya 南亚科", "sector_role": "memory", "period_ym": "2026-10", "revenue_ntd_k": 9840000.0, "mom_pct": 12.8, "yoy_pct": 185.0, "cum_revenue_ntd_k": 76200000.0 },
+  { "ticker": "2344", "market": "TWSE", "company_name": "Winbond 华邦电", "sector_role": "memory", "period_ym": "2026-10", "revenue_ntd_k": 8950000.0, "mom_pct": 6.4, "yoy_pct": 39.2, "cum_revenue_ntd_k": 79800000.0 },
+  { "ticker": "6488", "market": "TPEX", "company_name": "GlobalWafers 环球晶", "sector_role": "wafer", "period_ym": "2026-10", "revenue_ntd_k": 6920000.0, "mom_pct": 3.5, "yoy_pct": 18.7, "cum_revenue_ntd_k": 63500000.0 },
+  { "ticker": "5347", "market": "TPEX", "company_name": "Vanguard 世界先进", "sector_role": "foundry", "period_ym": "2026-10", "revenue_ntd_k": 4680000.0, "mom_pct": 2.9, "yoy_pct": 22.4, "cum_revenue_ntd_k": 43200000.0 },
+  { "ticker": "5274", "market": "TPEX", "company_name": "Aspeed 信骅", "sector_role": "bmc", "period_ym": "2026-10", "revenue_ntd_k": 1120000.0, "mom_pct": 7.6, "yoy_pct": 78.4, "cum_revenue_ntd_k": 9450000.0 }
+]

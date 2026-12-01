@@ -1,0 +1,14 @@
+[
+  { "cik": "0001045810", "ticker": "NVDA", "company_name": "NVIDIA", "role": "ai_accelerator", "metric": "revenue_usd_m", "period_end": "2026-07-26", "fiscal_period": "Q2FY27", "value": 96200.0, "unit": "USD_M" },
+  { "cik": "0001045810", "ticker": "NVDA", "company_name": "NVIDIA", "role": "ai_accelerator", "metric": "datacenter_rev_usd_m", "period_end": "2026-07-26", "fiscal_period": "Q2FY27", "value": 89000.0, "unit": "USD_M" },
+  { "cik": "0001046179", "ticker": "TSM", "company_name": "TSMC (ADR)", "role": "foundry", "metric": "revenue_usd_m", "period_end": "2026-09-30", "fiscal_period": "Q3FY26", "value": 46700.0, "unit": "USD_M" },
+  { "cik": "0001046179", "ticker": "TSM", "company_name": "TSMC (ADR)", "role": "foundry", "metric": "capex_usd_m", "period_end": "2026-09-30", "fiscal_period": "9MFY26", "value": 40600.0, "unit": "USD_M" },
+  { "cik": "0000937966", "ticker": "ASML", "company_name": "ASML", "role": "lithography", "metric": "revenue_usd_m", "period_end": "2026-09-30", "fiscal_period": "Q3FY26", "value": 12710.0, "unit": "USD_M" },
+  { "cik": "0001730168", "ticker": "AVGO", "company_name": "Broadcom", "role": "asic_networking", "metric": "ai_semi_rev_usd_m", "period_end": "2026-08-02", "fiscal_period": "Q3FY26", "value": 16000.0, "unit": "USD_M" },
+  { "cik": "0000723125", "ticker": "MU", "company_name": "Micron Technology", "role": "memory", "metric": "revenue_usd_m", "period_end": "2026-09-03", "fiscal_period": "Q4FY26", "value": 24800.0, "unit": "USD_M" },
+  { "cik": "0000050863", "ticker": "INTC", "company_name": "Intel", "role": "idm_foundry", "metric": "revenue_usd_m", "period_end": "2026-09-26", "fiscal_period": "Q3FY26", "value": 13650.0, "unit": "USD_M" },
+  { "cik": "0000002488", "ticker": "AMD", "company_name": "AMD", "role": "ai_accelerator", "metric": "revenue_usd_m", "period_end": "2026-09-26", "fiscal_period": "Q3FY26", "value": 11400.0, "unit": "USD_M" },
+  { "cik": "0000006951", "ticker": "AMAT", "company_name": "Applied Materials", "role": "wfe", "metric": "revenue_usd_m", "period_end": "2026-10-25", "fiscal_period": "Q4FY26", "value": 8950.0, "unit": "USD_M" },
+  { "cik": "0000707549", "ticker": "LRCX", "company_name": "Lam Research", "role": "wfe", "metric": "revenue_usd_m", "period_end": "2026-09-27", "fiscal_period": "Q1FY27", "value": 6420.0, "unit": "USD_M" },
+  { "cik": "0000319201", "ticker": "KLAC", "company_name": "KLA Corp", "role": "metrology", "metric": "revenue_usd_m", "period_end": "2026-09-30", "fiscal_period": "Q1FY27", "value": 4180.0, "unit": "USD_M" }
+]

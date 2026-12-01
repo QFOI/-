@@ -1,0 +1,27 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Secrets & local env
+.env
+.env.local
+
+# Binary SQLite databases (text JSON snapshots in data/history/ & docs/data/ are versioned instead)
+*.db
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+
+# OS / Editor
+.DS_Store
+.vscode/
+.idea/

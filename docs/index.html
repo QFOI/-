@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Semi-OSINT | 全球半导体产业链供给守恒与开源情报监控终端 (2026–2027)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="brand-mark" aria-hidden="true">SI</div>
+      <div>
+        <h1 class="brand-title">SEMI-OSINT 全球半导体产业链供给监控终端</h1>
+        <p class="brand-sub">10 维开源情报采集 · 四向物理守恒引擎 · 2026 产出核验与 2027 产能沙盘</p>
+      </div>
+    </div>
+    <div class="topbar-meta">
+      <div class="meta-chip">
+        <span class="meta-label">数据基准日</span>
+        <span id="meta-as-of" class="meta-val mono">—</span>
+      </div>
+      <div class="meta-chip">
+        <span class="meta-label">活跃预警</span>
+        <span id="meta-alerts" class="meta-val mono">—</span>
+      </div>
+      <div class="meta-chip">
+        <span class="meta-label">连接器状态</span>
+        <span id="meta-connectors" class="meta-val mono">—</span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabbar" role="tablist" aria-label="核心分析视图">
+    <button class="tab-btn active" role="tab" aria-selected="true" data-tab="tab-overview">
+      <span class="tab-num">01</span> 全产业链全景总账
+    </button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-ai-sim">
+      <span class="tab-num">02</span> AI 算力链极限沙盘
+    </button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-memory">
+      <span class="tab-num">03</span> 存储周期劈叉与预警
+    </button>
+    <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-china-ops">
+      <span class="tab-num">04</span> 中国自主链 &amp; 10 维 OSINT
+    </button>
+  </nav>
+
+  <main class="workspace">
+    <!-- ==================== TAB 1: FULL-STACK LEDGER ==================== -->
+    <section id="tab-overview" class="tab-panel active">
+      <div id="overview-kpis" class="kpi-grid"></div>
+
+      <div class="grid-2">
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>“大背离”物理守恒对照：产值暴涨 vs 颗数温和扩容</h2>
+              <p class="panel-desc">WSTS 全球销售额 (2025→2027E) vs 硅片面积 (MSI) 与芯片物理出货颗数 (Trillion)</p>
+            </div>
+            <span class="tag tag-blue">WSTS + SEMI 核验</span>
+          </div>
+          <div id="chart-great-divergence" class="chart-box"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>全球头部晶圆代工产能扩张 (12寸等效 k WPM)</h2>
+              <p class="panel-desc">2026E 装机容量 vs 2027E 规划产能 · 附 SEMI 设备投资 $165.9B→$201.0B</p>
+            </div>
+            <span class="tag tag-emerald">Bottom-Up 产能汇总</span>
+          </div>
+          <div id="chart-foundry-capacity" class="chart-box"></div>
+        </article>
+      </div>
+
+      <article class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>全球 18 项半导体核心卡脖子环节集中度矩阵</h2>
+            <p class="panel-desc">涵盖上游关键材料、硅片/光掩模、EDA、光刻/量测设备、先进制程、HBM 与 CoWoS/测试设备</p>
+          </div>
+          <div class="controls-inline">
+            <select id="chokepoint-stage-filter" class="select-input" aria-label="按环节筛选">
+              <option value="ALL">全部环节 (18)</option>
+            </select>
+            <select id="chokepoint-country-filter" class="select-input" aria-label="按国家地区筛选">
+              <option value="ALL">全部主导地区</option>
+            </select>
+          </div>
+        </div>
+        <div id="chokepoints-grid" class="chokepoint-grid"></div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>全球全品类芯片物理产出与 2027 产能总账（十亿颗）</h2>
+            <p class="panel-desc">IC 集成电路 + O-S-D 分立/光电子/传感器 13 大核心品类核验与瓶颈拆解</p>
+          </div>
+          <div class="controls-inline">
+            <input id="ledger-search" type="search" class="text-input" placeholder="搜索品类或瓶颈关键词..." />
+            <select id="ledger-group-filter" class="select-input" aria-label="按大类筛选">
+              <option value="ALL">全部大类</option>
+              <option value="IC">IC 集成电路</option>
+              <option value="OSD">O-S-D 分立/光电/传感</option>
+            </select>
+            <button id="btn-export-csv" class="btn-secondary" type="button">导出 CSV</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="ledger-table">
+            <thead>
+              <tr>
+                <th data-sort="name">芯片品类</th>
+                <th data-sort="group">大类</th>
+                <th class="num sortable" data-sort="y2025">2025 实际 (B)</th>
+                <th class="num sortable" data-sort="y2026">2026E 产出 (B)</th>
+                <th class="num sortable" data-sort="yoy_2026_pct">26 YoY</th>
+                <th class="num sortable" data-sort="y2027">2027E 产能 (B)</th>
+                <th class="num sortable" data-sort="yoy_2027_pct">27 YoY</th>
+                <th>核心供给瓶颈 / 结构特征</th>
+              </tr>
+            </thead>
+            <tbody id="ledger-tbody"></tbody>
+            <tfoot id="ledger-tfoot"></tfoot>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== TAB 2: AI COMPUTE SIMULATOR ==================== -->
+    <section id="tab-ai-sim" class="tab-panel">
+      <div class="sim-toolbar">
+        <div class="segmented" role="group" aria-label="年份切换">
+          <button id="sim-year-2026" class="seg-btn" type="button" data-year="y2026">2026E 核验基准</button>
+          <button id="sim-year-2027" class="seg-btn active" type="button" data-year="y2027">2027E 预测沙盘</button>
+        </div>
+        <div class="controls-inline">
+          <span class="toolbar-label">情景预设：</span>
+          <button class="btn-secondary sim-preset" type="button" data-preset="base">基准 Base</button>
+          <button class="btn-secondary sim-preset" type="button" data-preset="bear">紧缩 Bear (ABF 66% + 测试滞后)</button>
+          <button class="btn-secondary sim-preset" type="button" data-preset="bull">扩产 Bull (CoWoS 2.73M + EMIB-T)</button>
+        </div>
+      </div>
+
+      <div id="sim-binding-banner" class="binding-banner"></div>
+
+      <div class="sim-layout">
+        <article class="panel sim-controls-panel">
+          <div class="panel-head">
+            <div>
+              <h2>物理约束参数滑块</h2>
+              <p class="panel-desc">拖动任意参数，实时重算四向物理封顶与各芯片厂商理论配额</p>
+            </div>
+          </div>
+          <div id="sim-sliders" class="slider-list"></div>
+        </article>
+
+        <div class="sim-results-col">
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>AI 加速卡四向物理封顶实时对照（百万颗 · 海外 HBM 链）</h2>
+                <p class="panel-desc">红色柱体与虚线标示当前生效的“木桶最短板”（Binding Constraint）</p>
+              </div>
+              <span id="sim-global-badge" class="tag tag-amber">—</span>
+            </div>
+            <div id="chart-ai-ceilings" class="chart-box"></div>
+            <div id="sim-derived-metrics" class="mini-kpi-strip"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>厂商级 AI 加速芯片有效出货上限推演（百万颗）</h2>
+                <p class="panel-desc">海外厂商随四向物理上限联动缩放，中国本土算力独立加总</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>厂商 / 旗舰平台</th>
+                    <th>核心制程与封装</th>
+                    <th class="num">基线目标 (M)</th>
+                    <th class="num">沙盘有效上限 (M)</th>
+                    <th class="num">相对基线变动</th>
+                  </tr>
+                </thead>
+                <tbody id="sim-vendor-tbody"></tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: MEMORY DIVERGENCE & ALERTS ==================== -->
+    <section id="tab-memory" class="tab-panel">
+      <div id="memory-kpis" class="kpi-grid"></div>
+
+      <div class="grid-2">
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>DRAM / HBM 紧缺 vs 3D NAND 2027 过剩劈叉</h2>
+              <p class="panel-desc">TrendForce 2026–2027 营收轨迹对照：DRAM +69% 冲 $1.15T vs NAND 下修且 1Q27 合约价转跌</p>
+            </div>
+            <span id="mem-divergence-badge" class="tag tag-crimson">—</span>
+          </div>
+          <div id="chart-memory-split" class="chart-box"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>三大原厂 DRAM 晶圆 HBM 抽血效应（k WPM）</h2>
+              <p class="panel-desc">HBM 晶圆占比 23%→30%（每 bit 消耗 3.2x 晶圆）导致通用 DRAM 晶圆供给净缩水</p>
+            </div>
+            <span class="tag tag-amber">挤出消费电子</span>
+          </div>
+          <div id="chart-hbm-cannibalization" class="chart-box"></div>
+          <div id="consumer-squeeze-strip" class="mini-kpi-strip"></div>
+        </article>
+      </div>
+
+      <div class="grid-2">
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>全球 DRAM 与 HBM 原厂产能矩阵</h2>
+              <p class="panel-desc">2026E vs 2027E 晶圆产能 (k WPM) 与 HBM 比特供给 (Billion GB)</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>原厂</th>
+                  <th class="num">2Q26 营收份额</th>
+                  <th class="num">HBM 份额</th>
+                  <th class="num">26 WPM(k)</th>
+                  <th class="num">27 WPM(k)</th>
+                  <th class="num">27 HBM(B GB)</th>
+                </tr>
+              </thead>
+              <tbody id="dram-vendors-tbody"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>全球 3D NAND 原厂产能与 YMTC 增量冲击</h2>
+              <p class="panel-desc">2027 年全球新增 NAND 晶圆一半以上来自长江存储，触发比特供给 +27.5% 过剩预警</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>原厂</th>
+                  <th class="num">2Q26 份额</th>
+                  <th class="num">26 WPM(k)</th>
+                  <th class="num">27 WPM(k)</th>
+                  <th>堆叠层数路线</th>
+                </tr>
+              </thead>
+              <tbody id="nand-vendors-tbody"></tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+
+      <article class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>全链路自动化异常预警中心</h2>
+            <p class="panel-desc">基于物理守恒、存储价差、地缘窗口、海空拥堵与台股 MOPS 剪刀差自动触发</p>
+          </div>
+          <div class="controls-inline">
+            <select id="alert-severity-filter" class="select-input" aria-label="按告警等级筛选">
+              <option value="ALL">全部告警等级</option>
+              <option value="CRITICAL">CRITICAL 红色告警</option>
+              <option value="WARNING">WARNING 黄色警示</option>
+              <option value="WATCH">WATCH 持续关注</option>
+            </select>
+          </div>
+        </div>
+        <div id="alerts-feed" class="alerts-list"></div>
+      </article>
+    </section>
+
+    <!-- ==================== TAB 4: CHINA ECOSYSTEM & 10-DIM OSINT ==================== -->
+    <section id="tab-china-ops" class="tab-panel">
+      <div id="china-kpis" class="kpi-grid"></div>
+
+      <div class="grid-2">
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>中国大陆核心制造梯队产能与设备国产化率</h2>
+              <p class="panel-desc">SMIC / 华虹 / 晶合 + 长鑫 / 长存 12寸等效 WPM 扩张与分环节国产设备渗透率</p>
+            </div>
+            <span class="tag tag-cyan">独立闭环追踪</span>
+          </div>
+          <div id="china-localization-bars" class="progress-stack"></div>
+          <div id="china-runway-cards" class="runway-grid"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>台湾 MOPS 月度营收高频追踪（18 家风向标）</h2>
+              <p class="panel-desc">每月 10 日强制披露 · 验证代工、AI 服务器 ODM、OSAT 封测与载板/BMC 真实景气</p>
+            </div>
+            <select id="mops-role-filter" class="select-input" aria-label="按行业角色筛选">
+              <option value="ALL">全部角色 (18)</option>
+            </select>
+          </div>
+          <div class="table-wrap scroll-y-md">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>代号 / 公司</th>
+                  <th>环节</th>
+                  <th>月份</th>
+                  <th class="num">营收 (亿 NTD)</th>
+                  <th class="num">MoM</th>
+                  <th class="num">YoY</th>
+                </tr>
+              </thead>
+              <tbody id="mops-tbody"></tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+
+      <div class="grid-2">
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>D2 海运 AIS &amp; D3 航空货运 ADS-B 枢纽监控</h2>
+              <p class="panel-desc">红海/马六甲/霍尔木兹海峡与 TPE/ICN/PVG/ANC 半导体空运核心节点拥堵与运价</p>
+            </div>
+          </div>
+          <div class="table-wrap scroll-y-md">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>模式</th>
+                  <th>枢纽</th>
+                  <th class="num">活跃船/机</th>
+                  <th class="num">运价 / 指数</th>
+                  <th>负荷等级</th>
+                  <th>关键备注</th>
+                </tr>
+              </thead>
+              <tbody id="logistics-tbody"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>D1 Copernicus Sentinel-2 全球晶圆厂卫星建设监控</h2>
+              <p class="panel-desc">12 座关键新建 300mm / 先进封装基地近 30 天卫星过境影像与建设阶段</p>
+            </div>
+          </div>
+          <div class="table-wrap scroll-y-md">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>晶圆厂 / 运营商</th>
+                  <th>地区</th>
+                  <th>制程</th>
+                  <th class="num">30d 影像</th>
+                  <th class="num">云量</th>
+                  <th>建设阶段</th>
+                </tr>
+              </thead>
+              <tbody id="satellite-tbody"></tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+
+      <article class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>D7 SEC EDGAR XBRL 全球半导体龙头财报核验（营收 / CapEx / 库存）</h2>
+            <p class="panel-desc">直连美国 SEC EDGAR CompanyFacts API，跟踪美股算力、存储、设备与封测龙头资本开支与库存水位</p>
+          </div>
+          <span class="tag tag-blue">Tier S Official XBRL</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>代码 / 公司</th>
+                <th>产业链环节</th>
+                <th>最新报告期</th>
+                <th class="num">营收 ($M)</th>
+                <th class="num">资本开支 CapEx ($M)</th>
+                <th class="num">期末库存 ($M)</th>
+                <th>溯源模式</th>
+              </tr>
+            </thead>
+            <tbody id="sec-tbody"></tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>10 维 OSINT 连接器健康度与数据溯源控制台</h2>
+            <p class="panel-desc">明确标记合规等级 (S/A/B)、采集模式 (live 实时 vs replay 核验快照) 与入库记录数</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>维度</th>
+                <th>连接器</th>
+                <th>合规级别</th>
+                <th>数据模式</th>
+                <th>运行状态</th>
+                <th class="num">入库条数</th>
+                <th>执行详情</th>
+              </tr>
+            </thead>
+            <tbody id="connectors-tbody"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>SEMI-OSINT Supply Chain Intelligence Engine · Point-in-Time Reconciled Snapshot</span>
+    <span>注：所有物理守恒与沙盘推演均可在 CLI (<code>semi-osint run</code>) 与浏览器实时复现</span>
+  </footer>
+
+  <!-- Offline file:// fallback data followed by live HTTP JSON refresh in app.js -->
+  <script src="data/snapshot.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+# ==============================================================================
+# Global Semiconductor Supply Chain OSINT Watchlist (10 Dimensions)
+# ==============================================================================
+
+twse_mops:
+  listed_twse:
+    - { ticker: "2330", name: "TSMC 台积电", role: "foundry" }
+    - { ticker: "2303", name: "UMC 联电", role: "foundry" }
+    - { ticker: "3711", name: "ASE 日月光投控", role: "osat" }
+    - { ticker: "2449", name: "KYEC 京元电", role: "test" }
+    - { ticker: "2454", name: "MediaTek 联发科", role: "ic_design" }
+    - { ticker: "2317", name: "Hon Hai 鸿海", role: "ai_server_odm" }
+    - { ticker: "2382", name: "Quanta 广达", role: "ai_server_odm" }
+    - { ticker: "3231", name: "Wistron 纬创", role: "ai_server_odm" }
+    - { ticker: "6669", name: "Wiwynn 纬颖", role: "ai_server_odm" }
+    - { ticker: "2376", name: "Gigabyte 技嘉", role: "ai_server_odm" }
+    - { ticker: "3037", name: "Unimicron 欣兴", role: "substrate" }
+    - { ticker: "8046", name: "Nan Ya PCB 南电", role: "substrate" }
+    - { ticker: "3189", name: "Kinsus 景硕", role: "substrate" }
+    - { ticker: "2408", name: "Nanya 南亚科", role: "memory" }
+    - { ticker: "2344", name: "Winbond 华邦电", role: "memory" }
+  otc_tpex:
+    - { ticker: "5274", name: "Aspeed 信骅", role: "bmc" }
+    - { ticker: "6488", name: "GlobalWafers 环球晶", role: "wafer" }
+    - { ticker: "5347", name: "Vanguard 世界先进", role: "foundry" }
+
+sec_edgar:
+  companies:
+    - { ticker: "NVDA", cik: "0001045810", name: "NVIDIA", role: "ai_accelerator" }
+    - { ticker: "AMD", cik: "0000002488", name: "AMD", role: "ai_accelerator" }
+    - { ticker: "INTC", cik: "0000050863", name: "Intel", role: "idm_foundry" }
+    - { ticker: "MU", cik: "0000723125", name: "Micron Technology", role: "memory" }
+    - { ticker: "AVGO", cik: "0001730168", name: "Broadcom", role: "asic_networking" }
+    - { ticker: "TSM", cik: "0001046179", name: "TSMC (ADR)", role: "foundry" }
+    - { ticker: "ASML", cik: "0000937966", name: "ASML", role: "lithography" }
+    - { ticker: "AMAT", cik: "0000006951", name: "Applied Materials", role: "wfe" }
+    - { ticker: "LRCX", cik: "0000707549", name: "Lam Research", role: "wfe" }
+    - { ticker: "KLAC", cik: "0000319201", name: "KLA Corp", role: "metrology" }
+    - { ticker: "TXN", cik: "0000097476", name: "Texas Instruments", role: "analog_idm" }
+    - { ticker: "AMKR", cik: "0001047127", name: "Amkor Technology", role: "osat" }
+
+satellite_fabs:
+  # bbox format: [min_lon, min_lat, max_lon, max_lat]
+  - { id: "tsmc_baoshan_f20", name: "TSMC Fab 20 (Hsinchu Baoshan N2)", operator: "TSMC", node: "2nm/A16", region: "Taiwan", bbox: [120.97, 24.75, 121.03, 24.80] }
+  - { id: "tsmc_kaohsiung_f22", name: "TSMC Fab 22 (Kaohsiung N2)", operator: "TSMC", node: "2nm", region: "Taiwan", bbox: [120.29, 22.69, 120.34, 22.74] }
+  - { id: "tsmc_chiayi_ap7", name: "TSMC AP7 (Chiayi CoWoS/SoIC)", operator: "TSMC", node: "CoWoS-L", region: "Taiwan", bbox: [120.27, 23.43, 120.32, 23.48] }
+  - { id: "tsmc_phoenix_f21", name: "TSMC Fab 21 (Phoenix Arizona)", operator: "TSMC", node: "N4/N3/N2", region: "USA", bbox: [-112.18, 33.76, -112.11, 33.82] }
+  - { id: "samsung_pyeongtaek", name: "Samsung Pyeongtaek P1-P5", operator: "Samsung", node: "DRAM/HBM4/NAND", region: "Korea", bbox: [127.03, 37.02, 127.09, 37.07] }
+  - { id: "samsung_taylor", name: "Samsung Taylor Fab 1 (Texas)", operator: "Samsung", node: "SF2/SF4", region: "USA", bbox: [-97.48, 30.52, -97.42, 30.57] }
+  - { id: "skhynix_cheongju_m15x", name: "SK hynix Cheongju M15X (HBM4)", operator: "SK hynix", node: "1b/HBM4", region: "Korea", bbox: [127.42, 36.63, 127.48, 36.68] }
+  - { id: "micron_boise_id1", name: "Micron Boise ID1 (DRAM)", operator: "Micron", node: "1-gamma", region: "USA", bbox: [-116.17, 43.51, -116.11, 43.56] }
+  - { id: "smic_lingang", name: "SMIC Shanghai Lingang", operator: "SMIC", node: "28nm/Mature", region: "China", bbox: [121.85, 30.86, 121.92, 30.92] }
+  - { id: "cxmt_hefei", name: "CXMT Hefei DRAM Campus", operator: "CXMT", node: "DDR5/LPDDR5/HBM3", region: "China", bbox: [117.13, 31.83, 117.20, 31.89] }
+  - { id: "ymtc_wuhan", name: "YMTC Wuhan Fab 1-3", operator: "YMTC", node: "232L+ 3D NAND", region: "China", bbox: [114.52, 30.46, 114.59, 30.52] }
+  - { id: "qatar_ras_laffan", name: "Qatar Ras Laffan LNG & Helium", operator: "QatarEnergy", node: "35% Global He", region: "Middle East", bbox: [51.50, 25.86, 51.62, 25.96] }
+
+maritime_chokepoints:
+  - { id: "hormuz", name: "Strait of Hormuz (液氦/石化咽喉)", bbox: [55.8, 25.8, 57.0, 26.8], risk_cargo: "Liquid Helium ISO Tanks, Sulfur, LNG" }
+  - { id: "bab_el_mandeb", name: "Bab el-Mandeb / Red Sea (亚欧海运咽喉)", bbox: [42.8, 12.2, 43.8, 13.4], risk_cargo: "EUV/DUV Components, Bulk Chemicals, PCBs" }
+  - { id: "taiwan_strait_kaohsiung", name: "Taiwan Strait / Kaohsiung Port", bbox: [119.8, 22.4, 120.5, 23.0], risk_cargo: "Polysilicon, Specialty Gases, Wafer Chemicals" }
+  - { id: "busan_pyeongtaek", name: "Korea Busan / Pyeongtaek Ports", bbox: [128.9, 35.0, 129.3, 35.2], risk_cargo: "Helium ISO Tanks, Photoresist, Memory Materials" }
+  - { id: "rotterdam", name: "Port of Rotterdam (欧洲设备/化工门户)", bbox: [3.8, 51.8, 4.4, 52.1], risk_cargo: "ASML Subsystems, Wacker EG-Polysilicon" }
+
+air_cargo_hubs:
+  - { code: "TPE", name: "Taipei Taoyuan (台积电/CoWoS/AI服务器核心出口)", lat: 25.0777, lon: 121.2328, bbox: [120.8, 24.7, 121.6, 25.4] }
+  - { code: "ICN", name: "Seoul Incheon (SK海力士/三星 HBM/DRAM 核心出口)", lat: 37.4602, lon: 126.4407, bbox: [126.0, 37.1, 126.9, 37.8] }
+  - { code: "PVG", name: "Shanghai Pudong (长三角封测/光模块/消费电子)", lat: 31.1443, lon: 121.8083, bbox: [121.4, 30.8, 122.2, 31.5] }
+  - { code: "PHX", name: "Phoenix Sky Harbor (TSMC Fab 21 Blackwell晶圆往返台湾)", lat: 33.4342, lon: -112.0116, bbox: [-112.5, 33.1, -111.6, 33.8] }
+  - { code: "ANC", name: "Anchorage Ted Stevens (跨太平洋全货机中转枢纽)", lat: 61.1743, lon: -149.9962, bbox: [-150.5, 60.8, -149.5, 61.5] }
+  - { code: "DFW", name: "Dallas / Houston AI Rack Corridor (鸿海/纬创NVL72组装)", lat: 32.8998, lon: -97.0403, bbox: [-97.5, 32.5, -96.5, 33.3] }
+  - { code: "MEM", name: "Memphis FedEx SuperHub (北美高价值芯片分拨)", lat: 35.0424, lon: -89.9767, bbox: [-90.4, 34.7, -89.5, 35.4] }
+
+hs_codes:
+  - { code: "8542", description: "Electronic Integrated Circuits (集成电路)" }
+  - { code: "8541", description: "Semiconductor Devices / Discretes / Opto (分立与光电器件)" }
+  - { code: "8486", description: "Semiconductor Manufacturing Equipment (半导体设备/光刻机)" }
+  - { code: "8471", description: "AI Servers / Automatic Data Processing Machines (AI服务器与整机)" }
+  - { code: "2804.61", description: "Electronic-Grade Polysilicon >=99.99% Si (电子级多晶硅)" }
+  - { code: "2804.29", description: "Rare Gases: Helium / Neon / Krypton / Xenon (氦氖氪氙特气)" }

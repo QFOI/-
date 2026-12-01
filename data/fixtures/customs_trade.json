@@ -1,0 +1,10 @@
+[
+  { "reporter": "Korea", "metric_code": "KR_SEMI_EXPORTS_Q1", "period": "2026-Q1", "value": 78.5, "unit": "USD_B", "yoy_pct": 139.0, "notes": "MOTIR Q1 2026 official release; AI server & HBM surge" },
+  { "reporter": "Korea", "metric_code": "KR_SEMI_EXPORTS_MONTHLY", "period": "2026-03", "value": 32.8, "unit": "USD_B", "yoy_pct": 151.4, "notes": "MOTIR March 2026 monthly release" },
+  { "reporter": "Korea", "metric_code": "KR_SEMI_EXPORTS_10D", "period": "2026-11-10D", "value": 16.6, "unit": "USD_B", "yoy_pct": 300.0, "notes": "Korea Customs Service Nov 1-10 preliminary (quadrupled YoY)" },
+  { "reporter": "Korea", "metric_code": "KR_SEMI_EXPORTS_MONTHLY", "period": "2026-11", "value": 62.98, "unit": "USD_B", "yoy_pct": 264.9, "notes": "MOTIR Dec 1, 2026 release; total Korea exports hit $121.6B/mo and >$1T YTD; exports to Taiwan +149.7% (HBM->CoWoS)" },
+  { "reporter": "Taiwan", "metric_code": "TW_HS8541_8542_EXPORTS", "period": "2026-08", "value": 31.30, "unit": "USD_B", "yoy_pct": 59.0, "notes": "Taiwan MOF Customs Administration all-time high HS 8541+8542" },
+  { "reporter": "China_NBS", "metric_code": "CN_NBS_IC_OUTPUT", "period": "2025-FY", "value": 484.28, "unit": "BILLION_UNITS", "yoy_pct": 10.9, "notes": "China National Bureau of Statistics full-year 2025 physical IC output" },
+  { "reporter": "China_NBS", "metric_code": "CN_NBS_IC_OUTPUT", "period": "2026-H1", "value": 279.80, "unit": "BILLION_UNITS", "yoy_pct": 23.1, "notes": "NBS 1H26 >1.5B ICs/day; annualized ~585B units (includes OSAT packaged output)" },
+  { "reporter": "Global", "metric_code": "GLOBAL_SEMI_SURPASSES_OIL_GAS", "period": "2026-11", "value": 250.0, "unit": "USD_B", "yoy_pct": null, "notes": "Global semiconductor exports surpassed oil & gas in value for first time; Korea chip surplus ~$250B" }
+]

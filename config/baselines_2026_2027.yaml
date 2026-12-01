@@ -1,0 +1,202 @@
+# ==============================================================================
+# Verified 2026-12-01 Semiconductor Supply Chain Quantitative Baselines
+# Sources: WSTS Autumn 2026 (Dec 1, 2026), SEMI (Jul/Oct/Nov 2026),
+#          TrendForce (Oct/Nov 2026), IDC/Counterpoint (Nov/Dec 2026),
+#          TSMC/ASML/SMIC/UMC/NVIDIA/Advantest Filings, SemiconductorX
+# ==============================================================================
+
+metadata:
+  as_of_date: "2026-12-01"
+  version: "2026.12.1"
+
+silicon_wafers:
+  # SEMI SMG Million Square Inches (MSI)
+  msi_2025: 12973
+  msi_2026: 14420          # +11.8% YoY (SEMI Oct 21, 2026)
+  msi_2027_low: 15285
+  msi_2027_mid: 15418      # ~+6.9% YoY on trajectory to 17,034 MSI in 2029
+  msi_2027_high: 15550
+  msi_2029: 17034
+  poly_grams_per_300mm_eq: 310.0  # Finished 300mm wafer ~127.6g @ ~41% CZ/kerf yield
+
+global_fab_capacity_wpm:
+  # Installed front-end wafer capacity (Million Wafers Per Month)
+  y2025: { w300_m: 9.10, w200_m: 7.67, w150_eq200_m: 5.55, total_eq200_m: 33.70 }
+  y2026: { w300_m: 9.80, w200_m: 7.90, w150_eq200_m: 5.80, total_eq200_m: 35.75 }
+  y2027: { w300_m: 10.45, w200_m: 8.06, w150_eq200_m: 6.00, total_eq200_m: 37.57 }
+  semi_300mm_memory_wpm: { y2026: 4.10, y2027: 4.20 }
+  new_300mm_fabs_starting: { y2026: 13, y2027: 23 }
+
+equipment_sales_usd_b:
+  # SEMI Mid-Year Forecast (Jul 14, 2026)
+  total_2025: 134.7
+  total_2026: 165.9
+  total_2027: 201.0
+  total_2028: 229.5
+  wfe_2025: 116.9
+  wfe_2026: 143.9
+  wfe_2027: 175.3
+  ate_test_2025: 11.7
+  ate_test_2026: 15.3
+  ate_test_2027: 18.0
+  asml_euv_units: { y2025: 48, y2026: 65, y2027_low_na: 85, y2027_high_na: 10 }
+
+wsts_revenue_usd_b:
+  # 2025 SIA/WSTS actual + WSTS Autumn 2026 (Dec 1, 2026) growth rates
+  y2025:
+    memory: 226.0
+    logic: 299.4
+    micro: 86.0
+    analog: 84.5
+    discrete: 33.5
+    opto: 43.3
+    sensors: 19.0
+  growth_2026:
+    memory: 3.45
+    logic: 0.55
+    micro: 0.27
+    analog: 0.20
+    discrete: 0.16
+    opto: 0.11
+    sensors: 0.01
+  growth_2027:
+    memory: 0.50
+    logic: 0.49
+    micro: 0.33
+    analog: 0.12
+    discrete: 0.11
+    opto: 0.09
+    sensors: 0.07
+  headline_official:
+    y2025_b: 791.7
+    y2026_b: 1800.0
+    y2027_b: 2600.0
+
+ai_supply_params:
+  # Core physics parameters for AI accelerator reconciliation & interactive simulator
+  y2026:
+    tsmc_cowos_wafers_k: 1275.0       # GS full-year output (avg ~106k WPM, exit ~130k WPM)
+    intel_emib_t_wafers_k: 0.0
+    non_accel_cowos_share: 0.12       # Server CPUs (Venice/Vera) & switches
+    cowos_good_pkgs_per_wafer: 12.6   # Blended CoWoS-L (~11) & CoWoS-S/R (~16)
+    big3_dram_wpm_k: 1700.0           # Samsung 720 + SK hynix 595 + Micron 385
+    hbm_wafer_share_pct: 23.0         # TrendForce Nov 2026
+    hbm_total_supply_gb_b: 4.41       # 35.3B Gb / 8 = 4.41B GB (~122.6M 36GB stack-eq)
+    avg_hbm_per_accel_gb: 215.0
+    hbm_sell_through_eff: 0.88
+    abf_tglass_fulfillment_pct: 102.0 # Full-year 2026 balanced (late-Q4 tightens to ~86-90%)
+    ate_test_capacity_mult: 1.00      # 2026 baseline test capacity (Blackwell 4x Hopper)
+    china_domestic_accel_m: 1.45      # Huawei Ascend ~1.05M + T-Head/Cambricon/Kunlunxin/Hygon
+  y2027:
+    tsmc_cowos_wafers_k: 2510.0       # MS demand 2,509k / GS supply up to 2,730k
+    intel_emib_t_wafers_k: 200.0      # 15-20k WPM CoWoS-equivalent
+    non_accel_cowos_share: 0.21       # Venice 210k + Vera CPUs + switches
+    cowos_good_pkgs_per_wafer: 12.3
+    big3_dram_wpm_k: 1825.0           # Samsung 765 + SK hynix 650 + Micron 410
+    hbm_wafer_share_pct: 30.0         # TrendForce Nov 2026 (~30% of Big 3 DRAM wafers)
+    hbm_total_supply_gb_b: 6.63       # ~53B Gb / 8 = 6.63B GB (~184M 36GB stack-eq)
+    avg_hbm_per_accel_gb: 285.0       # Rubin 288GB, MI450 288-432GB, TPU v8 256-384GB
+    hbm_sell_through_eff: 0.90
+    abf_tglass_fulfillment_pct: 80.0  # Counterpoint ~20% gap (GS bears 34%)
+    ate_test_capacity_mult: 1.75      # KYEC/ASE doubling capacity offset by Rubin 7x test time
+    china_domestic_accel_m: 2.35      # Ascend 950/960 ~1.65M + other domestic ~0.70M
+
+ai_vendor_mix_2026_2027:
+  - { vendor: "NVIDIA (Blackwell/Rubin)", process: "TSMC 4NP/N3P CoWoS-L", y2026_m: 7.25, y2027_m: 11.20, cowos_2026_k: 700, cowos_2027_k: 1222 }
+  - { vendor: "Google TPU (v6e/v7 Ironwood/v8)", process: "TSMC N3P/N2 + EMIB-T", y2026_m: 3.25, y2027_m: 5.00, cowos_2026_k: 260, cowos_2027_k: 560 }
+  - { vendor: "AWS Trainium (Trn2/Trn3)", process: "TSMC N3P CoWoS-R", y2026_m: 1.45, y2027_m: 2.40, cowos_2026_k: 95, cowos_2027_k: 175 }
+  - { vendor: "AMD Instinct (MI350/MI400/MI450)", process: "TSMC N3P/N2 SoIC+CoWoS-L", y2026_m: 0.98, y2027_m: 2.05, cowos_2026_k: 80, cowos_2027_k: 170 }
+  - { vendor: "Meta MTIA / MSFT Maia / Other ASIC", process: "TSMC N3/N2 CoWoS", y2026_m: 1.05, y2027_m: 2.45, cowos_2026_k: 90, cowos_2027_k: 210 }
+  - { vendor: "Huawei Ascend (910C/950/960)", process: "SMIC N+2/N+3 + Stockpile/CXMT", y2026_m: 1.08, y2027_m: 1.65, cowos_2026_k: 0, cowos_2027_k: 0 }
+  - { vendor: "China Other AI (T-Head/Cambricon/Kunlunxin)", process: "SMIC / Domestic OSAT", y2026_m: 0.39, y2027_m: 0.70, cowos_2026_k: 0, cowos_2027_k: 0 }
+
+company_capacities:
+  foundries:
+    - { company: "TSMC", region: "Taiwan/US/JP", share_2q26_pct: 72.5, wpm_2026_12eq_k: 1540, wpm_2027_12eq_k: 1730, util_2026_pct: 96.0, nodes: "N2(95k→170k), N3(185k→210k), N5/N4, CoWoS(130k→200k+)" }
+    - { company: "Samsung Foundry", region: "Korea/US", share_2q26_pct: 7.5, wpm_2026_12eq_k: 475, wpm_2027_12eq_k: 550, util_2026_pct: 78.0, nodes: "SF2/SF3/SF4 (4nm ~30k/mo swallowed by HBM4 base die)" }
+    - { company: "SMIC 中芯国际", region: "China", share_2q26_pct: 5.0, wpm_2026_12eq_k: 496, wpm_2027_12eq_k: 555, util_2026_pct: 97.3, nodes: "1,116.8k 8\"-eq WPM; N+2/N+3 DUV + 28nm/40nm/55nm" }
+    - { company: "UMC 联电", region: "Taiwan/SG", share_2q26_pct: 4.5, wpm_2026_12eq_k: 410, wpm_2027_12eq_k: 450, util_2026_pct: 92.0, nodes: "22/28nm (35% rev), 2027 blended ASP +10%" }
+    - { company: "GlobalFoundries", region: "US/EU/SG", share_2q26_pct: 4.0, wpm_2026_12eq_k: 300, wpm_2027_12eq_k: 320, util_2026_pct: 87.0, nodes: "12LP+/22FDX/RF-SOI/Silicon Photonics" }
+    - { company: "Intel Foundry", region: "US/IE", share_2q26_pct: 2.0, wpm_2026_12eq_k: 350, wpm_2027_12eq_k: 415, util_2026_pct: 82.0, nodes: "18A (~30k WPM, ~80% yield), 14A (6k in 2027), EMIB-T" }
+    - { company: "Hua Hong 华虹", region: "China", share_2q26_pct: 2.5, wpm_2026_12eq_k: 226, wpm_2027_12eq_k: 300, util_2026_pct: 100.0, nodes: "508k 8\"-eq WPM + Wuxi Fab 9B 55k 12\" + HLMC Fab 5" }
+    - { company: "Nexchip 晶合集成", region: "China", share_2q26_pct: 1.5, wpm_2026_12eq_k: 140, wpm_2027_12eq_k: 190, util_2026_pct: 96.0, nodes: "DDIC/CIS/PMIC 12\", Phase IV +55k WPM" }
+  dram:
+    - { company: "Samsung", region: "Korea", rev_share_2q26_pct: 39.4, hbm_share_2q26_pct: 33.0, wpm_2026_k: 720, wpm_2027_k: 765, hbm_gb_2026_b: 1.50, hbm_gb_2027_b: 2.44 }
+    - { company: "SK hynix", region: "Korea/China", rev_share_2q26_pct: 24.9, hbm_share_2q26_pct: 50.0, wpm_2026_k: 595, wpm_2027_k: 650, hbm_gb_2026_b: 2.13, hbm_gb_2027_b: 2.88 }
+    - { company: "Micron", region: "TW/JP/US", rev_share_2q26_pct: 23.3, hbm_share_2q26_pct: 18.0, wpm_2026_k: 385, wpm_2027_k: 410, hbm_gb_2026_b: 0.79, hbm_gb_2027_b: 1.31 }
+    - { company: "CXMT 长鑫存储", region: "China", rev_share_2q26_pct: 9.5, hbm_share_2q26_pct: 0.0, wpm_2026_k: 350, wpm_2027_k: 420, hbm_gb_2026_b: 0.01, hbm_gb_2027_b: 0.06 }
+    - { company: "Nanya/Winbond/Other", region: "Taiwan", rev_share_2q26_pct: 2.3, hbm_share_2q26_pct: 0.0, wpm_2026_k: 95, wpm_2027_k: 100, hbm_gb_2026_b: 0.0, hbm_gb_2027_b: 0.0 }
+  nand:
+    - { company: "Samsung", region: "Korea/China", rev_share_2q26_pct: 29.3, wpm_2026_k: 430, wpm_2027_k: 436, layers: "286L V9 → 400L V10" }
+    - { company: "SK hynix + Solidigm", region: "Korea/China", rev_share_2q26_pct: 18.1, wpm_2026_k: 320, wpm_2027_k: 326, layers: "321L → 375L (QLC eSSD)" }
+    - { company: "Kioxia + SanDisk JV", region: "Japan", rev_share_2q26_pct: 25.0, wpm_2026_k: 520, wpm_2027_k: 530, layers: "218L BiCS8 → 332L BiCS10" }
+    - { company: "Micron", region: "Singapore", rev_share_2q26_pct: 15.1, wpm_2026_k: 290, wpm_2027_k: 295, layers: "276L G9" }
+    - { company: "YMTC 长江存储", region: "China", rev_share_2q26_pct: 12.5, wpm_2026_k: 185, wpm_2027_k: 235, layers: "232L+ Xtacking (14-16.5% bit share, #3 globally)" }
+    - { company: "Other Specialty", region: "Global", rev_share_2q26_pct: 0.0, wpm_2026_k: 35, wpm_2027_k: 35, layers: "NOR / SLC" }
+
+chip_unit_ledger_billions:
+  - { id: "ai_accel", name: "AI加速芯片 (DC GPU + ASIC)", group: "IC", y2025: 0.0095, y2026: 0.0150, y2027: 0.0240, bottleneck: "2026 CoWoS-L → 2027 HBM4/ABF/Test" }
+  - { id: "server_cpu", name: "服务器与工作站CPU (x86+Arm)", group: "IC", y2025: 0.0320, y2026: 0.0420, y2027: 0.0600, bottleneck: "Agentic AI拉动; Arm 20%→30%" }
+  - { id: "pc_cpu_gpu", name: "PC CPU与独立显卡GPU", group: "IC", y2025: 0.3050, y2026: 0.2650, y2027: 0.2700, bottleneck: "PC受内存成本重挫(-11%~-20%)" }
+  - { id: "mobile_soc", name: "智能手机/平板 AP/SoC与基带", group: "IC", y2025: 1.5200, y2026: 1.3200, y2027: 1.2500, bottleneck: "手机-14%/-16.7%(26) & -6%(27)" }
+  - { id: "networking_rf", name: "网络交换/光通信DSP/Wi-Fi/RF", group: "IC", y2025: 18.50, y2026: 20.50, y2027: 22.80, bottleneck: "800G(>55M)+1.6T(20M→50M) 3nm DSP紧缺" }
+  - { id: "hbm_stacks", name: "HBM高带宽内存成品堆栈", group: "IC", y2025: 0.0650, y2026: 0.1226, y2027: 0.1840, bottleneck: "2027 100%售罄; 含14亿→22亿颗Die" }
+  - { id: "std_memory", name: "通用DRAM与NAND封装颗粒", group: "IC", y2025: 52.00, y2026: 56.00, y2027: 62.00, bottleneck: "DRAM紧缺 vs 2027 NAND转过剩" }
+  - { id: "mcu", name: "微控制器(MCU)与嵌入式MPU", group: "IC", y2025: 33.00, y2026: 35.50, y2027: 38.50, bottleneck: "成熟代工稼动率92%-100%, 车规工业补库" }
+  - { id: "analog_pmic", name: "模拟IC与电源管理(PMIC/VRM)", group: "IC", y2025: 225.00, y2026: 245.00, y2027: 268.00, bottleneck: "AI机柜多相电源爆发; NXP/TI提价" }
+  - { id: "other_logic", name: "其他逻辑(DDIC/BMC/Retimer/FPGA)", group: "IC", y2025: 65.00, y2026: 68.50, y2027: 73.50, bottleneck: "信骅BMC与PCIe Gen6高增" }
+  - { id: "discrete_power", name: "分立与功率器件(MOSFET/IGBT/SiC/GaN)", group: "OSD", y2025: 445.00, y2026: 480.00, y2027: 520.00, bottleneck: "全球颗数第一; 2027底英飞凌300mm GaN" }
+  - { id: "opto", name: "光电子(LED/激光器/CIS/光耦)", group: "OSD", y2025: 165.00, y2026: 175.00, y2027: 188.00, bottleneck: "AI光通信EML/CW激光器紧缺" }
+  - { id: "sensors_mems", name: "传感器与MEMS(IMU/雷达/LiDAR)", group: "OSD", y2025: 45.00, y2026: 47.00, y2027: 51.00, bottleneck: "汽车智驾与人形机器人增量" }
+
+global_chokepoints_18:
+  - { stage: "Materials", name: "Primary Gallium", holder: "Chinese refiners", country: "China", share_pct: 99, us_status: "Made abroad" }
+  - { stage: "Materials", name: "Rare Earth Refining", holder: "Chinese refiners", country: "China", share_pct: 91, us_status: "Made abroad" }
+  - { stage: "Materials", name: "High-Purity Quartz", holder: "Sibelco / TQC (Spruce Pine)", country: "USA", share_pct: 80, us_status: "Made in US" }
+  - { stage: "Materials", name: "EUV Photoresist", holder: "JSR / TOK / Shin-Etsu", country: "Japan", share_pct: 95, us_status: "Made abroad" }
+  - { stage: "Materials", name: "Sputtering Targets", holder: "JX Advanced Metals", country: "Japan", share_pct: 64, us_status: "Some US volume" }
+  - { stage: "Materials", name: "ABF Build-Up Film & T-Glass", holder: "Ajinomoto / Nittobo", country: "Japan", share_pct: 95, us_status: "Made abroad" }
+  - { stage: "Wafers/Masks", name: "300mm Silicon Wafers", holder: "Shin-Etsu / SUMCO", country: "Japan", share_pct: 52, us_status: "Some US volume" }
+  - { stage: "Wafers/Masks", name: "EUV Mask Blanks", holder: "AGC / Hoya", country: "Japan", share_pct: 98, us_status: "Made abroad" }
+  - { stage: "Design", name: "EDA Software", holder: "Synopsys / Cadence", country: "USA", share_pct: 85, us_status: "Made in US" }
+  - { stage: "Equipment", name: "EUV Lithography Scanners", holder: "ASML (+ Zeiss SMT)", country: "Netherlands", share_pct: 100, us_status: "Some US volume" }
+  - { stage: "Equipment", name: "Metrology & Inspection", holder: "KLA Corp", country: "USA", share_pct: 74, us_status: "Some US volume" }
+  - { stage: "Equipment", name: "Wafer Grinders & Saws", holder: "Disco Corp", country: "Japan", share_pct: 80, us_status: "Made abroad" }
+  - { stage: "Fabrication", name: "Leading-Edge Foundry (<=7nm)", holder: "TSMC", country: "Taiwan", share_pct: 73, us_status: "Some US volume" }
+  - { stage: "Fabrication", name: "HBM Memory Stacks", holder: "SK hynix / Samsung / Micron", country: "Korea", share_pct: 83, us_status: "US planned (2029)" }
+  - { stage: "Packaging/Test", name: "CoWoS-L 2.5D Packaging", holder: "TSMC", country: "Taiwan", share_pct: 92, us_status: "US planned (2028)" }
+  - { stage: "Packaging/Test", name: "Outsourced Assembly (OSAT)", holder: "ASE / SPIL", country: "Taiwan", share_pct: 45, us_status: "US planned (2028)" }
+  - { stage: "Packaging/Test", name: "Hybrid Bonders", holder: "BESI", country: "Netherlands", share_pct: 70, us_status: "Made abroad" }
+  - { stage: "Packaging/Test", name: "AI Chip ATE Testers", holder: "Advantest (+ Teradyne)", country: "Japan", share_pct: 65, us_status: "Made abroad" }
+
+memory_divergence_baseline:
+  dram_rev_2026_b: 680.5
+  dram_rev_2027_b: 1150.0     # TrendForce Nov 25, 2026 (+69% YoY)
+  nand_rev_2026_b: 325.0
+  nand_rev_2027_b: 419.3      # TrendForce Nov 25, 2026 (+29% YoY, downward revision)
+  nand_2027_bit_supply_growth_pct: 27.5   # 25-30%
+  nand_spot_recent_drop_pct: -22.0        # >20% drop late Nov 2026
+  nand_1q27_contract_forecast_pct: -5.0
+  dram_hbm_wafer_penalty_x: 3.2
+  dram_contract_yoy_mult: 5.0             # ~5x in a year
+  smartphone_2026_yoy_pct: -14.0          # Counterpoint -13.9%, IDC -16.7%
+  smartphone_2027_yoy_pct: -6.0
+  pc_2026_yoy_pct: -13.5                  # IDC -11.3% full year, Q3 -20.1%
+  korea_nov_2026_chip_exports_b: 62.98    # +264.9% YoY
+  korea_nov_2026_yoy_pct: 264.9
+
+china_ecosystem_baseline:
+  nbs_ic_output_2025_b: 484.28
+  nbs_ic_output_1h26_b: 279.80            # +23.1% YoY (>1.5B/day)
+  nbs_ic_output_2026e_b: 585.0
+  domestic_wfe_localization:
+    overall_pct: 35.0
+    etch_deposition_clean_pct: 48.0
+    lithography_pct: 18.0
+    metrology_inspection_pct: 10.0
+    ymtc_fab3_domestic_tools_pct: 52.0
+  huawei_hbm_stockpile_stacks_m: 11.7     # Pre-Dec 2024 SemiAnalysis estimate
+  huawei_hbm_consumed_by_end26_m: 7.4     # Modeled consumption across 910B/910C/950
+  cxmt_hbm3_yield_pct: 25.0
+  gallium_germanium_suspension_start: "2026-11-28"
+  gallium_germanium_suspension_end: "2027-01-27"
