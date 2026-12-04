@@ -21,9 +21,9 @@
 - **[WARNING] `GEO_GALLIUM_GERMANIUM_WINDOW` — 中国镓/锗/锑暂停出口管制窗口仅剩 57 天**
   - 指标：`57 days left (ends 2027-01-27)` | 规则：`0 <= days_remaining <= 65`
   - 研判：中国商务部两用物项临时暂停窗口（2026-11-28 至 2027-01-27）正在倒计时。中国掌控 99% 原生镓供给，若 2027-01-27 后未续期，GaAs/GaN 射频功率与光通信激光器供应链将再受冲击。
-- **[WARNING] `LOGISTICS_CHOKEPOINT_STRESS` — 核心海空货运枢纽处于临界拥堵（bab_el_mandeb）**
-  - 指标：`1 CRITICAL hubs (bab_el_mandeb)` | 规则：`any(hub.congestion_level == 'CRITICAL')`
-  - 研判：检测到 1 个半导体核心运输节点处于 CRITICAL 级负荷（bab_el_mandeb）：TPE/ICN 赴美全货机满载推高 Drewry 空运至 $4.47/kg（亚欧 +15%），红海绕行与霍尔木兹液氦溢价仍存。
+- **[WARNING] `LOGISTICS_CHOKEPOINT_STRESS` — 核心海空货运枢纽处于临界拥堵（DFW, bab_el_mandeb）**
+  - 指标：`2 CRITICAL hubs (DFW, bab_el_mandeb)` | 规则：`any(hub.congestion_level == 'CRITICAL')`
+  - 研判：检测到 2 个半导体核心运输节点处于 CRITICAL 级负荷（DFW, bab_el_mandeb）：TPE/ICN 赴美全货机满载推高 Drewry 空运至 $4.47/kg（亚欧 +15%），红海绕行与霍尔木兹液氦溢价仍存。
 - **[WATCH] `MOPS_ODM_FOUNDRY_SPREAD` — 台股 MOPS AI 服务器 ODM 营收增速显著领跑代工（机柜放量验证）**
   - 指标：`ODM Avg +97.0% vs TSMC +59.7%` | 规则：`|odm_avg_yoy - tsmc_yoy| >= 25 pct`
   - 研判：台湾五大 AI 服务器 ODM 最新月营收平均同比 +97.0%，高于 TSMC 单月同比 +59.7% （剪刀差 +37.3 pct），印证整机柜（GB300/VR200）高单价交付正加速变现，需持续跟踪存货周转。
