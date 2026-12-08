@@ -3571,5 +3571,4029 @@ window.__SEMI_OSINT_SNAPSHOT__ = {
         "apple_pct": -1.0
       }
     }
-  ]
+  ],
+  "robotics_supply": {
+    "as_of_date": "2026-12-07",
+    "version": "2026.12.7-robotics",
+    "fx_cny_per_usd": 6.71,
+    "tiers": [
+      {
+        "tier": 0,
+        "key": "commodity",
+        "label": "T0 大宗商品 / 矿产"
+      },
+      {
+        "tier": 1,
+        "key": "material",
+        "label": "T1 材料与制造母机"
+      },
+      {
+        "tier": 2,
+        "key": "component",
+        "label": "T2 核心零部件"
+      },
+      {
+        "tier": 3,
+        "key": "module",
+        "label": "T3 子系统 / 模组"
+      },
+      {
+        "tier": 4,
+        "key": "product",
+        "label": "T4 整机终端"
+      }
+    ],
+    "risk_model": {
+      "weights": {
+        "concentration": 0.2,
+        "country": 0.15,
+        "substitutability": 0.2,
+        "lead_time": 0.1,
+        "policy": 0.2,
+        "tightness": 0.15
+      },
+      "levels": {
+        "red_min": 65.0,
+        "amber_min": 45.0
+      },
+      "chokepoint_min_score": 45.0,
+      "policy_scale": {
+        "0": "无已知管制",
+        "1": "观察名单 / 潜在管制",
+        "2": "已公告但暂停 / 定向限制（存在悬崖日）",
+        "3": "许可制已生效（全目的地）"
+      }
+    },
+    "commodity_prices": {
+      "ndpr_oxide_usd_kg": {
+        "value": 98.29,
+        "as_of": "2026-12-07",
+        "source": "SMM Pr-Nd oxide (VAT excl.)",
+        "confidence": "B"
+      },
+      "dy_oxide_domestic_usd_kg": {
+        "value": 196.18,
+        "as_of": "2026-12-07",
+        "source": "SMM dysprosium oxide, China domestic",
+        "confidence": "B"
+      },
+      "dy_oxide_fob_usd_kg": {
+        "value": 326.0,
+        "as_of": "2026-12-02",
+        "source": "SMM dysprosium oxide FOB China",
+        "confidence": "B"
+      },
+      "copper_usd_t": {
+        "value": 12106.5,
+        "as_of": "2026-12-04",
+        "source": "LME official cash settlement",
+        "confidence": "B"
+      },
+      "aluminum_usd_t": {
+        "value": 2997.5,
+        "as_of": "2026-12-04",
+        "source": "LME official cash settlement",
+        "confidence": "B"
+      }
+    },
+    "material_model": {
+      "ndpr_oxide_kg_per_kg_magnet": 0.34,
+      "dy_oxide_kg_per_kg_dy": 1.148
+    },
+    "nodes": [
+      {
+        "id": "c_ndpr",
+        "tier": 0,
+        "name": "氧化镨钕 (NdPr)",
+        "name_en": "NdPr oxide",
+        "category": "稀土轻稀土",
+        "holders": "北方稀土、中国稀土集团；海外 Lynas、MP Materials",
+        "top3_share_pct": 70,
+        "max_country": "China",
+        "max_country_share_pct": 91,
+        "china_share_pct": 91,
+        "substitutability": 4,
+        "lead_time_weeks": 8,
+        "policy_severity": 2,
+        "policy_note": "Nd/Pr 元素本身未列管；但域外 0.1% 规则仅暂停至 2027-01-10",
+        "supply_tightness": 40,
+        "price": {
+          "value": 98.29,
+          "unit": "USD/kg",
+          "as_of": "2026-12-07",
+          "source": "SMM"
+        },
+        "inputs": [],
+        "confidence": "B",
+        "note": "每台机器人用量仅公斤级，价格冲击对 BOM 影响小；真正风险是分离产能 91% 集中与域外规则悬崖",
+        "risk_factors": {
+          "concentration": 70.0,
+          "country": 91.0,
+          "substitutability": 75.0,
+          "lead_time": 15.4,
+          "policy": 66.7,
+          "tightness": 40.0
+        },
+        "risk_score": 63.5,
+        "risk_level": "amber",
+        "is_chokepoint": true,
+        "upstream_ids": [],
+        "downstream_ids": [
+          "m_ndfeb"
+        ],
+        "products_exposed": [
+          "p_yam",
+          "p_fr3",
+          "p_unitree_g1",
+          "p_optimus"
+        ]
+      },
+      {
+        "id": "c_dy_tb",
+        "tier": 0,
+        "name": "镝 / 铽 重稀土",
+        "name_en": "Dysprosium / Terbium",
+        "category": "稀土重稀土",
+        "holders": "中国稀土集团、广晟有色、北方稀土；缅甸离子型矿供料",
+        "top3_share_pct": 90,
+        "max_country": "China",
+        "max_country_share_pct": 99,
+        "china_share_pct": 99,
+        "substitutability": 4,
+        "lead_time_weeks": 9,
+        "policy_severity": 3,
+        "policy_note": "MOFCOM/GAC 2025-18 号公告 (2025-04-04 起) 1C904/1C905 许可制生效，审批 45 个工作日；含镝铽钕铁硼磁体同样需许可",
+        "supply_tightness": 70,
+        "price": {
+          "value": 196.18,
+          "unit": "USD/kg (Dy2O3 国内)",
+          "as_of": "2026-12-07",
+          "source": "SMM"
+        },
+        "inputs": [],
+        "confidence": "A",
+        "note": "高温伺服电机磁体矫顽力依赖镝铽；晶界扩散可降用量，但耐 120°C+ 牌号难以完全去重稀土",
+        "risk_factors": {
+          "concentration": 90.0,
+          "country": 99.0,
+          "substitutability": 75.0,
+          "lead_time": 17.3,
+          "policy": 100.0,
+          "tightness": 70.0
+        },
+        "risk_score": 80.1,
+        "risk_level": "red",
+        "is_chokepoint": true,
+        "upstream_ids": [],
+        "downstream_ids": [
+          "m_ndfeb"
+        ],
+        "products_exposed": [
+          "p_yam",
+          "p_fr3",
+          "p_unitree_g1",
+          "p_optimus"
+        ]
+      },
+      {
+        "id": "c_copper",
+        "tier": 0,
+        "name": "电解铜",
+        "name_en": "Refined copper",
+        "category": "基本金属",
+        "holders": "江西铜业、紫金、Codelco、Freeport、Glencore",
+        "top3_share_pct": 30,
+        "max_country": "China",
+        "max_country_share_pct": 45,
+        "china_share_pct": 45,
+        "substitutability": 3,
+        "lead_time_weeks": 4,
+        "policy_severity": 0,
+        "policy_note": "无出口管制",
+        "supply_tightness": 55,
+        "price": {
+          "value": 12106.5,
+          "unit": "USD/t",
+          "as_of": "2026-12-04",
+          "source": "LME cash"
+        },
+        "inputs": [],
+        "confidence": "B",
+        "note": "电机绕组、线束主材；价格处于高位但单台用量 0.4–6 kg",
+        "risk_factors": {
+          "concentration": 30.0,
+          "country": 45.0,
+          "substitutability": 50.0,
+          "lead_time": 7.7,
+          "policy": 0.0,
+          "tightness": 55.0
+        },
+        "risk_score": 31.8,
+        "risk_level": "green",
+        "is_chokepoint": false,
+        "upstream_ids": [],
+        "downstream_ids": [
+          "m_magnet_wire"
+        ],
+        "products_exposed": [
+          "p_yam",
+          "p_fr3",
+          "p_unitree_g1",
+          "p_optimus"
+        ]
+      },
+      {
+        "id": "c_aluminum",
+        "tier": 0,
+        "name": "原铝",
+        "name_en": "Primary aluminium",
+        "category": "基本金属",
+        "holders": "中国宏桥、中铝、Rusal、Rio Tinto",
+        "top3_share_pct": 30,
+        "max_country": "China",
+        "max_country_share_pct": 59,
+        "china_share_pct": 59,
+        "substitutability": 2,
+        "lead_time_weeks": 4,
+        "policy_severity": 0,
+        "policy_note": "无出口管制",
+        "supply_tightness": 30,
+        "price": {
+          "value": 2997.5,
+          "unit": "USD/t",
+          "as_of": "2026-12-04",
+          "source": "LME cash"
+        },
+        "inputs": [],
+        "confidence": "B",
+        "note": "结构件主材（6061/7075 CNC 或压铸）",
+        "risk_factors": {
+          "concentration": 30.0,
+          "country": 59.0,
+          "substitutability": 25.0,
+          "lead_time": 7.7,
+          "policy": 0.0,
+          "tightness": 30.0
+        },
+        "risk_score": 25.1,
+        "risk_level": "green",
+        "is_chokepoint": false,
+        "upstream_ids": [],
+        "downstream_ids": [
+          "m_al_structure"
+        ],
+        "products_exposed": [
+          "p_yam",
+          "p_fr3",
+          "p_unitree_g1",
+          "p_optimus"
+        ]
+      },
+      {
+        "id": "c_bearing_steel",
+        "tier": 0,
+        "name": "高洁净轴承钢 / 柔轮特种钢",
+        "name_en": "High-cleanliness bearing & flexspline steel",
+        "category": "特钢",
+        "holders": "山阳特殊制钢 / Ovako (日本制铁系)、宝钢、中信特钢",
+        "top3_share_pct": 55,
+        "max_country": "Japan",
+        "max_country_share_pct": 50,
+        "china_share_pct": 35,
+        "substitutability": 3,
+        "lead_time_weeks": 16,
+        "policy_severity": 0,
+        "policy_note": "无出口管制",
+        "supply_tightness": 45,
+        "inputs": [],
+        "confidence": "C",
+        "note": "谐波柔轮寿命瓶颈：HDS 用 ≤50ppm 杂质特钢达 15,000h+，国产 8,000–12,000h（宝钢新钢种突破 12,000h）",
+        "risk_factors": {
+          "concentration": 55.0,
+          "country": 50.0,
+          "substitutability": 50.0,
+          "lead_time": 30.8,
+          "policy": 0.0,
+          "tightness": 45.0
+        },
+        "risk_score": 38.3,
+        "risk_level": "green",
+        "is_chokepoint": false,
+        "upstream_ids": [],
+        "downstream_ids": [
+          "m_special_steel"
+        ],
+        "products_exposed": [
+          "p_yam",
+          "p_fr3",
+          "p_unitree_g1",
+          "p_optimus"
+        ]
+      },
+      {
+        "id": "c_gallium",
+        "tier": 0,
+        "name": "金属镓",
+        "name_en": "Gallium",
+        "category": "小金属",
+        "holders": "中国铝业系、东方希望等氧化铝副产",
+        "top3_share_pct": 60,
+        "max_country": "China",
+        "max_country_share_pct": 99,
+        "china_share_pct": 99,
+        "substitutability": 2,
+        "lead_time_weeks": 8,
+        "policy_severity": 3,
+        "policy_note": "2023-08 起通用出口许可；对美禁令暂停至 2027-01-27",
+        "supply_tightness": 50,
+        "price": {
+          "value": 233.87,
+          "unit": "USD/kg (99.99% 国内)",
+          "as_of": "2026-12-01",
+          "source": "SMM"
+        },
+        "inputs": [],
+        "confidence": "A",
+        "note": "影响 GaN 电机驱动功率器件；目前机器人驱动以硅 MOSFET 为主，暴露度有限",
+        "risk_factors": {
+          "concentration": 60.0,
+          "country": 99.0,
+          "substitutability": 25.0,
+          "lead_time": 15.4,
+          "policy": 100.0,
+          "tightness": 50.0
+        },
+        "risk_score": 60.9,
+        "risk_level": "amber",
+        "is_chokepoint": true,
+        "upstream_ids": [],
+        "downstream_ids": [
+          "m_power_semis"
+        ],
+        "products_exposed": [
+          "p_yam",
+          "p_fr3",
+          "p_unitree_g1"
+        ]
+      },
+      {
+        "id": "c_mature_silicon",
+        "tier": 0,
+        "name": "成熟制程晶圆 (28–180nm)",
+        "name_en": "Mature-node wafer capacity",
+        "category": "半导体产能",
+        "holders": "TSMC、UMC、SMIC、华虹、GlobalFoundries",
+        "top3_share_pct": 50,
+        "max_country": "China",
+        "max_country_share_pct": 33,
+        "china_share_pct": 33,
+        "substitutability": 2,
+        "lead_time_weeks": 16,
+        "policy_severity": 1,
+        "policy_note": "美方对中国成熟制程芯片的 301 调查 / 关税观察",
+        "supply_tightness": 35,
+        "inputs": [],
+        "confidence": "C",
+        "note": "MCU、编码器 IC、栅极驱动、CAN 收发器的产能来源；详见全产业链总控台",
+        "risk_factors": {
+          "concentration": 50.0,
+          "country": 33.0,
+          "substitutability": 25.0,
+          "lead_time": 30.8,
+          "policy": 33.3,
+          "tightness": 35.0
+        },
+        "risk_score": 34.9,
+        "risk_level": "green",
+        "is_chokepoint": false,
+        "upstream_ids": [],
+        "downstream_ids": [
+          "k_compute",
+          "m_mcu_ic",
+          "m_power_semis"
+        ],
+        "products_exposed": [
+          "p_yam",
+          "p_fr3",
+          "p_unitree_g1",
+          "p_optimus"
+        ]
+      },
+      {
+        "id": "c_li_graphite",
+        "tier": 0,
+        "name": "锂 / 石墨负极材料",
+        "name_en": "Lithium & graphite anode",
+        "category": "电池矿产",
+        "holders": "天齐、赣锋、Albemarle、SQM；石墨负极 贝特瑞、璞泰来",
+        "top3_share_pct": 45,
+        "max_country": "China",
+        "max_country_share_pct": 95,
+        "china_share_pct": 95,
+        "substitutability": 3,
+        "lead_time_weeks": 6,
+        "policy_severity": 2,
+        "policy_note": "石墨对美最终用户审查暂停至 2027-01-27",
+        "supply_tightness": 20,
+        "inputs": [],
+        "confidence": "B",
+        "note": "人形机器人电池仅占 BOM 0.5–10%，机械臂多为市电供电",
+        "risk_factors": {
+          "concentration": 45.0,
+          "country": 95.0,
+          "substitutability": 50.0,
+          "lead_time": 11.5,
+          "policy": 66.7,
+          "tightness": 20.0
+        },
+        "risk_score": 50.7,
+        "risk_level": "amber",
+        "is_chokepoint": true,
+        "upstream_ids": [],
+        "downstream_ids": [
+          "m_cells"
+        ],
+        "products_exposed": [
+          "p_unitree_g1",
+          "p_optimus"
+        ]
+      },
+      {
+        "id": "m_ndfeb",
+        "tier": 1,
+        "name": "烧结钕铁硼磁体",
+        "name_en": "Sintered NdFeB magnets",
+        "category": "磁材",
+        "holders": "金力永磁、宁波韵升、中科三环、正海；Proterial、信越、TDK、VAC",
+        "top3_share_pct": 35,
+        "max_country": "China",
+        "max_country_share_pct": 90,
+        "china_share_pct": 90,
+        "substitutability": 4,
+        "lead_time_weeks": 12,
+        "policy_severity": 3,
+        "policy_note": "含镝/铽牌号需 1C904.a.4 / 1C905.a.4 许可；不含镝铽的普通牌号不列管",
+        "supply_tightness": 55,
+        "inputs": [
+          "c_ndpr",
+          "c_dy_tb"
+        ],
+        "confidence": "A",
+        "note": "所有伺服/关节电机的共同上游；海外采购需提供成分声明并排队许可",
+        "risk_factors": {
+          "concentration": 35.0,
+          "country": 90.0,
+          "substitutability": 75.0,
+          "lead_time": 23.1,
+          "policy": 100.0,
+          "tightness": 55.0
+        },
+        "risk_score": 66.1,
+        "risk_level": "red",
+        "is_chokepoint": true,
+        "upstream_ids": [
+          "c_dy_tb",
+          "c_ndpr"
+        ],
+        "downstream_ids": [
+          "k_encoder",
+          "k_frameless_motor",
+          "k_micro_motor"
+        ],
+        "products_exposed": [
+          "p_yam",
+          "p_fr3",
+          "p_unitree_g1",
+          "p_optimus"
+        ]
+      },
+      {
+        "id": "m_magnet_wire",
+        "tier": 1,
+        "name": "漆包铜线",
+        "name_en": "Enamelled magnet wire",
+        "category": "电工材料",
+        "holders": "精达股份、Superior Essex、Elektrisola",
+        "top3_share_pct": 25,
+        "max_country": "China",
+        "max_country_share_pct": 55,
+        "china_share_pct": 55,
+        "substitutability": 1,
+        "lead_time_weeks": 4,
+        "policy_severity": 0,
+        "policy_note": "无",
+        "supply_tightness": 20,
+        "inputs": [
+          "c_copper"
+        ],
+        "confidence": "C",
+        "note": "低风险，跟随铜价",
+        "risk_factors": {
+          "concentration": 25.0,
+          "country": 55.0,
+          "substitutability": 0.0,
+          "lead_time": 7.7,
+          "policy": 0.0,
+          "tightness": 20.0
+        },
+        "risk_score": 17.0,
+        "risk_level": "green",
+        "is_chokepoint": false,
+        "upstream_ids": [
+          "c_copper"
+        ],
+        "downstream_ids": [
+          "k_brake",
+          "k_frameless_motor",
+          "k_micro_motor"
+        ],
+        "products_exposed": [
+          "p_yam",
+          "p_fr3",
+          "p_unitree_g1",
+          "p_optimus"
+        ]
+      },
+      {
+        "id": "m_al_structure",
+        "tier": 1,
+        "name": "铝合金棒材 / 压铸件",
+        "name_en": "Aluminium billet & castings",
+        "category": "结构材料",
+        "holders": "南山铝业、Constellium、Hydro；区域 CNC 与压铸厂",
+        "top3_share_pct": 20,
+        "max_country": "China",
+        "max_country_share_pct": 55,
+        "china_share_pct": 55,
+        "substitutability": 1,
+        "lead_time_weeks": 4,
+        "policy_severity": 0,
+        "policy_note": "无",
+        "supply_tightness": 25,
+        "inputs": [
+          "c_aluminum"
+        ],
+        "confidence": "C",
+        "note": "YAM 为 6061 整料 CNC；FR3 为铝压铸 + 机加",
+        "risk_factors": {
+          "concentration": 20.0,
+          "country": 55.0,
+          "substitutability": 0.0,
+          "lead_time": 7.7,
+          "policy": 0.0,
+          "tightness": 25.0
+        },
+        "risk_score": 16.8,
+        "risk_level": "green",
+        "is_chokepoint": false,
+        "upstream_ids": [
+          "c_aluminum"
+        ],
+        "downstream_ids": [
+          "k_ft6",
+          "s_structure"
+        ],
+        "products_exposed": [
+          "p_yam",
+          "p_fr3",
+          "p_unitree_g1",
+          "p_optimus"
+        ]
+      },
+      {
+        "id": "m_special_steel",
+        "tier": 1,
+        "name": "齿轮 / 轴承热处理钢件",
+        "name_en": "Heat-treated gear & bearing steel parts",
+        "category": "特钢加工",
+        "holders": "日系特钢 + 本地热处理（真空渗氮 / 渗碳）",
+        "top3_share_pct": 40,
+        "max_country": "Japan",
+        "max_country_share_pct": 40,
+        "china_share_pct": 40,
+        "substitutability": 3,
+        "lead_time_weeks": 12,
+        "policy_severity": 0,
+        "policy_note": "无",
+        "supply_tightness": 45,
+        "inputs": [
+          "c_bearing_steel"
+        ],
+        "confidence": "C",
+        "note": "决定减速器 / 轴承寿命与批次一致性（国产寿命离散 10–15% vs 日系 ≤5%）",
+        "risk_factors": {
+          "concentration": 40.0,
+          "country": 40.0,
+          "substitutability": 50.0,
+          "lead_time": 23.1,
+          "policy": 0.0,
+          "tightness": 45.0
+        },
+        "risk_score": 33.1,
+        "risk_level": "green",
+        "is_chokepoint": false,
+        "upstream_ids": [
+          "c_bearing_steel"
+        ],
+        "downstream_ids": [
+          "k_brake",
+          "k_crossed_bearing",
+          "k_cycloid_rv",
+          "k_frameless_motor",
+          "k_harmonic",
+          "k_joint_torque_sensor",
+          "k_planetary",
+          "k_roller_screw"
+        ],
+        "products_exposed": [
+          "p_yam",
+          "p_fr3",
+          "p_unitree_g1",
+          "p_optimus"
+        ]
+      },
+      {
+        "id": "m_strain_gauge",
+        "tier": 1,
+        "name": "箔式应变片",
+        "name_en": "Foil strain gauges",
+        "category": "传感材料",
+        "holders": "HBK (Spectris)、Vishay Precision Group、Kyowa、中航电测",
+        "top3_share_pct": 60,
+        "max_country": "USA",
+        "max_country_share_pct": 35,
+        "china_share_pct": 25,
+        "substitutability": 2,
+        "lead_time_weeks": 8,
+        "policy_severity": 0,
+        "policy_note": "无",
+        "supply_tightness": 35,
+        "inputs": [],
+        "confidence": "C",
+        "note": "关节力矩 / 六维力传感器的敏感元件",
+        "risk_factors": {
+          "concentration": 60.0,
+          "country": 35.0,
+          "substitutability": 25.0,
+          "lead_time": 15.4,
+          "policy": 0.0,
+          "tightness": 35.0
+        },
+        "risk_score": 29.0,
+        "risk_level": "green",
+        "is_chokepoint": false,
+        "upstream_ids": [],
+        "downstream_ids": [
+          "k_ft6",
+          "k_joint_torque_sensor",
+          "k_tactile"
+        ],
+        "products_exposed": [
+          "p_fr3",
+          "p_optimus"
+        ]
+      },
+      {
+        "id": "m_power_semis",
+        "tier": 1,
+        "name": "功率 MOSFET / GaN / 栅极驱动",
+        "name_en": "Power MOSFET, GaN & gate drivers",
+        "category": "功率半导体",
+        "holders": "Infineon、onsemi、TI、ST、EPC、英诺赛科",
+        "top3_share_pct": 45,
+        "max_country": "Germany",
+        "max_country_share_pct": 25,
+        "china_share_pct": 30,
+        "substitutability": 2,
+        "lead_time_weeks": 14,
+        "policy_severity": 1,
+        "policy_note": "GaN 器件受镓出口许可间接影响",
+        "supply_tightness": 35,
+        "inputs": [
+          "c_mature_silicon",
+          "c_gallium"
+        ],
+        "confidence": "C",
+        "note": "关节驱动板功率级",
+        "risk_factors": {
+          "concentration": 45.0,
+          "country": 25.0,
+          "substitutability": 25.0,
+          "lead_time": 26.9,
+          "policy": 33.3,
+          "tightness": 35.0
+        },
+        "risk_score": 32.4,
+        "risk_level": "green",
+        "is_chokepoint": false,
+        "upstream_ids": [
+          "c_gallium",
+          "c_mature_silicon"
+        ],
+        "downstream_ids": [
+          "k_driver",
+          "s_controller"
+        ],
+        "products_exposed": [
+          "p_yam",
+          "p_fr3",
+          "p_unitree_g1"
+        ]
+      },
+      {
+        "id": "m_mcu_ic",
+        "tier": 1,
+        "name": "MCU / 编码器 IC / CAN·EtherCAT 收发器",
+        "name_en": "MCU, encoder ASIC & fieldbus transceivers",
+        "category": "控制芯片",
+        "holders": "ST、TI、NXP、Renesas、Infineon、兆易创新；编码器 IC: ams OSRAM、MPS、iC-Haus",
+        "top3_share_pct": 50,
+        "max_country": "USA",
+        "max_country_share_pct": 30,
+        "china_share_pct": 20,
+        "substitutability": 2,
+        "lead_time_weeks": 16,
+        "policy_severity": 1,
+        "policy_note": "成熟制程关税 / 原产地规则观察",
+        "supply_tightness": 40,
+        "inputs": [
+          "c_mature_silicon"
+        ],
+        "confidence": "C",
+        "note": "每个关节 1 颗 MCU + 1–2 颗编码器 IC；FR3 级别另含 FPGA / 安全 MCU",
+        "risk_factors": {
+          "concentration": 50.0,
+          "country": 30.0,
+          "substitutability": 25.0,
+          "lead_time": 30.8,
+          "policy": 33.3,
+          "tightness": 40.0
+        },
+        "risk_score": 35.2,
+        "risk_level": "green",
+        "is_chokepoint": false,
+        "upstream_ids": [
+          "c_mature_silicon"
+        ],
+        "downstream_ids": [
+          "k_driver",
+          "k_encoder",
+          "k_tactile",
+          "k_vision",
+          "s_controller"
+        ],
+        "products_exposed": [
+          "p_yam",
+          "p_fr3",
+          "p_unitree_g1",
+          "p_optimus"
+        ]
+      },
+      {
+        "id": "m_cells",
+        "tier": 1,
+        "name": "锂离子电芯",
+        "name_en": "Li-ion cells",
+        "category": "电池",
+        "holders": "宁德时代、比亚迪、亿纬锂能、松下、三星 SDI",
+        "top3_share_pct": 60,
+        "max_country": "China",
+        "max_country_share_pct": 78,
+        "china_share_pct": 78,
+        "substitutability": 2,
+        "lead_time_weeks": 6,
+        "policy_severity": 1,
+        "policy_note": "电池技术出口管制观察",
+        "supply_tightness": 15,
+        "inputs": [
+          "c_li_graphite"
+        ],
+        "confidence": "C",
+        "note": "供给过剩，非卡点",
+        "risk_factors": {
+          "concentration": 60.0,
+          "country": 78.0,
+          "substitutability": 25.0,
+          "lead_time": 11.5,
+          "policy": 33.3,
+          "tightness": 15.0
+        },
+        "risk_score": 38.8,
+        "risk_level": "green",
+        "is_chokepoint": false,
+        "upstream_ids": [
+          "c_li_graphite"
+        ],
+        "downstream_ids": [
+          "k_battery_pack"
+        ],
+        "products_exposed": [
+          "p_unitree_g1",
+          "p_optimus"
+        ]
+      },
+      {
+        "id": "m_thread_grinder",
+        "tier": 1,
+        "name": "精密螺纹磨床 / 齿轮加工母机",
+        "name_en": "Precision thread grinders & gear machine tools",
+        "category": "制造装备",
+        "holders": "Reishauer、Studer/Kellenberger (CH)、Matrix/Holroyd (UK)、Kapp Niles (DE)、三菱重工/樫藤 (JP)；国产 秦川、科之鑫(双林)",
+        "top3_share_pct": 60,
+        "max_country": "Switzerland",
+        "max_country_share_pct": 45,
+        "china_share_pct": 20,
+        "substitutability": 4,
+        "lead_time_weeks": 78,
+        "policy_severity": 0,
+        "policy_note": "高端机床受瓦森纳 / 各国出口许可审查，但未见针对性禁令",
+        "supply_tightness": 90,
+        "inputs": [],
+        "confidence": "C",
+        "note": "五轴行星螺纹磨床单台约 $1.2M、交期约 18 个月（单一来源）；双林收购科之鑫将设备成本从 ¥1000 万降至 ¥300 万",
+        "risk_factors": {
+          "concentration": 60.0,
+          "country": 45.0,
+          "substitutability": 75.0,
+          "lead_time": 100.0,
+          "policy": 0.0,
+          "tightness": 90.0
+        },
+        "risk_score": 57.2,
+        "risk_level": "amber",
+        "is_chokepoint": true,
+        "upstream_ids": [],
+        "downstream_ids": [
+          "k_cycloid_rv",
+          "k_harmonic",
+          "k_roller_screw"
+        ],
+        "products_exposed": [
+          "p_fr3",
+          "p_optimus"
+        ]
+      },
+      {
+        "id": "k_frameless_motor",
+        "tier": 2,
+        "name": "无框力矩电机 / 关节 PMSM",
+        "name_en": "Frameless torque motors / joint PMSM",
+        "category": "电机",
+        "holders": "Kollmorgen、Parker、Allied Motion、TQ RoboDrive；步科、兆威、汇川；整机厂自研（Unitree、Tesla、Franka/Agile）",
+        "top3_share_pct": 35,
+        "max_country": "China",
+        "max_country_share_pct": 60,
+        "china_share_pct": 60,
+        "substitutability": 2,
+        "lead_time_weeks": 10,
+        "policy_severity": 0,
+        "policy_note": "自身无管制，风险由磁体传导",
+        "supply_tightness": 40,
+        "inputs": [
+          "m_ndfeb",
+          "m_magnet_wire",
+          "m_special_steel"
+        ],
+        "confidence": "C",
+        "note": "电机本体可多源，卡点在上游含镝铽磁体",
+        "risk_factors": {
+          "concentration": 35.0,
+          "country": 60.0,
+          "substitutability": 25.0,
+          "lead_time": 19.2,
+          "policy": 0.0,
+          "tightness": 40.0
+        },
+        "risk_score": 28.9,
+        "risk_level": "green",
+        "is_chokepoint": false,
+        "upstream_ids": [
+          "c_bearing_steel",
+          "c_copper",
+          "c_dy_tb",
+          "c_ndpr",
+          "m_magnet_wire",
+          "m_ndfeb",
+          "m_special_steel"
+        ],
+        "downstream_ids": [
+          "p_fr3",
+          "p_optimus",
+          "s_harmonic_joint",
+          "s_linear_actuator",
+          "s_qdd_module"
+        ],
+        "products_exposed": [
+          "p_yam",
+          "p_fr3",
+          "p_unitree_g1",
+          "p_optimus"
+        ]
+      },
+      {
+        "id": "k_harmonic",
+        "tier": 2,
+        "name": "谐波减速器",
+        "name_en": "Harmonic (strain-wave) reducer",
+        "category": "精密减速器",
+        "holders": "Harmonic Drive Systems 58%、绿的谐波 15%、来福谐波 4.8%、大族 3.4%（2024 全球营收口径）",
+        "top3_share_pct": 77.8,
+        "max_country": "Japan",
+        "max_country_share_pct": 58,
+        "china_share_pct": 25,
+        "substitutability": 3,
+        "lead_time_weeks": 16,
+        "policy_severity": 0,
+        "policy_note": "无",
+        "supply_tightness": 55,
+        "price": {
+          "value": 1246,
+          "unit": "CNY/台 (绿的 2025 均价)",
+          "as_of": "2025-12-31",
+          "source": "robotichina.com"
+        },
+        "inputs": [
+          "m_special_steel",
+          "m_thread_grinder"
+        ],
+        "confidence": "B",
+        "note": "高端 (半导体/医疗/科研臂) 仍依赖 HDS IH 齿形与 ≤0.5 arcmin 回差；国产 ≤1 arcmin、寿命短 20–40%",
+        "risk_factors": {
+          "concentration": 77.8,
+          "country": 58.0,
+          "substitutability": 50.0,
+          "lead_time": 30.8,
+          "policy": 0.0,
+          "tightness": 55.0
+        },
+        "risk_score": 45.6,
+        "risk_level": "amber",
+        "is_chokepoint": true,
+        "upstream_ids": [
+          "c_bearing_steel",
+          "m_special_steel",
+          "m_thread_grinder"
+        ],
+        "downstream_ids": [
+          "p_fr3",
+          "p_optimus",
+          "s_harmonic_joint"
+        ],
+        "products_exposed": [
+          "p_fr3",
+          "p_optimus"
+        ]
+      },
+      {
+        "id": "k_planetary",
+        "tier": 2,
+        "name": "精密行星齿轮箱 (QDD 用)",
+        "name_en": "Precision planetary gearbox (QDD)",
+        "category": "精密减速器",
+        "holders": "达妙、宇树、CubeMars、MyActuator 等多为自制；Neugart、Wittenstein (工业级)",
+        "top3_share_pct": 30,
+        "max_country": "China",
+        "max_country_share_pct": 70,
+        "china_share_pct": 70,
+        "substitutability": 1,
+        "lead_time_weeks": 6,
+        "policy_severity": 0,
+        "policy_note": "无",
+        "supply_tightness": 25,
+        "inputs": [
+          "m_special_steel"
+        ],
+        "confidence": "C",
+        "note": "10:1 / 40:1 低减速比、可反驱，规避谐波瓶颈；YAM / G1 路线核心",
+        "risk_factors": {
+          "concentration": 30.0,
+          "country": 70.0,
+          "substitutability": 0.0,
+          "lead_time": 11.5,
+          "policy": 0.0,
+          "tightness": 25.0
+        },
+        "risk_score": 21.4,
+        "risk_level": "green",
+        "is_chokepoint": false,
+        "upstream_ids": [
+          "c_bearing_steel",
+          "m_special_steel"
+        ],
+        "downstream_ids": [
+          "s_qdd_module"
+        ],
+        "products_exposed": [
+          "p_yam",
+          "p_unitree_g1"
+        ]
+      },
+      {
+        "id": "k_roller_screw",
+        "tier": 2,
+        "name": "行星滚柱丝杠",
+        "name_en": "Planetary roller screw",
+        "category": "线性传动",
+        "holders": "GSA+Rollvis (CH) >50%、Ewellix (Schaeffler)；国产 南京工艺、北特、五洲新春、双林（验证/小批量）",
+        "top3_share_pct": 70,
+        "max_country": "Switzerland",
+        "max_country_share_pct": 55,
+        "china_share_pct": 15,
+        "substitutability": 4,
+        "lead_time_weeks": 20,
+        "policy_severity": 0,
+        "policy_note": "无",
+        "supply_tightness": 85,
+        "inputs": [
+          "m_special_steel",
+          "m_thread_grinder"
+        ],
+        "confidence": "C",
+        "note": "中国市场进口依存 80–85%；国产动载荷约低 30%、良率 60–70%；扩产受螺纹磨床交期约束",
+        "risk_factors": {
+          "concentration": 70.0,
+          "country": 55.0,
+          "substitutability": 75.0,
+          "lead_time": 38.5,
+          "policy": 0.0,
+          "tightness": 85.0
+        },
+        "risk_score": 53.9,
+        "risk_level": "amber",
+        "is_chokepoint": true,
+        "upstream_ids": [
+          "c_bearing_steel",
+          "m_special_steel",
+          "m_thread_grinder"
+        ],
+        "downstream_ids": [
+          "p_optimus",
+          "s_linear_actuator"
+        ],
+        "products_exposed": [
+          "p_optimus"
+        ]
+      },
+      {
+        "id": "k_cycloid_rv",
+        "tier": 2,
+        "name": "RV / 摆线减速器",
+        "name_en": "RV / cycloidal reducer",
+        "category": "精密减速器",
+        "holders": "Nabtesco、住友重机；双环传动、中大力德",
+        "top3_share_pct": 70,
+        "max_country": "Japan",
+        "max_country_share_pct": 60,
+        "china_share_pct": 30,
+        "substitutability": 3,
+        "lead_time_weeks": 14,
+        "policy_severity": 0,
+        "policy_note": "无",
+        "supply_tightness": 40,
+        "inputs": [
+          "m_special_steel",
+          "m_thread_grinder"
+        ],
+        "confidence": "C",
+        "note": "人形髋 / 腰大扭矩关节备选；本页 4 款终端未直接使用",
+        "risk_factors": {
+          "concentration": 70.0,
+          "country": 60.0,
+          "substitutability": 50.0,
+          "lead_time": 26.9,
+          "policy": 0.0,
+          "tightness": 40.0
+        },
+        "risk_score": 41.7,
+        "risk_level": "green",
+        "is_chokepoint": false,
+        "upstream_ids": [
+          "c_bearing_steel",
+          "m_special_steel",
+          "m_thread_grinder"
+        ],
+        "downstream_ids": [],
+        "products_exposed": []
+      },
+      {
+        "id": "k_crossed_bearing",
+        "tier": 2,
+        "name": "交叉滚子 / 薄壁轴承",
+        "name_en": "Crossed-roller & thin-section bearings",
+        "category": "轴承",
+        "holders": "THK、IKO、NSK、Schaeffler (INA)、Kaydon (SKF)；洛轴、五洲新春、人本",
+        "top3_share_pct": 50,
+        "max_country": "Japan",
+        "max_country_share_pct": 50,
+        "china_share_pct": 30,
+        "substitutability": 2,
+        "lead_time_weeks": 12,
+        "policy_severity": 0,
+        "policy_note": "无",
+        "supply_tightness": 40,
+        "inputs": [
+          "m_special_steel"
+        ],
+        "confidence": "C",
+        "note": "YAM 与 G1 官方均标注关节集成交叉滚子轴承",
+        "risk_factors": {
+          "concentration": 50.0,
+          "country": 50.0,
+          "substitutability": 25.0,
+          "lead_time": 23.1,
+          "policy": 0.0,
+          "tightness": 40.0
+        },
+        "risk_score": 30.8,
+        "risk_level": "green",
+        "is_chokepoint": false,
+        "upstream_ids": [
+          "c_bearing_steel",
+          "m_special_steel"
+        ],
+        "downstream_ids": [
+          "p_fr3",
+          "p_optimus",
+          "p_yam",
+          "s_harmonic_joint",
+          "s_linear_actuator",
+          "s_qdd_module"
+        ],
+        "products_exposed": [
+          "p_yam",
+          "p_fr3",
+          "p_unitree_g1",
+          "p_optimus"
+        ]
+      },
+      {
+        "id": "k_encoder",
+        "tier": 2,
+        "name": "绝对值编码器 (光学 / 磁 / 感应)",
+        "name_en": "Absolute encoders",
+        "category": "传感器",
+        "holders": "Heidenhain、Renishaw/RLS、多摩川、Netzer；磁编 IC: ams OSRAM、MPS、iC-Haus；国产 禹衡光学",
+        "top3_share_pct": 50,
+        "max_country": "Germany",
+        "max_country_share_pct": 35,
+        "china_share_pct": 25,
+        "substitutability": 3,
+        "lead_time_weeks": 12,
+        "policy_severity": 0,
+        "policy_note": "无",
+        "supply_tightness": 40,
+        "inputs": [
+          "m_mcu_ic",
+          "m_ndfeb"
+        ],
+        "confidence": "C",
+        "note": "DM 系列为双 14-bit 单圈磁编（V4 升级 16-bit）；FR3 为电机侧 + 连杆侧双绝对值编码器",
+        "risk_factors": {
+          "concentration": 50.0,
+          "country": 35.0,
+          "substitutability": 50.0,
+          "lead_time": 23.1,
+          "policy": 0.0,
+          "tightness": 40.0
+        },
+        "risk_score": 33.6,
+        "risk_level": "green",
+        "is_chokepoint": false,
+        "upstream_ids": [
+          "c_dy_tb",
+          "c_mature_silicon",
+          "c_ndpr",
+          "m_mcu_ic",
+          "m_ndfeb"
+        ],
+        "downstream_ids": [
+          "p_fr3",
+          "p_optimus",
+          "s_gripper",
+          "s_harmonic_joint",
+          "s_linear_actuator",
+          "s_qdd_module"
+        ],
+        "products_exposed": [
+          "p_yam",
+          "p_fr3",
+          "p_unitree_g1",
+          "p_optimus"
+        ]
+      },
+      {
+        "id": "k_joint_torque_sensor",
+        "tier": 2,
+        "name": "关节力矩传感器",
+        "name_en": "Joint torque sensors",
+        "category": "力觉传感",
+        "holders": "Franka/DLR 自研、Sensodrive、坤维、蓝点触控",
+        "top3_share_pct": 55,
+        "max_country": "China",
+        "max_country_share_pct": 45,
+        "china_share_pct": 45,
+        "substitutability": 3,
+        "lead_time_weeks": 8,
+        "policy_severity": 0,
+        "policy_note": "无",
+        "supply_tightness": 50,
+        "inputs": [
+          "m_strain_gauge",
+          "m_special_steel"
+        ],
+        "confidence": "C",
+        "note": "FR3 7 轴全部集成连杆侧应变式力矩传感器（DLR 技术）；标定一致性与产线自动化是放量门槛",
+        "risk_factors": {
+          "concentration": 55.0,
+          "country": 45.0,
+          "substitutability": 50.0,
+          "lead_time": 15.4,
+          "policy": 0.0,
+          "tightness": 50.0
+        },
+        "risk_score": 36.8,
+        "risk_level": "green",
+        "is_chokepoint": false,
+        "upstream_ids": [
+          "c_bearing_steel",
+          "m_special_steel",
+          "m_strain_gauge"
+        ],
+        "downstream_ids": [
+          "p_fr3",
+          "s_harmonic_joint",
+          "s_sensing_suite"
+        ],
+        "products_exposed": [
+          "p_fr3",
+          "p_optimus"
+        ]
+      },
+      {
+        "id": "k_ft6",
+        "tier": 2,
+        "name": "六维力 / 力矩传感器",
+        "name_en": "Six-axis force/torque sensors",
+        "category": "力觉传感",
+        "holders": "中国装机：坤维 58%、宇立 13%、蓝点 11%、ATI 7%；海外 ATI (Novanta)、Bota、Robotiq",
+        "top3_share_pct": 82,
+        "max_country": "China",
+        "max_country_share_pct": 85,
+        "china_share_pct": 85,
+        "substitutability": 3,
+        "lead_time_weeks": 10,
+        "policy_severity": 0,
+        "policy_note": "无",
+        "supply_tightness": 50,
+        "inputs": [
+          "m_strain_gauge",
+          "m_al_structure"
+        ],
+        "confidence": "B",
+        "note": "海外高端 ¥7–8 万/颗，国产 ¥数千–3 万；海外定制交期 8–12 周 vs 国产 2–3 周（份额为中国装机口径）",
+        "risk_factors": {
+          "concentration": 82.0,
+          "country": 85.0,
+          "substitutability": 50.0,
+          "lead_time": 19.2,
+          "policy": 0.0,
+          "tightness": 50.0
+        },
+        "risk_score": 48.6,
+        "risk_level": "amber",
+        "is_chokepoint": true,
+        "upstream_ids": [
+          "c_aluminum",
+          "m_al_structure",
+          "m_strain_gauge"
+        ],
+        "downstream_ids": [
+          "s_sensing_suite"
+        ],
+        "products_exposed": [
+          "p_optimus"
+        ]
+      },
+      {
+        "id": "k_driver",
+        "tier": 2,
+        "name": "伺服驱动板 (FOC)",
+        "name_en": "Servo drive electronics",
+        "category": "驱动",
+        "holders": "整机厂 / 模组厂自研为主；Elmo、Novanta Celera、汇川",
+        "top3_share_pct": 30,
+        "max_country": "China",
+        "max_country_share_pct": 55,
+        "china_share_pct": 55,
+        "substitutability": 2,
+        "lead_time_weeks": 8,
+        "policy_severity": 0,
+        "policy_note": "无",
+        "supply_tightness": 30,
+        "inputs": [
+          "m_power_semis",
+          "m_mcu_ic"
+        ],
+        "confidence": "C",
+        "note": "风险来自芯片交期而非 PCB 制造",
+        "risk_factors": {
+          "concentration": 30.0,
+          "country": 55.0,
+          "substitutability": 25.0,
+          "lead_time": 15.4,
+          "policy": 0.0,
+          "tightness": 30.0
+        },
+        "risk_score": 25.3,
+        "risk_level": "green",
+        "is_chokepoint": false,
+        "upstream_ids": [
+          "c_gallium",
+          "c_mature_silicon",
+          "m_mcu_ic",
+          "m_power_semis"
+        ],
+        "downstream_ids": [
+          "p_fr3",
+          "s_harmonic_joint",
+          "s_linear_actuator",
+          "s_qdd_module"
+        ],
+        "products_exposed": [
+          "p_yam",
+          "p_fr3",
+          "p_unitree_g1"
+        ]
+      },
+      {
+        "id": "k_brake",
+        "tier": 2,
+        "name": "电磁安全制动器",
+        "name_en": "Electromagnetic safety brakes",
+        "category": "安全",
+        "holders": "Mayr、Kendrion、Miki Pulley；国产多家",
+        "top3_share_pct": 45,
+        "max_country": "Germany",
+        "max_country_share_pct": 35,
+        "china_share_pct": 35,
+        "substitutability": 2,
+        "lead_time_weeks": 10,
+        "policy_severity": 0,
+        "policy_note": "无",
+        "supply_tightness": 30,
+        "inputs": [
+          "m_magnet_wire",
+          "m_special_steel"
+        ],
+        "confidence": "C",
+        "note": "协作臂断电抱闸；QDD 研究臂通常省略",
+        "risk_factors": {
+          "concentration": 45.0,
+          "country": 35.0,
+          "substitutability": 25.0,
+          "lead_time": 19.2,
+          "policy": 0.0,
+          "tightness": 30.0
+        },
+        "risk_score": 25.7,
+        "risk_level": "green",
+        "is_chokepoint": false,
+        "upstream_ids": [
+          "c_bearing_steel",
+          "c_copper",
+          "m_magnet_wire",
+          "m_special_steel"
+        ],
+        "downstream_ids": [
+          "p_fr3",
+          "s_harmonic_joint"
+        ],
+        "products_exposed": [
+          "p_fr3"
+        ]
+      },
+      {
+        "id": "k_micro_motor",
+        "tier": 2,
+        "name": "空心杯 / 微型伺服电机",
+        "name_en": "Coreless micro motors",
+        "category": "电机",
+        "holders": "Maxon (CH)、Faulhaber (DE)、Portescap；兆威、鸣志",
+        "top3_share_pct": 55,
+        "max_country": "Switzerland",
+        "max_country_share_pct": 35,
+        "china_share_pct": 35,
+        "substitutability": 3,
+        "lead_time_weeks": 16,
+        "policy_severity": 0,
+        "policy_note": "无",
+        "supply_tightness": 55,
+        "inputs": [
+          "m_ndfeb",
+          "m_magnet_wire"
+        ],
+        "confidence": "C",
+        "note": "灵巧手 / 夹爪驱动；高端仍依赖瑞士德国",
+        "risk_factors": {
+          "concentration": 55.0,
+          "country": 35.0,
+          "substitutability": 50.0,
+          "lead_time": 30.8,
+          "policy": 0.0,
+          "tightness": 55.0
+        },
+        "risk_score": 37.6,
+        "risk_level": "green",
+        "is_chokepoint": false,
+        "upstream_ids": [
+          "c_copper",
+          "c_dy_tb",
+          "c_ndpr",
+          "m_magnet_wire",
+          "m_ndfeb"
+        ],
+        "downstream_ids": [
+          "s_gripper"
+        ],
+        "products_exposed": [
+          "p_fr3"
+        ]
+      },
+      {
+        "id": "k_compute",
+        "tier": 2,
+        "name": "端侧 AI 计算模组",
+        "name_en": "Edge AI compute module",
+        "category": "算力",
+        "holders": "NVIDIA Jetson Thor (T5000 $4,999 / T4000 $2,999 @1k)、Orin；Rockchip RK 系列；Tesla AI4/AI5、小鹏图灵自研",
+        "top3_share_pct": 85,
+        "max_country": "USA",
+        "max_country_share_pct": 75,
+        "china_share_pct": 15,
+        "substitutability": 4,
+        "lead_time_weeks": 12,
+        "policy_severity": 1,
+        "policy_note": "边缘芯片尚未纳入美方出口管制，但性能提升后存在纳管风险",
+        "supply_tightness": 60,
+        "price": {
+          "value": 4999,
+          "unit": "USD/T5000 @1k",
+          "as_of": "2026-11-16",
+          "source": "NVIDIA price list via robotichina.com"
+        },
+        "inputs": [
+          "c_mature_silicon"
+        ],
+        "confidence": "B",
+        "note": "2026-07 Jetson 全系提价最高 +101%；Thor 为 TSMC 4N 先进制程（见 LLM 芯片专页），中国厂商高度依赖 NVIDIA 生态",
+        "risk_factors": {
+          "concentration": 85.0,
+          "country": 75.0,
+          "substitutability": 75.0,
+          "lead_time": 23.1,
+          "policy": 33.3,
+          "tightness": 60.0
+        },
+        "risk_score": 61.2,
+        "risk_level": "amber",
+        "is_chokepoint": true,
+        "upstream_ids": [
+          "c_mature_silicon"
+        ],
+        "downstream_ids": [
+          "p_optimus",
+          "p_unitree_g1"
+        ],
+        "products_exposed": [
+          "p_unitree_g1",
+          "p_optimus"
+        ]
+      },
+      {
+        "id": "k_vision",
+        "tier": 2,
+        "name": "深度相机 / 3D 激光雷达",
+        "name_en": "Depth cameras & 3D LiDAR",
+        "category": "视觉感知",
+        "holders": "Intel RealSense、奥比中光、Livox (大疆)、禾赛",
+        "top3_share_pct": 60,
+        "max_country": "China",
+        "max_country_share_pct": 60,
+        "china_share_pct": 60,
+        "substitutability": 2,
+        "lead_time_weeks": 8,
+        "policy_severity": 1,
+        "policy_note": "美方对部分中国激光雷达厂商的采购限制",
+        "supply_tightness": 25,
+        "inputs": [
+          "m_mcu_ic"
+        ],
+        "confidence": "C",
+        "note": "G1 标配深度相机 + 3D 激光雷达；研究臂多为外置 RealSense D405/D435",
+        "risk_factors": {
+          "concentration": 60.0,
+          "country": 60.0,
+          "substitutability": 25.0,
+          "lead_time": 15.4,
+          "policy": 33.3,
+          "tightness": 25.0
+        },
+        "risk_score": 38.0,
+        "risk_level": "green",
+        "is_chokepoint": false,
+        "upstream_ids": [
+          "c_mature_silicon",
+          "m_mcu_ic"
+        ],
+        "downstream_ids": [
+          "p_unitree_g1",
+          "s_sensing_suite"
+        ],
+        "products_exposed": [
+          "p_unitree_g1",
+          "p_optimus"
+        ]
+      },
+      {
+        "id": "k_tactile",
+        "tier": 2,
+        "name": "触觉传感阵列",
+        "name_en": "Tactile sensor arrays",
+        "category": "触觉",
+        "holders": "帕西尼、他山、XELA、GelSight、Sharpa",
+        "top3_share_pct": 50,
+        "max_country": "China",
+        "max_country_share_pct": 55,
+        "china_share_pct": 55,
+        "substitutability": 4,
+        "lead_time_weeks": 12,
+        "policy_severity": 0,
+        "policy_note": "无",
+        "supply_tightness": 60,
+        "inputs": [
+          "m_mcu_ic",
+          "m_strain_gauge"
+        ],
+        "confidence": "C",
+        "note": "技术路线未收敛（压阻 / 电容 / 视触觉），一致性与寿命不足",
+        "risk_factors": {
+          "concentration": 50.0,
+          "country": 55.0,
+          "substitutability": 75.0,
+          "lead_time": 23.1,
+          "policy": 0.0,
+          "tightness": 60.0
+        },
+        "risk_score": 44.6,
+        "risk_level": "green",
+        "is_chokepoint": false,
+        "upstream_ids": [
+          "c_mature_silicon",
+          "m_mcu_ic",
+          "m_strain_gauge"
+        ],
+        "downstream_ids": [
+          "s_gripper",
+          "s_sensing_suite"
+        ],
+        "products_exposed": [
+          "p_fr3",
+          "p_optimus"
+        ]
+      },
+      {
+        "id": "k_battery_pack",
+        "tier": 2,
+        "name": "电池包",
+        "name_en": "Battery pack",
+        "category": "能源",
+        "holders": "整机厂自研 + 电芯厂 PACK",
+        "top3_share_pct": 30,
+        "max_country": "China",
+        "max_country_share_pct": 75,
+        "china_share_pct": 75,
+        "substitutability": 1,
+        "lead_time_weeks": 6,
+        "policy_severity": 0,
+        "policy_note": "无",
+        "supply_tightness": 15,
+        "inputs": [
+          "m_cells"
+        ],
+        "confidence": "C",
+        "note": "G1 为 13 串 9000mAh 快拆电池",
+        "risk_factors": {
+          "concentration": 30.0,
+          "country": 75.0,
+          "substitutability": 0.0,
+          "lead_time": 11.5,
+          "policy": 0.0,
+          "tightness": 15.0
+        },
+        "risk_score": 20.6,
+        "risk_level": "green",
+        "is_chokepoint": false,
+        "upstream_ids": [
+          "c_li_graphite",
+          "m_cells"
+        ],
+        "downstream_ids": [
+          "p_optimus",
+          "p_unitree_g1"
+        ],
+        "products_exposed": [
+          "p_unitree_g1",
+          "p_optimus"
+        ]
+      },
+      {
+        "id": "s_qdd_module",
+        "tier": 3,
+        "name": "准直驱一体化关节模组 (QDD)",
+        "name_en": "Quasi-direct-drive joint module",
+        "category": "关节模组",
+        "holders": "达妙 (深圳)、宇树、CubeMars、MyActuator、Robstride",
+        "top3_share_pct": 45,
+        "max_country": "China",
+        "max_country_share_pct": 85,
+        "china_share_pct": 85,
+        "substitutability": 2,
+        "lead_time_weeks": 2,
+        "policy_severity": 0,
+        "policy_note": "无",
+        "supply_tightness": 30,
+        "inputs": [
+          "k_frameless_motor",
+          "k_planetary",
+          "k_encoder",
+          "k_driver",
+          "k_crossed_bearing"
+        ],
+        "confidence": "B",
+        "note": "DM-J4340 (40:1, 9/27 N·m) 与 DM-J4310 (10:1, 3/7 N·m) 零售 $120–200，现货发货；整机外包率高、单一中国来源",
+        "risk_factors": {
+          "concentration": 45.0,
+          "country": 85.0,
+          "substitutability": 25.0,
+          "lead_time": 3.8,
+          "policy": 0.0,
+          "tightness": 30.0
+        },
+        "risk_score": 31.6,
+        "risk_level": "green",
+        "is_chokepoint": false,
+        "upstream_ids": [
+          "c_bearing_steel",
+          "c_copper",
+          "c_dy_tb",
+          "c_gallium",
+          "c_mature_silicon",
+          "c_ndpr",
+          "k_crossed_bearing",
+          "k_driver",
+          "k_encoder",
+          "k_frameless_motor",
+          "k_planetary",
+          "m_magnet_wire",
+          "m_mcu_ic",
+          "m_ndfeb",
+          "m_power_semis",
+          "m_special_steel"
+        ],
+        "downstream_ids": [
+          "p_unitree_g1",
+          "p_yam"
+        ],
+        "products_exposed": [
+          "p_yam",
+          "p_unitree_g1"
+        ]
+      },
+      {
+        "id": "s_harmonic_joint",
+        "tier": 3,
+        "name": "谐波力控关节 (协作臂级)",
+        "name_en": "Harmonic torque-controlled joint",
+        "category": "关节模组",
+        "holders": "Franka/Agile Robots 自研、KUKA LBR、Kinova；国产 本末、因时",
+        "top3_share_pct": 50,
+        "max_country": "Germany",
+        "max_country_share_pct": 40,
+        "china_share_pct": 35,
+        "substitutability": 3,
+        "lead_time_weeks": 12,
+        "policy_severity": 0,
+        "policy_note": "无",
+        "supply_tightness": 45,
+        "inputs": [
+          "k_frameless_motor",
+          "k_harmonic",
+          "k_encoder",
+          "k_joint_torque_sensor",
+          "k_brake",
+          "k_driver",
+          "k_crossed_bearing"
+        ],
+        "confidence": "C",
+        "note": "零部件最多、价值最高的关节形态：一个关节即串联 7 类二级零部件",
+        "risk_factors": {
+          "concentration": 50.0,
+          "country": 40.0,
+          "substitutability": 50.0,
+          "lead_time": 23.1,
+          "policy": 0.0,
+          "tightness": 45.0
+        },
+        "risk_score": 35.1,
+        "risk_level": "green",
+        "is_chokepoint": false,
+        "upstream_ids": [
+          "c_bearing_steel",
+          "c_copper",
+          "c_dy_tb",
+          "c_gallium",
+          "c_mature_silicon",
+          "c_ndpr",
+          "k_brake",
+          "k_crossed_bearing",
+          "k_driver",
+          "k_encoder",
+          "k_frameless_motor",
+          "k_harmonic",
+          "k_joint_torque_sensor",
+          "m_magnet_wire",
+          "m_mcu_ic",
+          "m_ndfeb",
+          "m_power_semis",
+          "m_special_steel",
+          "m_strain_gauge",
+          "m_thread_grinder"
+        ],
+        "downstream_ids": [],
+        "products_exposed": []
+      },
+      {
+        "id": "s_linear_actuator",
+        "tier": 3,
+        "name": "线性执行器 (电机 + 滚柱丝杠)",
+        "name_en": "Linear actuator",
+        "category": "关节模组",
+        "holders": "三花、拓普、Schaeffler、整机厂自研",
+        "top3_share_pct": 55,
+        "max_country": "China",
+        "max_country_share_pct": 60,
+        "china_share_pct": 60,
+        "substitutability": 3,
+        "lead_time_weeks": 16,
+        "policy_severity": 0,
+        "policy_note": "无",
+        "supply_tightness": 70,
+        "inputs": [
+          "k_frameless_motor",
+          "k_roller_screw",
+          "k_encoder",
+          "k_driver",
+          "k_crossed_bearing"
+        ],
+        "confidence": "C",
+        "note": "Optimus 类人形 14 个线性关节，产能受滚柱丝杠卡脖",
+        "risk_factors": {
+          "concentration": 55.0,
+          "country": 60.0,
+          "substitutability": 50.0,
+          "lead_time": 30.8,
+          "policy": 0.0,
+          "tightness": 70.0
+        },
+        "risk_score": 43.6,
+        "risk_level": "green",
+        "is_chokepoint": false,
+        "upstream_ids": [
+          "c_bearing_steel",
+          "c_copper",
+          "c_dy_tb",
+          "c_gallium",
+          "c_mature_silicon",
+          "c_ndpr",
+          "k_crossed_bearing",
+          "k_driver",
+          "k_encoder",
+          "k_frameless_motor",
+          "k_roller_screw",
+          "m_magnet_wire",
+          "m_mcu_ic",
+          "m_ndfeb",
+          "m_power_semis",
+          "m_special_steel",
+          "m_thread_grinder"
+        ],
+        "downstream_ids": [],
+        "products_exposed": []
+      },
+      {
+        "id": "s_gripper",
+        "tier": 3,
+        "name": "末端夹爪 / 灵巧手",
+        "name_en": "Grippers & dexterous hands",
+        "category": "末端执行",
+        "holders": "Franka Hand、Robotiq、因时、灵心巧手、Sharpa；整机厂自研",
+        "top3_share_pct": 40,
+        "max_country": "China",
+        "max_country_share_pct": 50,
+        "china_share_pct": 50,
+        "substitutability": 3,
+        "lead_time_weeks": 8,
+        "policy_severity": 0,
+        "policy_note": "无",
+        "supply_tightness": 50,
+        "inputs": [
+          "k_micro_motor",
+          "k_encoder",
+          "k_tactile"
+        ],
+        "confidence": "C",
+        "note": "FR3 平行夹爪 80mm 行程 / 70N；Optimus Gen-2 单手 11 DoF",
+        "risk_factors": {
+          "concentration": 40.0,
+          "country": 50.0,
+          "substitutability": 50.0,
+          "lead_time": 15.4,
+          "policy": 0.0,
+          "tightness": 50.0
+        },
+        "risk_score": 34.5,
+        "risk_level": "green",
+        "is_chokepoint": false,
+        "upstream_ids": [
+          "c_copper",
+          "c_dy_tb",
+          "c_mature_silicon",
+          "c_ndpr",
+          "k_encoder",
+          "k_micro_motor",
+          "k_tactile",
+          "m_magnet_wire",
+          "m_mcu_ic",
+          "m_ndfeb",
+          "m_strain_gauge"
+        ],
+        "downstream_ids": [
+          "p_fr3"
+        ],
+        "products_exposed": [
+          "p_fr3"
+        ]
+      },
+      {
+        "id": "s_sensing_suite",
+        "tier": 3,
+        "name": "力觉 / 触觉 / 视觉传感套件",
+        "name_en": "Force, tactile & vision sensing suite",
+        "category": "感知",
+        "holders": "整机厂集成",
+        "top3_share_pct": 40,
+        "max_country": "China",
+        "max_country_share_pct": 55,
+        "china_share_pct": 55,
+        "substitutability": 3,
+        "lead_time_weeks": 10,
+        "policy_severity": 0,
+        "policy_note": "无",
+        "supply_tightness": 50,
+        "inputs": [
+          "k_ft6",
+          "k_joint_torque_sensor",
+          "k_tactile",
+          "k_vision"
+        ],
+        "confidence": "C",
+        "note": "Morgan Stanley 口径 Optimus Gen-2 传感器占 BOM 37%",
+        "risk_factors": {
+          "concentration": 40.0,
+          "country": 55.0,
+          "substitutability": 50.0,
+          "lead_time": 19.2,
+          "policy": 0.0,
+          "tightness": 50.0
+        },
+        "risk_score": 35.7,
+        "risk_level": "green",
+        "is_chokepoint": false,
+        "upstream_ids": [
+          "c_aluminum",
+          "c_bearing_steel",
+          "c_mature_silicon",
+          "k_ft6",
+          "k_joint_torque_sensor",
+          "k_tactile",
+          "k_vision",
+          "m_al_structure",
+          "m_mcu_ic",
+          "m_special_steel",
+          "m_strain_gauge"
+        ],
+        "downstream_ids": [
+          "p_optimus"
+        ],
+        "products_exposed": [
+          "p_optimus"
+        ]
+      },
+      {
+        "id": "s_controller",
+        "tier": 3,
+        "name": "控制柜 / 主控与电源",
+        "name_en": "Controller, safety & power",
+        "category": "控制",
+        "holders": "整机厂自研；Beckhoff/EtherCAT 生态、明纬电源",
+        "top3_share_pct": 35,
+        "max_country": "China",
+        "max_country_share_pct": 45,
+        "china_share_pct": 45,
+        "substitutability": 2,
+        "lead_time_weeks": 8,
+        "policy_severity": 0,
+        "policy_note": "无",
+        "supply_tightness": 30,
+        "inputs": [
+          "m_mcu_ic",
+          "m_power_semis"
+        ],
+        "confidence": "C",
+        "note": "FR3 为 19 英寸控制柜 (~7kg, 1kHz FCI)；YAM 仅 24V 电源 + CAN-USB",
+        "risk_factors": {
+          "concentration": 35.0,
+          "country": 45.0,
+          "substitutability": 25.0,
+          "lead_time": 15.4,
+          "policy": 0.0,
+          "tightness": 30.0
+        },
+        "risk_score": 24.8,
+        "risk_level": "green",
+        "is_chokepoint": false,
+        "upstream_ids": [
+          "c_gallium",
+          "c_mature_silicon",
+          "m_mcu_ic",
+          "m_power_semis"
+        ],
+        "downstream_ids": [
+          "p_fr3",
+          "p_yam"
+        ],
+        "products_exposed": [
+          "p_yam",
+          "p_fr3"
+        ]
+      },
+      {
+        "id": "s_structure",
+        "tier": 3,
+        "name": "结构件 / 外壳",
+        "name_en": "Structure & housings",
+        "category": "结构",
+        "holders": "区域 CNC / 压铸 / 注塑供应商",
+        "top3_share_pct": 15,
+        "max_country": "China",
+        "max_country_share_pct": 50,
+        "china_share_pct": 50,
+        "substitutability": 1,
+        "lead_time_weeks": 4,
+        "policy_severity": 0,
+        "policy_note": "无",
+        "supply_tightness": 25,
+        "inputs": [
+          "m_al_structure"
+        ],
+        "confidence": "C",
+        "note": "非卡点",
+        "risk_factors": {
+          "concentration": 15.0,
+          "country": 50.0,
+          "substitutability": 0.0,
+          "lead_time": 7.7,
+          "policy": 0.0,
+          "tightness": 25.0
+        },
+        "risk_score": 15.0,
+        "risk_level": "green",
+        "is_chokepoint": false,
+        "upstream_ids": [
+          "c_aluminum",
+          "m_al_structure"
+        ],
+        "downstream_ids": [
+          "p_fr3",
+          "p_unitree_g1",
+          "p_yam"
+        ],
+        "products_exposed": [
+          "p_yam",
+          "p_fr3",
+          "p_unitree_g1"
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "from": "c_ndpr",
+        "to": "m_ndfeb"
+      },
+      {
+        "from": "c_dy_tb",
+        "to": "m_ndfeb"
+      },
+      {
+        "from": "c_copper",
+        "to": "m_magnet_wire"
+      },
+      {
+        "from": "c_aluminum",
+        "to": "m_al_structure"
+      },
+      {
+        "from": "c_bearing_steel",
+        "to": "m_special_steel"
+      },
+      {
+        "from": "c_mature_silicon",
+        "to": "m_power_semis"
+      },
+      {
+        "from": "c_gallium",
+        "to": "m_power_semis"
+      },
+      {
+        "from": "c_mature_silicon",
+        "to": "m_mcu_ic"
+      },
+      {
+        "from": "c_li_graphite",
+        "to": "m_cells"
+      },
+      {
+        "from": "m_ndfeb",
+        "to": "k_frameless_motor"
+      },
+      {
+        "from": "m_magnet_wire",
+        "to": "k_frameless_motor"
+      },
+      {
+        "from": "m_special_steel",
+        "to": "k_frameless_motor"
+      },
+      {
+        "from": "m_special_steel",
+        "to": "k_harmonic"
+      },
+      {
+        "from": "m_thread_grinder",
+        "to": "k_harmonic"
+      },
+      {
+        "from": "m_special_steel",
+        "to": "k_planetary"
+      },
+      {
+        "from": "m_special_steel",
+        "to": "k_roller_screw"
+      },
+      {
+        "from": "m_thread_grinder",
+        "to": "k_roller_screw"
+      },
+      {
+        "from": "m_special_steel",
+        "to": "k_cycloid_rv"
+      },
+      {
+        "from": "m_thread_grinder",
+        "to": "k_cycloid_rv"
+      },
+      {
+        "from": "m_special_steel",
+        "to": "k_crossed_bearing"
+      },
+      {
+        "from": "m_mcu_ic",
+        "to": "k_encoder"
+      },
+      {
+        "from": "m_ndfeb",
+        "to": "k_encoder"
+      },
+      {
+        "from": "m_strain_gauge",
+        "to": "k_joint_torque_sensor"
+      },
+      {
+        "from": "m_special_steel",
+        "to": "k_joint_torque_sensor"
+      },
+      {
+        "from": "m_strain_gauge",
+        "to": "k_ft6"
+      },
+      {
+        "from": "m_al_structure",
+        "to": "k_ft6"
+      },
+      {
+        "from": "m_power_semis",
+        "to": "k_driver"
+      },
+      {
+        "from": "m_mcu_ic",
+        "to": "k_driver"
+      },
+      {
+        "from": "m_magnet_wire",
+        "to": "k_brake"
+      },
+      {
+        "from": "m_special_steel",
+        "to": "k_brake"
+      },
+      {
+        "from": "m_ndfeb",
+        "to": "k_micro_motor"
+      },
+      {
+        "from": "m_magnet_wire",
+        "to": "k_micro_motor"
+      },
+      {
+        "from": "c_mature_silicon",
+        "to": "k_compute"
+      },
+      {
+        "from": "m_mcu_ic",
+        "to": "k_vision"
+      },
+      {
+        "from": "m_mcu_ic",
+        "to": "k_tactile"
+      },
+      {
+        "from": "m_strain_gauge",
+        "to": "k_tactile"
+      },
+      {
+        "from": "m_cells",
+        "to": "k_battery_pack"
+      },
+      {
+        "from": "k_frameless_motor",
+        "to": "s_qdd_module"
+      },
+      {
+        "from": "k_planetary",
+        "to": "s_qdd_module"
+      },
+      {
+        "from": "k_encoder",
+        "to": "s_qdd_module"
+      },
+      {
+        "from": "k_driver",
+        "to": "s_qdd_module"
+      },
+      {
+        "from": "k_crossed_bearing",
+        "to": "s_qdd_module"
+      },
+      {
+        "from": "k_frameless_motor",
+        "to": "s_harmonic_joint"
+      },
+      {
+        "from": "k_harmonic",
+        "to": "s_harmonic_joint"
+      },
+      {
+        "from": "k_encoder",
+        "to": "s_harmonic_joint"
+      },
+      {
+        "from": "k_joint_torque_sensor",
+        "to": "s_harmonic_joint"
+      },
+      {
+        "from": "k_brake",
+        "to": "s_harmonic_joint"
+      },
+      {
+        "from": "k_driver",
+        "to": "s_harmonic_joint"
+      },
+      {
+        "from": "k_crossed_bearing",
+        "to": "s_harmonic_joint"
+      },
+      {
+        "from": "k_frameless_motor",
+        "to": "s_linear_actuator"
+      },
+      {
+        "from": "k_roller_screw",
+        "to": "s_linear_actuator"
+      },
+      {
+        "from": "k_encoder",
+        "to": "s_linear_actuator"
+      },
+      {
+        "from": "k_driver",
+        "to": "s_linear_actuator"
+      },
+      {
+        "from": "k_crossed_bearing",
+        "to": "s_linear_actuator"
+      },
+      {
+        "from": "k_micro_motor",
+        "to": "s_gripper"
+      },
+      {
+        "from": "k_encoder",
+        "to": "s_gripper"
+      },
+      {
+        "from": "k_tactile",
+        "to": "s_gripper"
+      },
+      {
+        "from": "k_ft6",
+        "to": "s_sensing_suite"
+      },
+      {
+        "from": "k_joint_torque_sensor",
+        "to": "s_sensing_suite"
+      },
+      {
+        "from": "k_tactile",
+        "to": "s_sensing_suite"
+      },
+      {
+        "from": "k_vision",
+        "to": "s_sensing_suite"
+      },
+      {
+        "from": "m_mcu_ic",
+        "to": "s_controller"
+      },
+      {
+        "from": "m_power_semis",
+        "to": "s_controller"
+      },
+      {
+        "from": "m_al_structure",
+        "to": "s_structure"
+      },
+      {
+        "from": "s_qdd_module",
+        "to": "p_yam"
+      },
+      {
+        "from": "k_crossed_bearing",
+        "to": "p_yam"
+      },
+      {
+        "from": "s_structure",
+        "to": "p_yam"
+      },
+      {
+        "from": "s_controller",
+        "to": "p_yam"
+      },
+      {
+        "from": "k_harmonic",
+        "to": "p_fr3"
+      },
+      {
+        "from": "k_frameless_motor",
+        "to": "p_fr3"
+      },
+      {
+        "from": "k_joint_torque_sensor",
+        "to": "p_fr3"
+      },
+      {
+        "from": "k_encoder",
+        "to": "p_fr3"
+      },
+      {
+        "from": "k_driver",
+        "to": "p_fr3"
+      },
+      {
+        "from": "k_brake",
+        "to": "p_fr3"
+      },
+      {
+        "from": "k_crossed_bearing",
+        "to": "p_fr3"
+      },
+      {
+        "from": "s_structure",
+        "to": "p_fr3"
+      },
+      {
+        "from": "s_controller",
+        "to": "p_fr3"
+      },
+      {
+        "from": "s_gripper",
+        "to": "p_fr3"
+      },
+      {
+        "from": "s_qdd_module",
+        "to": "p_unitree_g1"
+      },
+      {
+        "from": "k_vision",
+        "to": "p_unitree_g1"
+      },
+      {
+        "from": "k_compute",
+        "to": "p_unitree_g1"
+      },
+      {
+        "from": "k_battery_pack",
+        "to": "p_unitree_g1"
+      },
+      {
+        "from": "s_structure",
+        "to": "p_unitree_g1"
+      },
+      {
+        "from": "s_sensing_suite",
+        "to": "p_optimus"
+      },
+      {
+        "from": "k_frameless_motor",
+        "to": "p_optimus"
+      },
+      {
+        "from": "k_roller_screw",
+        "to": "p_optimus"
+      },
+      {
+        "from": "k_harmonic",
+        "to": "p_optimus"
+      },
+      {
+        "from": "k_encoder",
+        "to": "p_optimus"
+      },
+      {
+        "from": "k_compute",
+        "to": "p_optimus"
+      },
+      {
+        "from": "k_crossed_bearing",
+        "to": "p_optimus"
+      },
+      {
+        "from": "k_battery_pack",
+        "to": "p_optimus"
+      }
+    ],
+    "products": [
+      {
+        "id": "p_yam",
+        "name": "I2RT YAM",
+        "vendor": "I2RT Robotics",
+        "segment": "低成本 QDD 研究臂 / 具身数据采集",
+        "final_assembly": "未披露",
+        "price_usd": 2999,
+        "price_note": "官方标价 Standard $2,999（Pro $3,499 / Ultra $4,299 / BIG YAM $4,999），下单 7 个工作日发货",
+        "price_confidence": "A",
+        "magnet_price_basis": "export",
+        "specs": {
+          "dof": "6 + 夹爪",
+          "payload": "2 kg (nominal)",
+          "reach": "750 mm 工作空间",
+          "weight": "5.02 kg (含夹爪)",
+          "bus": "CAN 1 Mbit/s",
+          "actuators": "3× DM-J4340 + 3× DM-J4310 (达妙)",
+          "structure": "6061 整料 CNC + 交叉滚子轴承"
+        },
+        "material_intensity": {
+          "ndfeb_kg": 0.15,
+          "dy_pct_in_magnet": 1.0,
+          "copper_kg": 0.4,
+          "aluminum_kg": 2.5,
+          "confidence": "C"
+        },
+        "bom": [
+          {
+            "line": "肩部关节 DM-J4340 (40:1, 9/27 N·m)",
+            "node_id": "s_qdd_module",
+            "qty": 3,
+            "unit_cost_usd": 160,
+            "supplier": "深圳达妙科技",
+            "origin": "China",
+            "confidence": "B",
+            "note": "分销零售价 $155–199，OEM 价应更低",
+            "line_cost_usd": 480.0,
+            "share_pct": 27.91,
+            "dependency_ids": [
+              "s_qdd_module",
+              "c_bearing_steel",
+              "c_copper",
+              "c_dy_tb",
+              "c_gallium",
+              "c_mature_silicon",
+              "c_ndpr",
+              "k_crossed_bearing",
+              "k_driver",
+              "k_encoder",
+              "k_frameless_motor",
+              "k_planetary",
+              "m_magnet_wire",
+              "m_mcu_ic",
+              "m_ndfeb",
+              "m_power_semis",
+              "m_special_steel"
+            ]
+          },
+          {
+            "line": "肘 / 腕关节 DM-J4310 (10:1, 3/7 N·m)",
+            "node_id": "s_qdd_module",
+            "qty": 3,
+            "unit_cost_usd": 120,
+            "supplier": "深圳达妙科技",
+            "origin": "China",
+            "confidence": "B",
+            "note": "分销零售价 $119–140",
+            "line_cost_usd": 360.0,
+            "share_pct": 20.93,
+            "dependency_ids": [
+              "s_qdd_module",
+              "c_bearing_steel",
+              "c_copper",
+              "c_dy_tb",
+              "c_gallium",
+              "c_mature_silicon",
+              "c_ndpr",
+              "k_crossed_bearing",
+              "k_driver",
+              "k_encoder",
+              "k_frameless_motor",
+              "k_planetary",
+              "m_magnet_wire",
+              "m_mcu_ic",
+              "m_ndfeb",
+              "m_power_semis",
+              "m_special_steel"
+            ]
+          },
+          {
+            "line": "夹爪驱动关节 (DM 系列, 推定)",
+            "node_id": "s_qdd_module",
+            "qty": 1,
+            "unit_cost_usd": 120,
+            "supplier": "推定达妙",
+            "origin": "China",
+            "confidence": "C",
+            "note": "95mm 行程专利夹爪；驱动型号未公开",
+            "line_cost_usd": 120.0,
+            "share_pct": 6.98,
+            "dependency_ids": [
+              "s_qdd_module",
+              "c_bearing_steel",
+              "c_copper",
+              "c_dy_tb",
+              "c_gallium",
+              "c_mature_silicon",
+              "c_ndpr",
+              "k_crossed_bearing",
+              "k_driver",
+              "k_encoder",
+              "k_frameless_motor",
+              "k_planetary",
+              "m_magnet_wire",
+              "m_mcu_ic",
+              "m_ndfeb",
+              "m_power_semis",
+              "m_special_steel"
+            ]
+          },
+          {
+            "line": "关节交叉滚子轴承",
+            "node_id": "k_crossed_bearing",
+            "qty": 6,
+            "unit_cost_usd": 15,
+            "supplier": "未披露",
+            "origin": "China",
+            "confidence": "C",
+            "note": "官网标注每关节集成交叉滚子轴承",
+            "line_cost_usd": 90.0,
+            "share_pct": 5.23,
+            "dependency_ids": [
+              "k_crossed_bearing",
+              "c_bearing_steel",
+              "m_special_steel"
+            ]
+          },
+          {
+            "line": "6061 CNC 结构件 + 夹爪连杆",
+            "node_id": "s_structure",
+            "qty": 1,
+            "unit_cost_usd": 420,
+            "supplier": "未披露",
+            "origin": "未披露",
+            "confidence": "C",
+            "note": "整料 CNC 加工成本为主",
+            "line_cost_usd": 420.0,
+            "share_pct": 24.42,
+            "dependency_ids": [
+              "s_structure",
+              "c_aluminum",
+              "m_al_structure"
+            ]
+          },
+          {
+            "line": "24V 电源 + CAN-USB 适配器",
+            "node_id": "s_controller",
+            "qty": 1,
+            "unit_cost_usd": 60,
+            "supplier": "未披露",
+            "origin": "China",
+            "confidence": "C",
+            "note": "随附件",
+            "line_cost_usd": 60.0,
+            "share_pct": 3.49,
+            "dependency_ids": [
+              "s_controller",
+              "c_gallium",
+              "c_mature_silicon",
+              "m_mcu_ic",
+              "m_power_semis"
+            ]
+          },
+          {
+            "line": "线束 / 紧固件 / 包装",
+            "node_id": null,
+            "qty": 1,
+            "unit_cost_usd": 40,
+            "supplier": "—",
+            "origin": "—",
+            "confidence": "C",
+            "note": "",
+            "line_cost_usd": 40.0,
+            "share_pct": 2.33,
+            "dependency_ids": []
+          },
+          {
+            "line": "装配 / 标定 / 测试",
+            "node_id": null,
+            "qty": 1,
+            "unit_cost_usd": 150,
+            "supplier": "I2RT",
+            "origin": "未披露",
+            "confidence": "C",
+            "note": "",
+            "line_cost_usd": 150.0,
+            "share_pct": 8.72,
+            "dependency_ids": []
+          }
+        ],
+        "bom_note": "QDD 路线完全绕开谐波减速器、力矩传感器与制动器；单一关节模组供应商（达妙）集中度高",
+        "bom_total_usd": 1720.0,
+        "implied_gross_margin_pct": 42.6,
+        "chokepoints": [
+          {
+            "node_id": "c_dy_tb",
+            "name": "镝 / 铽 重稀土",
+            "tier": 0,
+            "risk_score": 80.1,
+            "risk_level": "red",
+            "exposed_bom_share_pct": 55.81
+          },
+          {
+            "node_id": "m_ndfeb",
+            "name": "烧结钕铁硼磁体",
+            "tier": 1,
+            "risk_score": 66.1,
+            "risk_level": "red",
+            "exposed_bom_share_pct": 55.81
+          },
+          {
+            "node_id": "c_ndpr",
+            "name": "氧化镨钕 (NdPr)",
+            "tier": 0,
+            "risk_score": 63.5,
+            "risk_level": "amber",
+            "exposed_bom_share_pct": 55.81
+          },
+          {
+            "node_id": "c_gallium",
+            "name": "金属镓",
+            "tier": 0,
+            "risk_score": 60.9,
+            "risk_level": "amber",
+            "exposed_bom_share_pct": 59.3
+          }
+        ],
+        "material_baseline": {
+          "ndpr_oxide_kg": 0.051,
+          "dy_kg": 0.0015,
+          "dy_oxide_kg": 0.0017,
+          "cost_ndpr_usd": 5.01,
+          "cost_dy_usd": 0.55,
+          "cost_copper_usd": 4.84,
+          "cost_aluminum_usd": 7.49,
+          "total_usd": 17.89,
+          "share_of_bom_pct": 1.04
+        }
+      },
+      {
+        "id": "p_fr3",
+        "name": "Franka Research 3",
+        "vendor": "Franka Robotics (Agile Robots)",
+        "segment": "力控研究臂 / 具身 AI 参考平台 (DROID / OXE)",
+        "final_assembly": "Germany (Kaufbeuren)",
+        "price_usd": 29218,
+        "price_note": "Vention 公开挂牌 $29,218；欧洲经销 €22,500 未税；官方按配置报价",
+        "price_confidence": "B",
+        "magnet_price_basis": "export",
+        "specs": {
+          "dof": "7",
+          "payload": "3 kg",
+          "reach": "855 mm",
+          "weight": "~17.8 kg (控制柜 ~7 kg)",
+          "bus": "Ethernet / FCI 1 kHz",
+          "actuators": "7× BLDC + 谐波减速 + 连杆侧力矩传感器 (A1–A4 ±87 N·m, A5–A7 ±12 N·m)",
+          "structure": "铝压铸 + 机加，IP40"
+        },
+        "material_intensity": {
+          "ndfeb_kg": 1.0,
+          "dy_pct_in_magnet": 3.0,
+          "copper_kg": 2.2,
+          "aluminum_kg": 9.0,
+          "confidence": "C"
+        },
+        "bom": [
+          {
+            "line": "谐波减速器",
+            "node_id": "k_harmonic",
+            "qty": 7,
+            "unit_cost_usd": 650,
+            "supplier": "Harmonic Drive SE / Agile 自研 (未披露)",
+            "origin": "Germany/Japan",
+            "confidence": "C",
+            "note": "Agile 称齿轮、电机、传感器自研",
+            "line_cost_usd": 4550.0,
+            "share_pct": 26.33,
+            "dependency_ids": [
+              "k_harmonic",
+              "c_bearing_steel",
+              "m_special_steel",
+              "m_thread_grinder"
+            ]
+          },
+          {
+            "line": "无框 BLDC 电机",
+            "node_id": "k_frameless_motor",
+            "qty": 7,
+            "unit_cost_usd": 280,
+            "supplier": "Franka/Agile 自研设计",
+            "origin": "Germany",
+            "confidence": "C",
+            "note": "低齿槽转矩以保证拖动示教",
+            "line_cost_usd": 1960.0,
+            "share_pct": 11.34,
+            "dependency_ids": [
+              "k_frameless_motor",
+              "c_bearing_steel",
+              "c_copper",
+              "c_dy_tb",
+              "c_ndpr",
+              "m_magnet_wire",
+              "m_ndfeb",
+              "m_special_steel"
+            ]
+          },
+          {
+            "line": "连杆侧应变式关节力矩传感器",
+            "node_id": "k_joint_torque_sensor",
+            "qty": 7,
+            "unit_cost_usd": 220,
+            "supplier": "Franka (DLR 技术)",
+            "origin": "Germany",
+            "confidence": "C",
+            "note": "7 轴全配，1 kHz",
+            "line_cost_usd": 1540.0,
+            "share_pct": 8.91,
+            "dependency_ids": [
+              "k_joint_torque_sensor",
+              "c_bearing_steel",
+              "m_special_steel",
+              "m_strain_gauge"
+            ]
+          },
+          {
+            "line": "电机侧 + 连杆侧双绝对值编码器",
+            "node_id": "k_encoder",
+            "qty": 7,
+            "unit_cost_usd": 180,
+            "supplier": "未披露 (Heidenhain 级)",
+            "origin": "Germany",
+            "confidence": "C",
+            "note": "",
+            "line_cost_usd": 1260.0,
+            "share_pct": 7.29,
+            "dependency_ids": [
+              "k_encoder",
+              "c_dy_tb",
+              "c_mature_silicon",
+              "c_ndpr",
+              "m_mcu_ic",
+              "m_ndfeb"
+            ]
+          },
+          {
+            "line": "关节伺服电子 (驱动 + 安全 MCU)",
+            "node_id": "k_driver",
+            "qty": 7,
+            "unit_cost_usd": 200,
+            "supplier": "Franka 自研",
+            "origin": "Germany",
+            "confidence": "C",
+            "note": "",
+            "line_cost_usd": 1400.0,
+            "share_pct": 8.1,
+            "dependency_ids": [
+              "k_driver",
+              "c_gallium",
+              "c_mature_silicon",
+              "m_mcu_ic",
+              "m_power_semis"
+            ]
+          },
+          {
+            "line": "安全制动器",
+            "node_id": "k_brake",
+            "qty": 7,
+            "unit_cost_usd": 70,
+            "supplier": "未披露",
+            "origin": "Germany",
+            "confidence": "C",
+            "note": "",
+            "line_cost_usd": 490.0,
+            "share_pct": 2.84,
+            "dependency_ids": [
+              "k_brake",
+              "c_bearing_steel",
+              "c_copper",
+              "m_magnet_wire",
+              "m_special_steel"
+            ]
+          },
+          {
+            "line": "输出轴承 (交叉滚子)",
+            "node_id": "k_crossed_bearing",
+            "qty": 7,
+            "unit_cost_usd": 90,
+            "supplier": "未披露",
+            "origin": "Japan/Germany",
+            "confidence": "C",
+            "note": "",
+            "line_cost_usd": 630.0,
+            "share_pct": 3.65,
+            "dependency_ids": [
+              "k_crossed_bearing",
+              "c_bearing_steel",
+              "m_special_steel"
+            ]
+          },
+          {
+            "line": "铝压铸结构件 + 外壳",
+            "node_id": "s_structure",
+            "qty": 1,
+            "unit_cost_usd": 1100,
+            "supplier": "欧洲压铸厂",
+            "origin": "Germany",
+            "confidence": "C",
+            "note": "",
+            "line_cost_usd": 1100.0,
+            "share_pct": 6.37,
+            "dependency_ids": [
+              "s_structure",
+              "c_aluminum",
+              "m_al_structure"
+            ]
+          },
+          {
+            "line": "19\" 控制柜 (实时控制 / 安全 / 电源)",
+            "node_id": "s_controller",
+            "qty": 1,
+            "unit_cost_usd": 1400,
+            "supplier": "Franka",
+            "origin": "Germany",
+            "confidence": "C",
+            "note": "",
+            "line_cost_usd": 1400.0,
+            "share_pct": 8.1,
+            "dependency_ids": [
+              "s_controller",
+              "c_gallium",
+              "c_mature_silicon",
+              "m_mcu_ic",
+              "m_power_semis"
+            ]
+          },
+          {
+            "line": "Franka Hand 平行夹爪",
+            "node_id": "s_gripper",
+            "qty": 1,
+            "unit_cost_usd": 700,
+            "supplier": "Franka",
+            "origin": "Germany",
+            "confidence": "C",
+            "note": "80mm 行程 / 70N",
+            "line_cost_usd": 700.0,
+            "share_pct": 4.05,
+            "dependency_ids": [
+              "s_gripper",
+              "c_copper",
+              "c_dy_tb",
+              "c_mature_silicon",
+              "c_ndpr",
+              "k_encoder",
+              "k_micro_motor",
+              "k_tactile",
+              "m_magnet_wire",
+              "m_mcu_ic",
+              "m_ndfeb",
+              "m_strain_gauge"
+            ]
+          },
+          {
+            "line": "线束 / Pilot 手柄 / 杂项",
+            "node_id": null,
+            "qty": 1,
+            "unit_cost_usd": 450,
+            "supplier": "—",
+            "origin": "—",
+            "confidence": "C",
+            "note": "",
+            "line_cost_usd": 450.0,
+            "share_pct": 2.6,
+            "dependency_ids": []
+          },
+          {
+            "line": "装配 / 标定 / 测试 (德国人工)",
+            "node_id": null,
+            "qty": 1,
+            "unit_cost_usd": 1800,
+            "supplier": "Agile Robots",
+            "origin": "Germany",
+            "confidence": "C",
+            "note": "",
+            "line_cost_usd": 1800.0,
+            "share_pct": 10.42,
+            "dependency_ids": []
+          }
+        ],
+        "bom_note": "谐波 + 力矩传感 + 双编码器 + 制动的全配力控关节：价值集中在 7 个关节，海外采购含镝铽磁体需走中国许可",
+        "bom_total_usd": 17280.0,
+        "implied_gross_margin_pct": 40.9,
+        "chokepoints": [
+          {
+            "node_id": "c_dy_tb",
+            "name": "镝 / 铽 重稀土",
+            "tier": 0,
+            "risk_score": 80.1,
+            "risk_level": "red",
+            "exposed_bom_share_pct": 22.69
+          },
+          {
+            "node_id": "m_ndfeb",
+            "name": "烧结钕铁硼磁体",
+            "tier": 1,
+            "risk_score": 66.1,
+            "risk_level": "red",
+            "exposed_bom_share_pct": 22.69
+          },
+          {
+            "node_id": "c_ndpr",
+            "name": "氧化镨钕 (NdPr)",
+            "tier": 0,
+            "risk_score": 63.5,
+            "risk_level": "amber",
+            "exposed_bom_share_pct": 22.69
+          },
+          {
+            "node_id": "c_gallium",
+            "name": "金属镓",
+            "tier": 0,
+            "risk_score": 60.9,
+            "risk_level": "amber",
+            "exposed_bom_share_pct": 16.2
+          },
+          {
+            "node_id": "m_thread_grinder",
+            "name": "精密螺纹磨床 / 齿轮加工母机",
+            "tier": 1,
+            "risk_score": 57.2,
+            "risk_level": "amber",
+            "exposed_bom_share_pct": 26.33
+          },
+          {
+            "node_id": "k_harmonic",
+            "name": "谐波减速器",
+            "tier": 2,
+            "risk_score": 45.6,
+            "risk_level": "amber",
+            "exposed_bom_share_pct": 26.33
+          }
+        ],
+        "material_baseline": {
+          "ndpr_oxide_kg": 0.34,
+          "dy_kg": 0.03,
+          "dy_oxide_kg": 0.0344,
+          "cost_ndpr_usd": 33.42,
+          "cost_dy_usd": 11.21,
+          "cost_copper_usd": 26.63,
+          "cost_aluminum_usd": 26.98,
+          "total_usd": 98.24,
+          "share_of_bom_pct": 0.57
+        }
+      },
+      {
+        "id": "p_unitree_g1",
+        "name": "Unitree G1",
+        "vendor": "宇树科技",
+        "segment": "低成本人形 (QDD 路线)",
+        "final_assembly": "China (Hangzhou)",
+        "price_usd": 13500,
+        "price_note": "官网 $13,500 起 (美国未税) / 国内 ¥8.5 万含税；EDU 版另询",
+        "price_confidence": "A",
+        "magnet_price_basis": "domestic",
+        "specs": {
+          "dof": "23 (EDU 23–43)",
+          "payload": "手臂 ~2 kg",
+          "reach": "臂展 ~0.45 m",
+          "weight": "~35 kg",
+          "bus": "内部关节总线 (未公开)",
+          "actuators": "内转子 PMSM + 行星减速 + 双编码器 + 交叉滚子轴承，膝关节 90 N·m",
+          "structure": "铝合金 + 工程塑料"
+        },
+        "material_intensity": {
+          "ndfeb_kg": 1.2,
+          "dy_pct_in_magnet": 1.5,
+          "copper_kg": 3.0,
+          "aluminum_kg": 12.0,
+          "confidence": "C"
+        },
+        "bom": [
+          {
+            "line": "自研 QDD 关节模组",
+            "node_id": "s_qdd_module",
+            "qty": 23,
+            "unit_cost_usd": 210,
+            "supplier": "宇树自研",
+            "origin": "China",
+            "confidence": "C",
+            "note": "中邮证券拆解：关节约占 BOM 66%",
+            "line_cost_usd": 4830.0,
+            "share_pct": 65.01,
+            "dependency_ids": [
+              "s_qdd_module",
+              "c_bearing_steel",
+              "c_copper",
+              "c_dy_tb",
+              "c_gallium",
+              "c_mature_silicon",
+              "c_ndpr",
+              "k_crossed_bearing",
+              "k_driver",
+              "k_encoder",
+              "k_frameless_motor",
+              "k_planetary",
+              "m_magnet_wire",
+              "m_mcu_ic",
+              "m_ndfeb",
+              "m_power_semis",
+              "m_special_steel"
+            ]
+          },
+          {
+            "line": "深度相机 + 3D 激光雷达",
+            "node_id": "k_vision",
+            "qty": 1,
+            "unit_cost_usd": 650,
+            "supplier": "Livox / RealSense 级",
+            "origin": "China/USA",
+            "confidence": "C",
+            "note": "",
+            "line_cost_usd": 650.0,
+            "share_pct": 8.75,
+            "dependency_ids": [
+              "k_vision",
+              "c_mature_silicon",
+              "m_mcu_ic"
+            ]
+          },
+          {
+            "line": "主控计算 (8 核 CPU)",
+            "node_id": "k_compute",
+            "qty": 1,
+            "unit_cost_usd": 200,
+            "supplier": "Rockchip 级",
+            "origin": "China",
+            "confidence": "B",
+            "note": "基础版约 $198；EDU 可选 Orin",
+            "line_cost_usd": 200.0,
+            "share_pct": 2.69,
+            "dependency_ids": [
+              "k_compute",
+              "c_mature_silicon"
+            ]
+          },
+          {
+            "line": "13 串 9000mAh 快拆电池",
+            "node_id": "k_battery_pack",
+            "qty": 1,
+            "unit_cost_usd": 250,
+            "supplier": "未披露",
+            "origin": "China",
+            "confidence": "C",
+            "note": "",
+            "line_cost_usd": 250.0,
+            "share_pct": 3.36,
+            "dependency_ids": [
+              "k_battery_pack",
+              "c_li_graphite",
+              "m_cells"
+            ]
+          },
+          {
+            "line": "结构件 / 外壳",
+            "node_id": "s_structure",
+            "qty": 1,
+            "unit_cost_usd": 700,
+            "supplier": "未披露",
+            "origin": "China",
+            "confidence": "C",
+            "note": "",
+            "line_cost_usd": 700.0,
+            "share_pct": 9.42,
+            "dependency_ids": [
+              "s_structure",
+              "c_aluminum",
+              "m_al_structure"
+            ]
+          },
+          {
+            "line": "线束 / 散热 / 杂项",
+            "node_id": null,
+            "qty": 1,
+            "unit_cost_usd": 300,
+            "supplier": "—",
+            "origin": "China",
+            "confidence": "C",
+            "note": "",
+            "line_cost_usd": 300.0,
+            "share_pct": 4.04,
+            "dependency_ids": []
+          },
+          {
+            "line": "装配 / 测试",
+            "node_id": null,
+            "qty": 1,
+            "unit_cost_usd": 500,
+            "supplier": "宇树",
+            "origin": "China",
+            "confidence": "C",
+            "note": "",
+            "line_cost_usd": 500.0,
+            "share_pct": 6.73,
+            "dependency_ids": []
+          }
+        ],
+        "bom_note": "垂直整合 + 国产 QDD，几乎不依赖谐波 / 丝杠；国内采购磁体无出口许可约束",
+        "bom_total_usd": 7430.0,
+        "implied_gross_margin_pct": 45.0,
+        "chokepoints": [
+          {
+            "node_id": "c_dy_tb",
+            "name": "镝 / 铽 重稀土",
+            "tier": 0,
+            "risk_score": 80.1,
+            "risk_level": "red",
+            "exposed_bom_share_pct": 65.01
+          },
+          {
+            "node_id": "m_ndfeb",
+            "name": "烧结钕铁硼磁体",
+            "tier": 1,
+            "risk_score": 66.1,
+            "risk_level": "red",
+            "exposed_bom_share_pct": 65.01
+          },
+          {
+            "node_id": "c_ndpr",
+            "name": "氧化镨钕 (NdPr)",
+            "tier": 0,
+            "risk_score": 63.5,
+            "risk_level": "amber",
+            "exposed_bom_share_pct": 65.01
+          },
+          {
+            "node_id": "k_compute",
+            "name": "端侧 AI 计算模组",
+            "tier": 2,
+            "risk_score": 61.2,
+            "risk_level": "amber",
+            "exposed_bom_share_pct": 2.69
+          },
+          {
+            "node_id": "c_gallium",
+            "name": "金属镓",
+            "tier": 0,
+            "risk_score": 60.9,
+            "risk_level": "amber",
+            "exposed_bom_share_pct": 65.01
+          },
+          {
+            "node_id": "c_li_graphite",
+            "name": "锂 / 石墨负极材料",
+            "tier": 0,
+            "risk_score": 50.7,
+            "risk_level": "amber",
+            "exposed_bom_share_pct": 3.36
+          }
+        ],
+        "material_baseline": {
+          "ndpr_oxide_kg": 0.408,
+          "dy_kg": 0.018,
+          "dy_oxide_kg": 0.0207,
+          "cost_ndpr_usd": 40.1,
+          "cost_dy_usd": 4.06,
+          "cost_copper_usd": 36.32,
+          "cost_aluminum_usd": 35.97,
+          "total_usd": 116.45,
+          "share_of_bom_pct": 1.57
+        }
+      },
+      {
+        "id": "p_optimus",
+        "name": "Tesla Optimus (Gen-2 级参考)",
+        "vendor": "Tesla",
+        "segment": "全尺寸人形 (谐波 + 滚柱丝杠路线)",
+        "final_assembly": "USA (Fremont, 2026-10 起早期量产)",
+        "price_usd": null,
+        "price_note": "无公开售价；长期目标 $20–30k（Musk 口径，非售价）",
+        "price_confidence": "C",
+        "magnet_price_basis": "export",
+        "specs": {
+          "dof": "28 本体执行器 (14 旋转 + 14 线性) + 2× 11-DoF 手",
+          "payload": "未公开",
+          "reach": "未公开",
+          "weight": "未公开",
+          "bus": "未公开",
+          "actuators": "无框电机 + 谐波 (旋转) / 行星滚柱丝杠 (线性)",
+          "structure": "未公开"
+        },
+        "material_intensity": {
+          "ndfeb_kg": 3.0,
+          "dy_pct_in_magnet": 2.0,
+          "copper_kg": 6.0,
+          "aluminum_kg": 20.0,
+          "confidence": "C"
+        },
+        "bom": [
+          {
+            "line": "传感器 (六维力 / 关节力矩 / 触觉 / 视觉)",
+            "node_id": "s_sensing_suite",
+            "qty": 1,
+            "unit_cost_usd": 20350,
+            "supplier": "多源",
+            "origin": "Mixed",
+            "confidence": "C",
+            "note": "MS Exh.54 占 37%",
+            "line_cost_usd": 20350.0,
+            "share_pct": 37.0,
+            "dependency_ids": [
+              "s_sensing_suite",
+              "c_aluminum",
+              "c_bearing_steel",
+              "c_mature_silicon",
+              "k_ft6",
+              "k_joint_torque_sensor",
+              "k_tactile",
+              "k_vision",
+              "m_al_structure",
+              "m_mcu_ic",
+              "m_special_steel",
+              "m_strain_gauge"
+            ]
+          },
+          {
+            "line": "电机 (无框 + 空心杯)",
+            "node_id": "k_frameless_motor",
+            "qty": 1,
+            "unit_cost_usd": 11165,
+            "supplier": "三花 / 拓普 等 Tier-1",
+            "origin": "China/Mexico",
+            "confidence": "C",
+            "note": "20.3%",
+            "line_cost_usd": 11165.0,
+            "share_pct": 20.3,
+            "dependency_ids": [
+              "k_frameless_motor",
+              "c_bearing_steel",
+              "c_copper",
+              "c_dy_tb",
+              "c_ndpr",
+              "m_magnet_wire",
+              "m_ndfeb",
+              "m_special_steel"
+            ]
+          },
+          {
+            "line": "行星滚柱丝杠",
+            "node_id": "k_roller_screw",
+            "qty": 14,
+            "unit_cost_usd": 793.57,
+            "supplier": "GSA / 国产验证中",
+            "origin": "Switzerland/China",
+            "confidence": "C",
+            "note": "20.2%",
+            "line_cost_usd": 11109.98,
+            "share_pct": 20.2,
+            "dependency_ids": [
+              "k_roller_screw",
+              "c_bearing_steel",
+              "m_special_steel",
+              "m_thread_grinder"
+            ]
+          },
+          {
+            "line": "谐波减速器",
+            "node_id": "k_harmonic",
+            "qty": 14,
+            "unit_cost_usd": 495,
+            "supplier": "HDS / 绿的谐波",
+            "origin": "Japan/China",
+            "confidence": "C",
+            "note": "12.6%",
+            "line_cost_usd": 6930.0,
+            "share_pct": 12.6,
+            "dependency_ids": [
+              "k_harmonic",
+              "c_bearing_steel",
+              "m_special_steel",
+              "m_thread_grinder"
+            ]
+          },
+          {
+            "line": "编码器",
+            "node_id": "k_encoder",
+            "qty": 1,
+            "unit_cost_usd": 2145,
+            "supplier": "多源",
+            "origin": "Mixed",
+            "confidence": "C",
+            "note": "3.9%",
+            "line_cost_usd": 2145.0,
+            "share_pct": 3.9,
+            "dependency_ids": [
+              "k_encoder",
+              "c_dy_tb",
+              "c_mature_silicon",
+              "c_ndpr",
+              "m_mcu_ic",
+              "m_ndfeb"
+            ]
+          },
+          {
+            "line": "主控算力 (Tesla 自研 AI4/AI5 级)",
+            "node_id": "k_compute",
+            "qty": 1,
+            "unit_cost_usd": 2090,
+            "supplier": "Tesla",
+            "origin": "USA/Taiwan",
+            "confidence": "C",
+            "note": "3.8%",
+            "line_cost_usd": 2090.0,
+            "share_pct": 3.8,
+            "dependency_ids": [
+              "k_compute",
+              "c_mature_silicon"
+            ]
+          },
+          {
+            "line": "轴承",
+            "node_id": "k_crossed_bearing",
+            "qty": 1,
+            "unit_cost_usd": 440,
+            "supplier": "多源",
+            "origin": "Mixed",
+            "confidence": "C",
+            "note": "0.8%",
+            "line_cost_usd": 440.0,
+            "share_pct": 0.8,
+            "dependency_ids": [
+              "k_crossed_bearing",
+              "c_bearing_steel",
+              "m_special_steel"
+            ]
+          },
+          {
+            "line": "电池包",
+            "node_id": "k_battery_pack",
+            "qty": 1,
+            "unit_cost_usd": 275,
+            "supplier": "Tesla",
+            "origin": "USA",
+            "confidence": "C",
+            "note": "0.5%",
+            "line_cost_usd": 275.0,
+            "share_pct": 0.5,
+            "dependency_ids": [
+              "k_battery_pack",
+              "c_li_graphite",
+              "m_cells"
+            ]
+          },
+          {
+            "line": "其他",
+            "node_id": null,
+            "qty": 1,
+            "unit_cost_usd": 497,
+            "supplier": "—",
+            "origin": "—",
+            "confidence": "C",
+            "note": "0.9%",
+            "line_cost_usd": 497.0,
+            "share_pct": 0.9,
+            "dependency_ids": []
+          }
+        ],
+        "bom_note": "Morgan Stanley Humanoid 100 Exh.54 份额 × ~$55k 材料 BOM（二手转述，仅作结构参考）；丝杠 + 谐波 + 传感器 ≈ 70% 价值",
+        "bom_total_usd": 55001.98,
+        "implied_gross_margin_pct": null,
+        "chokepoints": [
+          {
+            "node_id": "c_dy_tb",
+            "name": "镝 / 铽 重稀土",
+            "tier": 0,
+            "risk_score": 80.1,
+            "risk_level": "red",
+            "exposed_bom_share_pct": 24.2
+          },
+          {
+            "node_id": "m_ndfeb",
+            "name": "烧结钕铁硼磁体",
+            "tier": 1,
+            "risk_score": 66.1,
+            "risk_level": "red",
+            "exposed_bom_share_pct": 24.2
+          },
+          {
+            "node_id": "c_ndpr",
+            "name": "氧化镨钕 (NdPr)",
+            "tier": 0,
+            "risk_score": 63.5,
+            "risk_level": "amber",
+            "exposed_bom_share_pct": 24.2
+          },
+          {
+            "node_id": "k_compute",
+            "name": "端侧 AI 计算模组",
+            "tier": 2,
+            "risk_score": 61.2,
+            "risk_level": "amber",
+            "exposed_bom_share_pct": 3.8
+          },
+          {
+            "node_id": "m_thread_grinder",
+            "name": "精密螺纹磨床 / 齿轮加工母机",
+            "tier": 1,
+            "risk_score": 57.2,
+            "risk_level": "amber",
+            "exposed_bom_share_pct": 32.8
+          },
+          {
+            "node_id": "k_roller_screw",
+            "name": "行星滚柱丝杠",
+            "tier": 2,
+            "risk_score": 53.9,
+            "risk_level": "amber",
+            "exposed_bom_share_pct": 20.2
+          },
+          {
+            "node_id": "c_li_graphite",
+            "name": "锂 / 石墨负极材料",
+            "tier": 0,
+            "risk_score": 50.7,
+            "risk_level": "amber",
+            "exposed_bom_share_pct": 0.5
+          },
+          {
+            "node_id": "k_ft6",
+            "name": "六维力 / 力矩传感器",
+            "tier": 2,
+            "risk_score": 48.6,
+            "risk_level": "amber",
+            "exposed_bom_share_pct": 37.0
+          },
+          {
+            "node_id": "k_harmonic",
+            "name": "谐波减速器",
+            "tier": 2,
+            "risk_score": 45.6,
+            "risk_level": "amber",
+            "exposed_bom_share_pct": 12.6
+          }
+        ],
+        "material_baseline": {
+          "ndpr_oxide_kg": 1.02,
+          "dy_kg": 0.06,
+          "dy_oxide_kg": 0.0689,
+          "cost_ndpr_usd": 100.26,
+          "cost_dy_usd": 22.46,
+          "cost_copper_usd": 72.64,
+          "cost_aluminum_usd": 59.95,
+          "total_usd": 255.31,
+          "share_of_bom_pct": 0.46
+        }
+      }
+    ],
+    "exposure_matrix": {
+      "node_ids": [
+        "c_dy_tb",
+        "m_ndfeb",
+        "c_ndpr",
+        "k_compute",
+        "c_gallium",
+        "m_thread_grinder",
+        "k_roller_screw",
+        "c_li_graphite",
+        "k_ft6",
+        "k_harmonic"
+      ],
+      "product_ids": [
+        "p_yam",
+        "p_fr3",
+        "p_unitree_g1",
+        "p_optimus"
+      ],
+      "values": {
+        "c_dy_tb": {
+          "p_yam": 55.81,
+          "p_fr3": 22.69,
+          "p_unitree_g1": 65.01,
+          "p_optimus": 24.2
+        },
+        "m_ndfeb": {
+          "p_yam": 55.81,
+          "p_fr3": 22.69,
+          "p_unitree_g1": 65.01,
+          "p_optimus": 24.2
+        },
+        "c_ndpr": {
+          "p_yam": 55.81,
+          "p_fr3": 22.69,
+          "p_unitree_g1": 65.01,
+          "p_optimus": 24.2
+        },
+        "k_compute": {
+          "p_yam": 0,
+          "p_fr3": 0,
+          "p_unitree_g1": 2.69,
+          "p_optimus": 3.8
+        },
+        "c_gallium": {
+          "p_yam": 59.3,
+          "p_fr3": 16.2,
+          "p_unitree_g1": 65.01,
+          "p_optimus": 0
+        },
+        "m_thread_grinder": {
+          "p_yam": 0,
+          "p_fr3": 26.33,
+          "p_unitree_g1": 0,
+          "p_optimus": 32.8
+        },
+        "k_roller_screw": {
+          "p_yam": 0,
+          "p_fr3": 0,
+          "p_unitree_g1": 0,
+          "p_optimus": 20.2
+        },
+        "c_li_graphite": {
+          "p_yam": 0,
+          "p_fr3": 0,
+          "p_unitree_g1": 3.36,
+          "p_optimus": 0.5
+        },
+        "k_ft6": {
+          "p_yam": 0,
+          "p_fr3": 0,
+          "p_unitree_g1": 0,
+          "p_optimus": 37.0
+        },
+        "k_harmonic": {
+          "p_yam": 0,
+          "p_fr3": 26.33,
+          "p_unitree_g1": 0,
+          "p_optimus": 12.6
+        }
+      }
+    },
+    "policy_cliffs": [
+      {
+        "id": "cliff_re_oct2025_suspension",
+        "name": "2025年10月稀土新规暂停期届满 (MOFCOM 2026-58)",
+        "deadline": "2027-01-10",
+        "scope": "暂停 2025-55/56/57/58/61/62 号公告：钬铒铥铕镱 5 种稀土许可、含中国稀土≥0.1% 价值的境外磁体/靶材域外管辖规则、稀土技术出口；与中美贸易休战同日到期",
+        "affected_nodes": [
+          "c_ndpr",
+          "c_dy_tb",
+          "m_ndfeb"
+        ],
+        "confidence": "A",
+        "days_left": 34,
+        "status": "amber"
+      },
+      {
+        "id": "cliff_us_ga_ge_sb",
+        "name": "对美镓/锗/锑/超硬材料禁令暂停期届满",
+        "deadline": "2027-01-27",
+        "scope": "MOFCOM 2024-46 号公告第二款（对美原则不予许可 + 石墨最终用户审查）暂停至 2027-01-27；通用出口许可制继续有效",
+        "affected_nodes": [
+          "c_gallium",
+          "c_li_graphite",
+          "m_power_semis"
+        ],
+        "confidence": "A",
+        "days_left": 51,
+        "status": "amber"
+      }
+    ],
+    "demand_pull": {
+      "shipments": {
+        "y2025": {
+          "value": 18000,
+          "source": "全球约 1.8–2.0 万台 (futurex.capital 汇总；中国 1.44 万)",
+          "confidence": "B"
+        },
+        "y2026": {
+          "value": 50000,
+          "source": "Counterpoint 2026E >5 万台 (IDC 1H26 约 2.5 万, +432%)",
+          "confidence": "B"
+        },
+        "y2027": {
+          "value": 100000,
+          "source": "Counterpoint 2027E >10 万台",
+          "confidence": "B"
+        }
+      },
+      "rows": [
+        {
+          "node_id": "k_harmonic",
+          "label": "谐波减速器",
+          "unit": "台",
+          "units_per_robot": 14,
+          "penetration_pct": 60,
+          "disclosed_capacity": null,
+          "capacity_note": "未见统一口径产能披露",
+          "content_per_robot": 8.4,
+          "demand": {
+            "y2025": 151200.0,
+            "y2026": 420000.0,
+            "y2027": 840000.0
+          },
+          "utilization_2027_pct": null
+        },
+        {
+          "node_id": "k_roller_screw",
+          "label": "行星滚柱丝杠",
+          "unit": "根",
+          "units_per_robot": 14,
+          "penetration_pct": 30,
+          "disclosed_capacity": 100000,
+          "capacity_note": "双林首条 10 万套线 (2026-06 投产)；五洲新春规划 210 万根 (未投产)",
+          "content_per_robot": 4.2,
+          "demand": {
+            "y2025": 75600.0,
+            "y2026": 210000.0,
+            "y2027": 420000.0
+          },
+          "utilization_2027_pct": 420.0
+        },
+        {
+          "node_id": "k_ft6",
+          "label": "六维力传感器",
+          "unit": "颗",
+          "units_per_robot": 4,
+          "penetration_pct": 50,
+          "disclosed_capacity": 120000,
+          "capacity_note": "坤维 2026 年底 12 万台/年；蓝点规划 20 万颗 (未计入)",
+          "content_per_robot": 2.0,
+          "demand": {
+            "y2025": 36000.0,
+            "y2026": 100000.0,
+            "y2027": 200000.0
+          },
+          "utilization_2027_pct": 166.7
+        },
+        {
+          "node_id": "k_joint_torque_sensor",
+          "label": "关节力矩传感器",
+          "unit": "颗",
+          "units_per_robot": 28,
+          "penetration_pct": 30,
+          "disclosed_capacity": 1000000,
+          "capacity_note": "蓝点触控规划 100 万颗/年",
+          "content_per_robot": 8.4,
+          "demand": {
+            "y2025": 151200.0,
+            "y2026": 420000.0,
+            "y2027": 840000.0
+          },
+          "utilization_2027_pct": 84.0
+        },
+        {
+          "node_id": "k_frameless_motor",
+          "label": "关节电机",
+          "unit": "台",
+          "units_per_robot": 30,
+          "penetration_pct": 100,
+          "disclosed_capacity": null,
+          "capacity_note": "多源，非约束",
+          "content_per_robot": 30.0,
+          "demand": {
+            "y2025": 540000.0,
+            "y2026": 1500000.0,
+            "y2027": 3000000.0
+          },
+          "utilization_2027_pct": null
+        },
+        {
+          "node_id": "m_ndfeb",
+          "label": "钕铁硼磁体",
+          "unit": "kg",
+          "units_per_robot": 2.5,
+          "penetration_pct": 100,
+          "disclosed_capacity": 300000000,
+          "capacity_note": "全球烧结钕铁硼约 30 万吨/年 (C)",
+          "content_per_robot": 2.5,
+          "demand": {
+            "y2025": 45000.0,
+            "y2026": 125000.0,
+            "y2027": 250000.0
+          },
+          "utilization_2027_pct": 0.1
+        },
+        {
+          "node_id": "k_compute",
+          "label": "Thor 级端侧算力",
+          "unit": "片",
+          "units_per_robot": 1,
+          "penetration_pct": 40,
+          "disclosed_capacity": null,
+          "capacity_note": "NVIDIA 未披露分配",
+          "content_per_robot": 0.4,
+          "demand": {
+            "y2025": 7200.0,
+            "y2026": 20000.0,
+            "y2027": 40000.0
+          },
+          "utilization_2027_pct": null
+        },
+        {
+          "node_id": "s_gripper",
+          "label": "灵巧手",
+          "unit": "只",
+          "units_per_robot": 2,
+          "penetration_pct": 40,
+          "disclosed_capacity": null,
+          "capacity_note": "未见统一口径",
+          "content_per_robot": 0.8,
+          "demand": {
+            "y2025": 14400.0,
+            "y2026": 40000.0,
+            "y2027": 80000.0
+          },
+          "utilization_2027_pct": null
+        }
+      ]
+    },
+    "signals": [
+      {
+        "id": "sig_ndpr",
+        "node_id": "c_ndpr",
+        "name": "SMM 氧化镨钕价格",
+        "kind": "numeric",
+        "value": 98.29,
+        "unit": "USD/kg",
+        "as_of": "2026-12-07",
+        "amber": 110,
+        "red": 140,
+        "frequency": "日",
+        "source": "SMM SMM-RE-OX-001",
+        "confidence": "B",
+        "note": "仍低于 MP Materials $110/kg 美国国防部保底价",
+        "status": "green"
+      },
+      {
+        "id": "sig_dy_premium",
+        "node_id": "c_dy_tb",
+        "name": "氧化镝 FOB 中国 vs 国内溢价",
+        "kind": "numeric",
+        "value": 66.2,
+        "unit": "%",
+        "as_of": "2026-12-02",
+        "amber": 30,
+        "red": 80,
+        "frequency": "周",
+        "source": "SMM ($326 FOB / $196.18 国内 − 1)",
+        "confidence": "B",
+        "note": "溢价反映许可摩擦成本",
+        "status": "amber"
+      },
+      {
+        "id": "sig_tb_mom",
+        "node_id": "c_dy_tb",
+        "name": "金属铽国内价格月环比",
+        "kind": "numeric",
+        "value": 7.18,
+        "unit": "%",
+        "as_of": "2026-12-01",
+        "amber": 5,
+        "red": 15,
+        "frequency": "月",
+        "source": "SMM ($1,102.71/kg)",
+        "confidence": "B",
+        "note": "12 月第一周镝铽高位回落",
+        "status": "amber"
+      },
+      {
+        "id": "sig_re_licence",
+        "node_id": "c_dy_tb",
+        "name": "镝铽等 7 种中重稀土许可制 (2025-18 号)",
+        "kind": "status",
+        "status": "red",
+        "value": null,
+        "unit": "",
+        "as_of": "2026-12-08",
+        "frequency": "事件",
+        "source": "MOFCOM/GAC 2025-18；chinadualuse.com",
+        "confidence": "A",
+        "note": "2025-04-04 起生效且从未暂停；单次许可 ≤1 年，审批 45 个工作日"
+      },
+      {
+        "id": "sig_re_cliff",
+        "node_id": "m_ndfeb",
+        "name": "稀土 10 月新规暂停期倒计时",
+        "kind": "deadline",
+        "deadline": "2027-01-10",
+        "amber_days": 60,
+        "red_days": 14,
+        "frequency": "事件",
+        "source": "MOFCOM 2026-58",
+        "confidence": "A",
+        "note": "到期若不续，域外 0.1% 规则将覆盖境外含中国稀土磁体",
+        "days_left": 34,
+        "status": "amber"
+      },
+      {
+        "id": "sig_ga_cliff",
+        "node_id": "c_gallium",
+        "name": "对美镓/锗/锑禁令暂停期倒计时",
+        "kind": "deadline",
+        "deadline": "2027-01-27",
+        "amber_days": 60,
+        "red_days": 14,
+        "frequency": "事件",
+        "source": "MOFCOM 2026-11-24 公告",
+        "confidence": "A",
+        "note": "",
+        "days_left": 51,
+        "status": "amber"
+      },
+      {
+        "id": "sig_cu",
+        "node_id": "c_copper",
+        "name": "LME 铜现货结算价",
+        "kind": "numeric",
+        "value": 12106.5,
+        "unit": "USD/t",
+        "as_of": "2026-12-04",
+        "amber": 11000,
+        "red": 13500,
+        "frequency": "日",
+        "source": "LME official",
+        "confidence": "B",
+        "note": "",
+        "status": "amber"
+      },
+      {
+        "id": "sig_al",
+        "node_id": "c_aluminum",
+        "name": "LME 铝现货结算价",
+        "kind": "numeric",
+        "value": 2997.5,
+        "unit": "USD/t",
+        "as_of": "2026-12-04",
+        "amber": 3000,
+        "red": 3500,
+        "frequency": "日",
+        "source": "LME official",
+        "confidence": "B",
+        "note": "",
+        "status": "green"
+      },
+      {
+        "id": "sig_leaderdrive",
+        "node_id": "k_harmonic",
+        "name": "绿的谐波 1H26 营收同比",
+        "kind": "numeric",
+        "value": 38.64,
+        "unit": "%",
+        "as_of": "2026-08-26",
+        "amber": 30,
+        "red": 60,
+        "frequency": "半年",
+        "source": "688017.SH 中报 (Gasgoo)",
+        "confidence": "B",
+        "note": "1H26 营收 ¥3.49 亿；具身智能业务大幅扩张；已启动港股 H 股上市",
+        "status": "amber"
+      },
+      {
+        "id": "sig_grinder",
+        "node_id": "m_thread_grinder",
+        "name": "五轴行星螺纹磨床交期",
+        "kind": "numeric",
+        "value": 78,
+        "unit": "周",
+        "as_of": "2026-11-30",
+        "amber": 26,
+        "red": 52,
+        "frequency": "季",
+        "source": "greatactuatorthesis.com (单一来源)",
+        "confidence": "C",
+        "note": "单台约 $1.2M",
+        "status": "red"
+      },
+      {
+        "id": "sig_prs_import",
+        "node_id": "k_roller_screw",
+        "name": "中国行星滚柱丝杠进口依存度",
+        "kind": "numeric",
+        "value": 82.5,
+        "unit": "%",
+        "as_of": "2026-09-15",
+        "amber": 50,
+        "red": 75,
+        "frequency": "年",
+        "source": "robotichina.com 引国内产业研究 (80–85%)",
+        "confidence": "C",
+        "note": "",
+        "status": "red"
+      },
+      {
+        "id": "sig_ft6_share",
+        "node_id": "k_ft6",
+        "name": "坤维 中国六维力装机份额",
+        "kind": "numeric",
+        "value": 58,
+        "unit": "%",
+        "as_of": "2026-09-18",
+        "amber": 50,
+        "red": 70,
+        "frequency": "半年",
+        "source": "Frost & Sullivan 2026H1",
+        "confidence": "B",
+        "note": "人形 57% / 协作臂 78–79%",
+        "status": "amber"
+      },
+      {
+        "id": "sig_thor_price",
+        "node_id": "k_compute",
+        "name": "Jetson T5000 千片价较首发涨幅",
+        "kind": "numeric",
+        "value": 66.7,
+        "unit": "%",
+        "as_of": "2026-11-16",
+        "amber": 20,
+        "red": 50,
+        "frequency": "事件",
+        "source": "NVIDIA 价格表 ($2,999 → $4,999)",
+        "confidence": "B",
+        "note": "2026-07 全系最高 +101%",
+        "status": "red"
+      },
+      {
+        "id": "sig_humanoid_h1",
+        "node_id": "s_linear_actuator",
+        "name": "全球人形机器人 1H26 出货同比",
+        "kind": "numeric",
+        "value": 432,
+        "unit": "%",
+        "as_of": "2026-09-30",
+        "amber": 100,
+        "red": 300,
+        "frequency": "半年",
+        "source": "IDC (约 2.5 万台, 中国厂商 >95%)",
+        "confidence": "B",
+        "note": "需求拉动压力指标",
+        "status": "red"
+      },
+      {
+        "id": "sig_yam_lead",
+        "node_id": "s_qdd_module",
+        "name": "YAM 下单到发货",
+        "kind": "numeric",
+        "value": 7,
+        "unit": "工作日",
+        "as_of": "2026-12-07",
+        "amber": 20,
+        "red": 40,
+        "frequency": "周",
+        "source": "i2rt.com 产品页",
+        "confidence": "A",
+        "note": "QDD 链条现货充足",
+        "status": "green"
+      },
+      {
+        "id": "sig_hs8505",
+        "node_id": "m_ndfeb",
+        "name": "中国海关 HS 8505.11 永磁体出口量",
+        "kind": "pending",
+        "value": null,
+        "unit": "t",
+        "as_of": null,
+        "frequency": "月",
+        "source": "海关总署统计月报 (待接入)",
+        "confidence": "C",
+        "note": "接入后用于监测许可放行节奏",
+        "status": "pending"
+      },
+      {
+        "id": "sig_hs848340",
+        "node_id": "k_harmonic",
+        "name": "HS 8483.40 齿轮/减速器进出口 (中日德)",
+        "kind": "pending",
+        "value": null,
+        "unit": "USD",
+        "as_of": null,
+        "frequency": "月",
+        "source": "UN Comtrade (待接入 customs_trade 连接器)",
+        "confidence": "C",
+        "note": "",
+        "status": "pending"
+      }
+    ],
+    "signal_summary": {
+      "red": 5,
+      "amber": 7,
+      "green": 3,
+      "pending": 2
+    },
+    "counts": {
+      "node_count": 40,
+      "nodes_by_tier": {
+        "0": 8,
+        "1": 9,
+        "2": 16,
+        "3": 7
+      },
+      "product_count": 4,
+      "edge_count": 91,
+      "chokepoint_count": 10,
+      "red_count": 2,
+      "amber_count": 8
+    },
+    "headline": {
+      "top_chokepoint": {
+        "id": "c_dy_tb",
+        "name": "镝 / 铽 重稀土",
+        "risk_score": 80.1
+      },
+      "nearest_cliff": {
+        "id": "cliff_re_oct2025_suspension",
+        "name": "2025年10月稀土新规暂停期届满 (MOFCOM 2026-58)",
+        "deadline": "2027-01-10",
+        "scope": "暂停 2025-55/56/57/58/61/62 号公告：钬铒铥铕镱 5 种稀土许可、含中国稀土≥0.1% 价值的境外磁体/靶材域外管辖规则、稀土技术出口；与中美贸易休战同日到期",
+        "affected_nodes": [
+          "c_ndpr",
+          "c_dy_tb",
+          "m_ndfeb"
+        ],
+        "confidence": "A",
+        "days_left": 34,
+        "status": "amber"
+      }
+    }
+  }
 };

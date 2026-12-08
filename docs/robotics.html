@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Semi-OSINT | 具身机器人硬件制造全链路监控终端</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="brand-mark" aria-hidden="true">BOT</div>
+      <div>
+        <h1 class="brand-title">具身机器人硬件制造全链路监控终端</h1>
+        <p class="brand-sub">大宗商品→材料→零部件→模组→整机 · YAM / Franka FR3 / G1 / Optimus 卡点追踪</p>
+      </div>
+    </div>
+    <div class="topbar-meta">
+      <div class="meta-chip"><span class="meta-label">数据基准日</span><span id="robotics-as-of" class="meta-val mono">—</span></div>
+      <div class="meta-chip"><span class="meta-label">追踪节点数</span><span id="robotics-node-count" class="meta-val mono">—</span></div>
+      <div class="meta-chip"><span class="meta-label">红色卡点数</span><span id="robotics-red-count" class="meta-val mono">—</span></div>
+      <div class="meta-chip"><span class="meta-label">最近政策悬崖</span><span id="robotics-cliff-days" class="meta-val mono">—</span></div>
+    </div>
+  </header>
+
+  <nav class="tabbar" aria-label="页面导航">
+    <a class="tab-btn" style="text-decoration:none" href="index.html"><span class="tab-num">←</span> 返回全产业链总控台</a>
+    <a class="tab-btn tab-page-link" style="text-decoration:none" href="llm-chips.html"><span class="tab-num">LLM</span> 训练与推理芯片专页</a>
+    <a class="tab-btn tab-page-link active" style="text-decoration:none" href="robotics.html"><span class="tab-num">BOT</span> 具身机器人硬件链</a>
+  </nav>
+
+  <main class="workspace" style="display:flex;flex-direction:column;gap:18px;">
+    <div id="robotics-kpis" class="kpi-grid"></div>
+
+    <article class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>全链路图谱：T0 大宗商品 → T4 整机终端</h2>
+          <p class="panel-desc">节点颜色按风险等级（红 / 琥珀 / 绿）；点击节点查看供应商集中度、政策风险与下游暴露</p>
+        </div>
+        <div id="graph-product-pills" class="segmented" role="group" aria-label="整机依赖高亮"></div>
+      </div>
+      <div style="display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:14px;align-items:start;">
+        <div id="chart-chain-graph" class="chart-box"></div>
+        <aside id="node-inspector" class="inspector-box"></aside>
+      </div>
+    </article>
+
+    <article class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>整机 BOM 拆解与卡点暴露</h2>
+          <p class="panel-desc">研究臂与人形机器人参考整机成本拆解；C 级为拆解 / 模型估算</p>
+        </div>
+        <div id="bom-product-tabs" class="segmented" role="group" aria-label="切换整机"></div>
+      </div>
+      <div class="grid-2 bom-layout">
+        <div>
+          <div id="product-spec-card" class="inspector-box" style="max-width:none;margin-bottom:12px;"></div>
+          <div id="bom-stacked-bar" class="chart-box" style="margin-bottom:12px;"></div>
+          <div class="table-wrap">
+            <table class="data-table bom-table">
+              <thead><tr><th>BOM 项目</th><th class="num">数量</th><th class="num">单价</th><th class="num">成本</th><th class="num">份额</th><th>供应商</th><th>产地</th><th>置信</th><th>风险</th></tr></thead>
+              <tbody id="bom-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+        <aside class="inspector-box" style="max-width:none;">
+          <strong style="font-size:14px;">本机卡点 Top N</strong>
+          <div id="product-chokepoints"></div>
+        </aside>
+      </div>
+    </article>
+
+    <article class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>卡点 × 整机暴露矩阵</h2>
+          <p class="panel-desc">单元格为该卡点的上游依赖占整机 BOM 成本份额；颜色越深暴露越高</p>
+        </div>
+        <span class="tag tag-crimson">集中度 ≠ 价格弹性</span>
+      </div>
+      <div class="table-wrap" id="exposure-matrix-wrap"></div>
+    </article>
+
+    <article class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>压力测试沙盘：商品价格冲击 vs 许可 / 产能断供</h2>
+          <p class="panel-desc">大宗价格乘数仅改变材料成本；开关项按受影响 BOM 份额衡量供应可达性冲击</p>
+        </div>
+        <span class="tag tag-amber">实时重算</span>
+      </div>
+      <div class="calc-grid">
+        <div class="slider-list">
+          <div class="slider-item"><div class="slider-head"><span class="slider-name">NdPr 氧化物价格乘数</span><span id="mul-ndpr-val" class="slider-val">1.0×</span></div><input id="mul-ndpr" type="range" min="0.5" max="5" step="0.1" value="1" /></div>
+          <div class="slider-item"><div class="slider-head"><span class="slider-name">镝氧化物价格乘数</span><span id="mul-dy-val" class="slider-val">1.0×</span></div><input id="mul-dy" type="range" min="0.5" max="5" step="0.1" value="1" /></div>
+          <div class="slider-item"><div class="slider-head"><span class="slider-name">铜价乘数</span><span id="mul-cu-val" class="slider-val">1.0×</span></div><input id="mul-cu" type="range" min="0.5" max="3" step="0.1" value="1" /></div>
+          <div class="slider-item"><div class="slider-head"><span class="slider-name">铝价乘数</span><span id="mul-al-val" class="slider-val">1.0×</span></div><input id="mul-al" type="range" min="0.5" max="3" step="0.1" value="1" /></div>
+          <div class="slider-item">
+            <div class="slider-head"><span class="slider-name">供应冲击开关</span></div>
+            <label><input id="shock-dy" type="checkbox" /> 镝铽出口许可冻结</label><br />
+            <label><input id="shock-compute" type="checkbox" /> 端侧算力断供</label><br />
+            <label><input id="shock-grinder" type="checkbox" /> 螺纹磨床 / 丝杠扩产延迟</label>
+          </div>
+        </div>
+        <div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>整机</th><th class="num">基准材料成本</th><th class="num">冲击后材料成本</th><th class="num">Δ$</th><th class="num">Δ / BOM</th><th>受影响 BOM 份额</th><th>状态</th></tr></thead>
+              <tbody id="stress-tbody"></tbody>
+            </table>
+          </div>
+          <p class="panel-desc" style="margin-top:10px;">核心洞察：商品价格冲击对整机 BOM 通常仅为低个位数百分比；许可、断供与母机扩产延迟可覆盖 20–65% 的 BOM 价值量，真正的瓶颈是“能否买到 / 能否扩产”，而非金属单价本身。</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>人形机器人放量需求拉动测算</h2>
+          <p class="panel-desc">按单机含量 × 渗透率折算零部件需求，并对照已披露产能</p>
+        </div>
+        <span id="shipments-source" class="tag tag-blue">—</span>
+      </div>
+      <div class="slider-item" style="max-width:720px;">
+        <div class="slider-head"><span class="slider-name">2027E 全球人形机器人出货</span><span id="shipments-2027-val" class="slider-val">—</span></div>
+        <input id="shipments-2027-slider" type="range" min="20000" max="300000" step="5000" value="100000" />
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>零部件 / 材料</th><th class="num">单机有效含量</th><th class="num">2025 需求</th><th class="num">2026E 需求</th><th class="num">2027E 需求(滑块)</th><th class="num">披露产能</th><th class="num">2027 利用率</th><th>产能备注</th></tr></thead>
+          <tbody id="demand-tbody"></tbody>
+        </table>
+      </div>
+    </article>
+
+    <article class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>监控信号台</h2>
+          <p class="panel-desc">价格、许可、交期、份额与需求拉动信号；点击关联节点可跳转图谱检查器</p>
+        </div>
+        <div class="controls-inline">
+          <div id="signal-status-pills" class="segmented">
+            <button class="seg-btn active" data-status="ALL" type="button">全部</button>
+            <button class="seg-btn" data-status="red" type="button">红</button>
+            <button class="seg-btn" data-status="amber" type="button">琥珀</button>
+            <button class="seg-btn" data-status="green" type="button">绿</button>
+            <button class="seg-btn" data-status="pending" type="button">待接入</button>
+          </div>
+          <input id="signal-search" type="search" class="text-input" placeholder="搜索信号 / 来源 / 节点..." />
+          <button id="signal-export-csv" class="btn-secondary" type="button">导出 CSV</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>状态</th><th>信号</th><th>当前值</th><th>阈值</th><th>频率 / 日期</th><th>来源</th><th>置信</th><th>关联节点</th><th>备注</th></tr></thead>
+          <tbody id="signals-tbody"></tbody>
+        </table>
+      </div>
+    </article>
+
+    <article class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>政策悬崖倒计时与置信度说明</h2>
+          <p class="panel-desc">A=官方数据表 / 官方价格 / 政府公告；B=分销商、交易所/基准价、具名研究报告；C=分析师估算、拆解推断或单一来源</p>
+        </div>
+        <span class="tag tag-cyan">C 级值为模型估计</span>
+      </div>
+      <div id="cliff-strip" class="mini-kpi-strip"></div>
+    </article>
+
+    <footer class="panel-desc" style="text-align:center;padding:12px 0 0;">Semi-OSINT 具身机器人硬件链账本 · 所有 C 级 BOM 与材料强度为模型估算，需持续接入海关与企业披露校准。</footer>
+  </main>
+
+  <script src="data/snapshot.js"></script>
+  <script src="robotics.js"></script>
+</body>
+</html>
