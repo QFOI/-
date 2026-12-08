@@ -846,3 +846,32 @@ input[type="range"] {
   .kpi-grid, .chokepoint-grid, .mini-kpi-strip, .runway-grid { grid-template-columns: 1fr; }
   .tab-page-link { margin-left: 0; }
 }
+
+/* Robotics BOM detail layout */
+.bom-layout {
+  grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+}
+
+.bom-table {
+  min-width: 880px;
+}
+
+.bom-table th:first-child,
+.bom-table td:first-child {
+  min-width: 220px;
+  white-space: normal;
+}
+
+.bom-table td {
+  vertical-align: top;
+}
+
+.bom-table td:nth-child(6),
+.bom-table td:nth-child(7),
+.bom-table td:last-child {
+  white-space: normal;
+}
+
+@media (max-width: 1120px) {
+  .bom-layout { grid-template-columns: 1fr; }
+}

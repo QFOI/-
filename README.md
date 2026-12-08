@@ -111,6 +111,7 @@ uv run semi-osint serve --port 8080
 
 - **全产业链 4 视图总控台**：<https://qfoi.github.io/-/>
 - **LLM 训练与推理芯片专项追踪页**：<https://qfoi.github.io/-/llm-chips.html>（20 款旗舰 SKU 训推拆分、物理前沿图、大模型推理集群换算器与全量台账）
+- **具身机器人硬件制造链专页**：<https://qfoi.github.io/-/robotics.html>（大宗商品→材料→零部件→模组→整机五级卡点图谱、BOM 暴露矩阵、压力测试沙盘与监控信号台；数据源 `config/robotics_supply_chain_2026_2027.yaml`）
 
 1. 仓库已启用 GitHub Pages（`main` 分支 `/docs` 目录）。
 2. （可选）在 **Settings → Secrets and variables → Actions** 配置 `SEC_USER_AGENT`、`AISSTREAM_API_KEY`、`FRED_API_KEY`、`SEMI_ALERT_WEBHOOK_URL` 等 Secret。
@@ -123,5 +124,5 @@ uv run semi-osint serve --port 8080
 ```bash
 uv run ruff check src tests
 uv run pytest -v
-node --check docs/app.js && node --check docs/llm-chips.js
+node --check docs/app.js && node --check docs/llm-chips.js && node --check docs/robotics.js
 ```

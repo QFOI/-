@@ -15,7 +15,13 @@ import typer
 from rich.console import Console
 from rich.table import Table
 
-from semi_osint.config import Settings, load_baselines, load_llm_chips, load_watchlist
+from semi_osint.config import (
+    Settings,
+    load_baselines,
+    load_llm_chips,
+    load_robotics_supply,
+    load_watchlist,
+)
 from semi_osint.connectors import CONNECTOR_REGISTRY, ConnectorResult, RunMode
 from semi_osint.dashboard.builder import build_dashboard_snapshot
 from semi_osint.http_client import RateLimitedHttpClient
@@ -24,6 +30,7 @@ from semi_osint.models.china_ecosystem import compute_china_ecosystem
 from semi_osint.models.conservation import compute_full_conservation_snapshot
 from semi_osint.models.llm_compute import compute_llm_chip_tracker
 from semi_osint.models.memory_divergence import compute_memory_divergence
+from semi_osint.models.robotics_supply import compute_robotics_supply_chain
 from semi_osint.storage.db import SemiOsintDB
 
 app = typer.Typer(
@@ -144,10 +151,12 @@ def reconcile(
     """Run 4-way physical conservation, memory divergence, and China ecosystem models."""
     settings, db, _, baselines = _init_runtime(db_path)
     llm_cfg = load_llm_chips(root=settings.root_dir)
+    robotics_cfg = load_robotics_supply(root=settings.root_dir)
     conservation = compute_full_conservation_snapshot(baselines)
     memory_div = compute_memory_divergence(baselines)
     china_eco = compute_china_ecosystem(baselines)
     llm_compute = compute_llm_chip_tracker(llm_cfg)
+    robotics_supply = compute_robotics_supply_chain(robotics_cfg)
 
     run_id = uuid.uuid4().hex[:12]
     payload = {
@@ -155,6 +164,7 @@ def reconcile(
         "memory_divergence": memory_div,
         "china_ecosystem": china_eco,
         "llm_compute": llm_compute,
+        "robotics_supply": robotics_supply,
     }
     db.save_reconciliation(
         run_id=run_id,
@@ -205,6 +215,12 @@ def reconcile(
         f"Infer {llm26['inference_unit_share_pct']}% ({llm26['silicon_power_gw_total']} GW)",
         f"Infer {llm27['inference_unit_share_pct']}% ({llm27['silicon_power_gw_total']} GW)",
         f"20 SKUs | Custom ASIC {llm27['custom_asic_share_of_overseas_hbm_pct']}% of overseas HBM",
+    )
+    table.add_row(
+        "Embodied Robotics Chain",
+        f"{robotics_supply['counts']['node_count']} nodes | {robotics_supply['counts']['red_count']} red chokepoints",
+        f"{robotics_supply['counts']['product_count']} products | {robotics_supply['counts']['edge_count']} edges",
+        f"Top: {robotics_supply['headline']['top_chokepoint']['name']} | cliff {robotics_supply['headline']['nearest_cliff']['days_left']}d",
     )
     table.add_row(
         "Memory Divergence",

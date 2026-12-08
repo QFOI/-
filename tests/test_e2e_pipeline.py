@@ -39,5 +39,6 @@ def test_full_cli_replay_pipeline(tmp_path: Path) -> None:
     assert len(payload["mops"]) == 18
     assert len(payload["satellite"]) == 12
     assert len(payload["global_chokepoints_18"]) == 18
+    assert payload["robotics_supply"]["counts"]["node_count"] == 40
     assert len(payload["alerts"]) >= 5
     assert "window.__SEMI_OSINT_SNAPSHOT__ =" in snap_js.read_text(encoding="utf-8")
