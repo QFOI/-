@@ -2,7 +2,7 @@
   "metadata": {
     "as_of_date": "2026-12-01",
     "version": "2026.12.1",
-    "generated_at": "2026-12-08T17:35:58+00:00",
+    "generated_at": "2026-12-09T19:54:37+00:00",
     "table_counts": {
       "connector_runs": 10,
       "mops_monthly_revenue": 18,
@@ -5893,7 +5893,7 @@
       "summary": "物理守恒核验显示：2026 年核心木桶短板为 [CoWoS / EMIB-T 封装上限]，但 2027 年随着 CoWoS+EMIB-T 扩至 2710k 片，核心瓶颈已切换至 [HBM 比特供给上限]（海外封顶 20.94M 颗，全球合计 23.29M 颗）。",
       "metric_value": "2026: CoWoS / EMIB-T 封装上限 -> 2027: HBM 比特供给上限",
       "threshold_rule": "binding_constraint(2026) != binding_constraint(2027)",
-      "created_at": "2026-12-08T17:35:58+00:00"
+      "created_at": "2026-12-09T19:54:37+00:00"
     },
     {
       "alert_id": "MEM_NAND_2027_REVERSAL",
@@ -5904,7 +5904,7 @@
       "summary": "NAND 现货近期回调 -22.0%，2027 比特供给增速达 +27.5% （YMTC 独揽 2027 全球新增 NAND 晶圆的 64.9%），叠加中国 CSP 砍单，1Q27 合约价预计率先转跌。",
       "metric_value": "Spot -22.0% | 2027 Bit Supply +27.5%",
       "threshold_rule": "spot_drop <= -15% AND bit_supply_2027 >= 25%",
-      "created_at": "2026-12-08T17:35:58+00:00"
+      "created_at": "2026-12-09T19:54:37+00:00"
     },
     {
       "alert_id": "GEO_GALLIUM_GERMANIUM_WINDOW",
@@ -5915,7 +5915,7 @@
       "summary": "中国商务部两用物项临时暂停窗口（2026-11-28 至 2027-01-27）正在倒计时。中国掌控 99% 原生镓供给，若 2027-01-27 后未续期，GaAs/GaN 射频功率与光通信激光器供应链将再受冲击。",
       "metric_value": "57 days left (ends 2027-01-27)",
       "threshold_rule": "0 <= days_remaining <= 65",
-      "created_at": "2026-12-08T17:35:58+00:00"
+      "created_at": "2026-12-09T19:54:37+00:00"
     },
     {
       "alert_id": "LOGISTICS_CHOKEPOINT_STRESS",
@@ -5926,7 +5926,7 @@
       "summary": "检测到 3 个半导体核心运输节点处于 CRITICAL 级负荷（DFW, PHX, bab_el_mandeb）：TPE/ICN 赴美全货机满载推高 Drewry 空运至 $4.47/kg（亚欧 +15%），红海绕行与霍尔木兹液氦溢价仍存。",
       "metric_value": "3 CRITICAL hubs (DFW, PHX, bab_el_mandeb)",
       "threshold_rule": "any(hub.congestion_level == 'CRITICAL')",
-      "created_at": "2026-12-08T17:35:58+00:00"
+      "created_at": "2026-12-09T19:54:37+00:00"
     },
     {
       "alert_id": "MEM_DRAM_CROWDING_OUT",
@@ -5937,7 +5937,7 @@
       "summary": "HBM 占用三大原厂 DRAM 晶圆由 23% 升至 30%，导致非 HBM 通用 DRAM 晶圆净变动 -2.4%，直接引发 2026 手机（-14.0%）与 PC（-13.5%）需求破坏。",
       "metric_value": "Big3 Conv DRAM WPM YoY -2.4%",
       "threshold_rule": "big3_conventional_dram_wpm_yoy < 0%",
-      "created_at": "2026-12-08T17:35:58+00:00"
+      "created_at": "2026-12-09T19:54:37+00:00"
     },
     {
       "alert_id": "MOPS_ODM_FOUNDRY_SPREAD",
@@ -5948,12 +5948,12 @@
       "summary": "台湾五大 AI 服务器 ODM 最新月营收平均同比 +97.0%，高于 TSMC 单月同比 +59.7% （剪刀差 +37.3 pct），印证整机柜（GB300/VR200）高单价交付正加速变现，需持续跟踪存货周转。",
       "metric_value": "ODM Avg +97.0% vs TSMC +59.7%",
       "threshold_rule": "|odm_avg_yoy - tsmc_yoy| >= 25 pct",
-      "created_at": "2026-12-08T17:35:58+00:00"
+      "created_at": "2026-12-09T19:54:37+00:00"
     }
   ],
   "connector_runs": [
     {
-      "run_id": "e5992e30bb64",
+      "run_id": "c3def87ffa32",
       "connector_name": "satellite_stac",
       "dimension": 1,
       "compliance_tier": "S",
@@ -5961,10 +5961,10 @@
       "status": "ok",
       "records_ingested": 12,
       "message": "Live ingestion succeeded (12 records)",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
-      "run_id": "b7f1c228b6b9",
+      "run_id": "90816df78531",
       "connector_name": "maritime_ais",
       "dimension": 2,
       "compliance_tier": "A",
@@ -5972,10 +5972,10 @@
       "status": "degraded",
       "records_ingested": 5,
       "message": "Live unavailable (AISSTREAM_API_KEY not configured); degraded cleanly to verified replay snapshot",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
-      "run_id": "db0e1648af71",
+      "run_id": "a5ae92b3f64a",
       "connector_name": "air_cargo_adsb",
       "dimension": 3,
       "compliance_tier": "A",
@@ -5983,10 +5983,10 @@
       "status": "ok",
       "records_ingested": 7,
       "message": "Live ingestion succeeded (7 records)",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
-      "run_id": "00a6ec9c929e",
+      "run_id": "2f1cc7148e44",
       "connector_name": "customs_trade",
       "dimension": 4,
       "compliance_tier": "B",
@@ -5994,10 +5994,10 @@
       "status": "degraded",
       "records_ingested": 8,
       "message": "Live unavailable (UN Comtrade public preview returned no HS 8542 records); degraded cleanly to verified replay snapshot",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
-      "run_id": "f32b3853a978",
+      "run_id": "6a533b2c3ecd",
       "connector_name": "twse_mops",
       "dimension": 5,
       "compliance_tier": "S",
@@ -6005,10 +6005,10 @@
       "status": "ok",
       "records_ingested": 18,
       "message": "Live ingestion succeeded (18 records)",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
-      "run_id": "aee34481ffd8",
+      "run_id": "0e260d9b90dd",
       "connector_name": "power_water",
       "dimension": 6,
       "compliance_tier": "B",
@@ -6016,10 +6016,10 @@
       "status": "degraded",
       "records_ingested": 4,
       "message": "Live unavailable (HTTP 403 from https://www.taipower.com.tw/d006/loadGraph/loadGraph/data/loadpara.json); degraded cleanly to verified replay snapshot",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
-      "run_id": "2e909d6b78bb",
+      "run_id": "757e28781590",
       "connector_name": "sec_edgar",
       "dimension": 7,
       "compliance_tier": "S",
@@ -6027,10 +6027,10 @@
       "status": "ok",
       "records_ingested": 32,
       "message": "Live ingestion succeeded (32 records)",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
-      "run_id": "b145ef9b436b",
+      "run_id": "cf840efb7cb5",
       "connector_name": "commodities_materials",
       "dimension": 8,
       "compliance_tier": "A",
@@ -6038,10 +6038,10 @@
       "status": "degraded",
       "records_ingested": 6,
       "message": "Live unavailable (FRED_API_KEY not configured); degraded cleanly to verified replay snapshot",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
-      "run_id": "2de09909d0d1",
+      "run_id": "fd7bb2ef727b",
       "connector_name": "market_pricing",
       "dimension": 8,
       "compliance_tier": "B",
@@ -6049,10 +6049,10 @@
       "status": "degraded",
       "records_ingested": 6,
       "message": "Live unavailable (Curated benchmark feed (TrendForce/DRAMeXchange/SupplyICs): use replay snapshot or CSV import); degraded cleanly to verified replay snapshot",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
-      "run_id": "2daeb5d8b8e7",
+      "run_id": "c92d2af37e2c",
       "connector_name": "telemetry_alt",
       "dimension": 9,
       "compliance_tier": "B",
@@ -6060,7 +6060,7 @@
       "status": "degraded",
       "records_ingested": 7,
       "message": "Live unavailable (Curated alternative telemetry feed (Ancapex/TechInsights/IDC/Counterpoint): using verified snapshot); degraded cleanly to verified replay snapshot",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     }
   ],
   "mops": [
@@ -6075,7 +6075,7 @@
       "yoy_pct": 45.730399518079835,
       "cum_revenue_ntd_k": 8975092122.0,
       "source_mode": "live",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
       "ticker": "2330",
@@ -6088,7 +6088,7 @@
       "yoy_pct": 59.709757600700904,
       "cum_revenue_ntd_k": 4485617293.0,
       "source_mode": "live",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
       "ticker": "3231",
@@ -6101,7 +6101,7 @@
       "yoy_pct": 117.5572069759596,
       "cum_revenue_ntd_k": 3293450843.0,
       "source_mode": "live",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
       "ticker": "2382",
@@ -6114,7 +6114,7 @@
       "yoy_pct": 103.9601585472691,
       "cum_revenue_ntd_k": 3314608702.0,
       "source_mode": "live",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
       "ticker": "6669",
@@ -6127,7 +6127,7 @@
       "yoy_pct": 80.93821997353727,
       "cum_revenue_ntd_k": 1154409844.0,
       "source_mode": "live",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
       "ticker": "3711",
@@ -6140,7 +6140,7 @@
       "yoy_pct": 47.12520138680502,
       "cum_revenue_ntd_k": 697501969.0,
       "source_mode": "live",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
       "ticker": "2376",
@@ -6153,7 +6153,7 @@
       "yoy_pct": 136.72416140195128,
       "cum_revenue_ntd_k": 471018560.0,
       "source_mode": "live",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
       "ticker": "2454",
@@ -6166,7 +6166,7 @@
       "yoy_pct": 5.765176122338701,
       "cum_revenue_ntd_k": 524416565.0,
       "source_mode": "live",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
       "ticker": "2408",
@@ -6179,7 +6179,7 @@
       "yoy_pct": 487.72943534104417,
       "cum_revenue_ntd_k": 311761022.0,
       "source_mode": "live",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
       "ticker": "2344",
@@ -6192,7 +6192,7 @@
       "yoy_pct": 256.9590857564141,
       "cum_revenue_ntd_k": 209787747.0,
       "source_mode": "live",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
       "ticker": "2303",
@@ -6205,7 +6205,7 @@
       "yoy_pct": 18.32619283780295,
       "cum_revenue_ntd_k": 229207213.0,
       "source_mode": "live",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
       "ticker": "3037",
@@ -6218,7 +6218,7 @@
       "yoy_pct": 67.61651572185568,
       "cum_revenue_ntd_k": 151972195.0,
       "source_mode": "live",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
       "ticker": "8046",
@@ -6231,7 +6231,7 @@
       "yoy_pct": 69.67407659622229,
       "cum_revenue_ntd_k": 47419822.0,
       "source_mode": "live",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
       "ticker": "3189",
@@ -6244,7 +6244,7 @@
       "yoy_pct": 49.04840634651238,
       "cum_revenue_ntd_k": 43508524.0,
       "source_mode": "live",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
       "ticker": "6488",
@@ -6257,7 +6257,7 @@
       "yoy_pct": 11.190897518901265,
       "cum_revenue_ntd_k": 48833984.0,
       "source_mode": "live",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
       "ticker": "5347",
@@ -6270,7 +6270,7 @@
       "yoy_pct": 20.527286974286977,
       "cum_revenue_ntd_k": 47189855.0,
       "source_mode": "live",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
       "ticker": "2449",
@@ -6283,7 +6283,7 @@
       "yoy_pct": 29.46967421244095,
       "cum_revenue_ntd_k": 37902157.0,
       "source_mode": "live",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
       "ticker": "5274",
@@ -6296,7 +6296,7 @@
       "yoy_pct": 177.78351108093904,
       "cum_revenue_ntd_k": 13834000.0,
       "source_mode": "live",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     }
   ],
   "sec_facts": [
@@ -6311,7 +6311,7 @@
       "value": 1988.0,
       "unit": "USD_M",
       "source_mode": "live",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
       "cik": "0000006951",
@@ -6324,7 +6324,7 @@
       "value": 6564.0,
       "unit": "USD_M",
       "source_mode": "live",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
       "cik": "0000006951",
@@ -6337,7 +6337,7 @@
       "value": 9115.0,
       "unit": "USD_M",
       "source_mode": "live",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
       "cik": "0000002488",
@@ -6350,7 +6350,7 @@
       "value": 1845.0,
       "unit": "USD_M",
       "source_mode": "live",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
       "cik": "0000002488",
@@ -6363,7 +6363,7 @@
       "value": 11463.0,
       "unit": "USD_M",
       "source_mode": "live",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
       "cik": "0000002488",
@@ -6376,7 +6376,7 @@
       "value": 13377.0,
       "unit": "USD_M",
       "source_mode": "live",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
       "cik": "0001047127",
@@ -6389,7 +6389,7 @@
       "value": 1236.81,
       "unit": "USD_M",
       "source_mode": "live",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
       "cik": "0001047127",
@@ -6402,7 +6402,7 @@
       "value": 603.79,
       "unit": "USD_M",
       "source_mode": "live",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
       "cik": "0001047127",
@@ -6415,7 +6415,7 @@
       "value": 1990.56,
       "unit": "USD_M",
       "source_mode": "live",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
       "cik": "0001730168",
@@ -6428,7 +6428,7 @@
       "value": 1013.0,
       "unit": "USD_M",
       "source_mode": "live",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
       "cik": "0001730168",
@@ -6441,7 +6441,7 @@
       "value": 4523.0,
       "unit": "USD_M",
       "source_mode": "live",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
       "cik": "0001730168",
@@ -6454,7 +6454,7 @@
       "value": 29591.0,
       "unit": "USD_M",
       "source_mode": "live",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
       "cik": "0000050863",
@@ -6467,7 +6467,7 @@
       "value": 10216.0,
       "unit": "USD_M",
       "source_mode": "live",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
       "cik": "0000050863",
@@ -6480,7 +6480,7 @@
       "value": 13068.0,
       "unit": "USD_M",
       "source_mode": "live",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
       "cik": "0000050863",
@@ -6493,7 +6493,7 @@
       "value": 16513.0,
       "unit": "USD_M",
       "source_mode": "live",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
       "cik": "0000319201",
@@ -6506,7 +6506,7 @@
       "value": 194.76,
       "unit": "USD_M",
       "source_mode": "live",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
       "cik": "0000319201",
@@ -6519,7 +6519,7 @@
       "value": 4090.43,
       "unit": "USD_M",
       "source_mode": "live",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
       "cik": "0000319201",
@@ -6532,7 +6532,7 @@
       "value": 4136.02,
       "unit": "USD_M",
       "source_mode": "live",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
       "cik": "0000707549",
@@ -6545,7 +6545,7 @@
       "value": 4550.54,
       "unit": "USD_M",
       "source_mode": "live",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
       "cik": "0000707549",
@@ -6558,7 +6558,7 @@
       "value": 8219.42,
       "unit": "USD_M",
       "source_mode": "live",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
       "cik": "0000723125",
@@ -6571,7 +6571,7 @@
       "value": 30712.0,
       "unit": "USD_M",
       "source_mode": "live",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
       "cik": "0000723125",
@@ -6584,7 +6584,7 @@
       "value": 10372.0,
       "unit": "USD_M",
       "source_mode": "live",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
       "cik": "0000723125",
@@ -6597,7 +6597,7 @@
       "value": 133188.0,
       "unit": "USD_M",
       "source_mode": "live",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
       "cik": "0001045810",
@@ -6610,7 +6610,7 @@
       "value": 372.0,
       "unit": "USD_M",
       "source_mode": "live",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
       "cik": "0001045810",
@@ -6623,7 +6623,7 @@
       "value": 31575.0,
       "unit": "USD_M",
       "source_mode": "live",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
       "cik": "0001045810",
@@ -6636,7 +6636,7 @@
       "value": 96221.0,
       "unit": "USD_M",
       "source_mode": "live",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
       "cik": "0001046179",
@@ -6649,7 +6649,7 @@
       "value": 29155.4,
       "unit": "USD_M",
       "source_mode": "live",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
       "cik": "0001046179",
@@ -6662,7 +6662,7 @@
       "value": 8779.2,
       "unit": "USD_M",
       "source_mode": "live",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
       "cik": "0001046179",
@@ -6675,7 +6675,7 @@
       "value": 88268.0,
       "unit": "USD_M",
       "source_mode": "live",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
       "cik": "0000097476",
@@ -6688,7 +6688,7 @@
       "value": 1653.0,
       "unit": "USD_M",
       "source_mode": "live",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
       "cik": "0000097476",
@@ -6701,7 +6701,7 @@
       "value": 4672.0,
       "unit": "USD_M",
       "source_mode": "live",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
       "cik": "0000097476",
@@ -6714,7 +6714,7 @@
       "value": 6055.0,
       "unit": "USD_M",
       "source_mode": "live",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     }
   ],
   "trade_customs": [
@@ -6727,7 +6727,7 @@
       "yoy_pct": 139.0,
       "notes": "MOTIR Q1 2026 official release; AI server & HBM surge",
       "source_mode": "replay",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
       "reporter": "China_NBS",
@@ -6738,7 +6738,7 @@
       "yoy_pct": 23.1,
       "notes": "NBS 1H26 >1.5B ICs/day; annualized ~585B units (includes OSAT packaged output)",
       "source_mode": "replay",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
       "reporter": "Korea",
@@ -6749,7 +6749,7 @@
       "yoy_pct": 300.0,
       "notes": "Korea Customs Service Nov 1-10 preliminary (quadrupled YoY)",
       "source_mode": "replay",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
       "reporter": "Global",
@@ -6760,7 +6760,7 @@
       "yoy_pct": null,
       "notes": "Global semiconductor exports surpassed oil & gas in value for first time; Korea chip surplus ~$250B",
       "source_mode": "replay",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
       "reporter": "Korea",
@@ -6771,7 +6771,7 @@
       "yoy_pct": 264.9,
       "notes": "MOTIR Dec 1, 2026 release; total Korea exports hit $121.6B/mo and >$1T YTD; exports to Taiwan +149.7% (HBM->CoWoS)",
       "source_mode": "replay",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
       "reporter": "Taiwan",
@@ -6782,7 +6782,7 @@
       "yoy_pct": 59.0,
       "notes": "Taiwan MOF Customs Administration all-time high HS 8541+8542",
       "source_mode": "replay",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
       "reporter": "Korea",
@@ -6793,7 +6793,7 @@
       "yoy_pct": 151.4,
       "notes": "MOTIR March 2026 monthly release",
       "source_mode": "replay",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
       "reporter": "China_NBS",
@@ -6804,7 +6804,7 @@
       "yoy_pct": 10.9,
       "notes": "China National Bureau of Statistics full-year 2025 physical IC output",
       "source_mode": "replay",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     }
   ],
   "logistics": [
@@ -6812,92 +6812,92 @@
       "mode": "air_cargo_adsb",
       "hub_id": "ANC",
       "hub_name": "Anchorage Ted Stevens (跨太平洋全货机中转枢纽)",
-      "as_of_date": "2026-12-08",
-      "active_count": 5,
+      "as_of_date": "2026-12-09",
+      "active_count": 17,
       "freight_index_value": 4.47,
       "freight_index_unit": "USD_PER_KG",
       "congestion_level": "ELEVATED",
       "notes": "OpenSky live airborne aircraft in ANC corridor",
       "source_mode": "live",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
       "mode": "air_cargo_adsb",
       "hub_id": "DFW",
       "hub_name": "Dallas / Houston AI Rack Corridor (鸿海/纬创NVL72组装)",
-      "as_of_date": "2026-12-08",
-      "active_count": 102,
+      "as_of_date": "2026-12-09",
+      "active_count": 77,
       "freight_index_value": 4.47,
       "freight_index_unit": "USD_PER_KG",
       "congestion_level": "CRITICAL",
       "notes": "OpenSky live airborne aircraft in DFW corridor",
       "source_mode": "live",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
       "mode": "air_cargo_adsb",
       "hub_id": "ICN",
       "hub_name": "Seoul Incheon (SK海力士/三星 HBM/DRAM 核心出口)",
-      "as_of_date": "2026-12-08",
-      "active_count": 2,
+      "as_of_date": "2026-12-09",
+      "active_count": 6,
       "freight_index_value": 4.47,
       "freight_index_unit": "USD_PER_KG",
       "congestion_level": "ELEVATED",
       "notes": "OpenSky live airborne aircraft in ICN corridor",
       "source_mode": "live",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
       "mode": "air_cargo_adsb",
       "hub_id": "MEM",
       "hub_name": "Memphis FedEx SuperHub (北美高价值芯片分拨)",
-      "as_of_date": "2026-12-08",
-      "active_count": 19,
+      "as_of_date": "2026-12-09",
+      "active_count": 16,
       "freight_index_value": 4.47,
       "freight_index_unit": "USD_PER_KG",
       "congestion_level": "ELEVATED",
       "notes": "OpenSky live airborne aircraft in MEM corridor",
       "source_mode": "live",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
       "mode": "air_cargo_adsb",
       "hub_id": "PHX",
       "hub_name": "Phoenix Sky Harbor (TSMC Fab 21 Blackwell晶圆往返台湾)",
-      "as_of_date": "2026-12-08",
-      "active_count": 79,
+      "as_of_date": "2026-12-09",
+      "active_count": 86,
       "freight_index_value": 4.47,
       "freight_index_unit": "USD_PER_KG",
       "congestion_level": "CRITICAL",
       "notes": "OpenSky live airborne aircraft in PHX corridor",
       "source_mode": "live",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
       "mode": "air_cargo_adsb",
       "hub_id": "PVG",
       "hub_name": "Shanghai Pudong (长三角封测/光模块/消费电子)",
-      "as_of_date": "2026-12-08",
+      "as_of_date": "2026-12-09",
       "active_count": 0,
       "freight_index_value": 4.47,
       "freight_index_unit": "USD_PER_KG",
       "congestion_level": "ELEVATED",
       "notes": "OpenSky live airborne aircraft in PVG corridor",
       "source_mode": "live",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
       "mode": "air_cargo_adsb",
       "hub_id": "TPE",
       "hub_name": "Taipei Taoyuan (台积电/CoWoS/AI服务器核心出口)",
-      "as_of_date": "2026-12-08",
+      "as_of_date": "2026-12-09",
       "active_count": 2,
       "freight_index_value": 4.47,
       "freight_index_unit": "USD_PER_KG",
       "congestion_level": "ELEVATED",
       "notes": "OpenSky live airborne aircraft in TPE corridor",
       "source_mode": "live",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
       "mode": "maritime_ais",
@@ -6910,7 +6910,7 @@
       "congestion_level": "CRITICAL",
       "notes": "Ongoing Houthi threat forces Cape of Good Hope rerouting (+10-14 days transit); Drewry WCI $4,032/FEU (Nov 26, 2026)",
       "source_mode": "replay",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
       "mode": "maritime_ais",
@@ -6923,7 +6923,7 @@
       "congestion_level": "ELEVATED",
       "notes": "65% of Korea helium previously arrived from Qatar; shifted sourcing toward US & Australia",
       "source_mode": "replay",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
       "mode": "maritime_ais",
@@ -6936,7 +6936,7 @@
       "congestion_level": "HIGH",
       "notes": "Mar 2026 blockade stranded ~200 liquid helium ISO tanks (35% global He); Ras Laffan restarted Jun 2026 under elevated insurance",
       "source_mode": "replay",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
       "mode": "maritime_ais",
@@ -6949,7 +6949,7 @@
       "congestion_level": "LOW",
       "notes": "ASML sea-air heavy lithography modules & Wacker Burghausen EG-polysilicon exports",
       "source_mode": "replay",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
       "mode": "maritime_ais",
@@ -6962,7 +6962,7 @@
       "congestion_level": "ELEVATED",
       "notes": "Primary maritime gateway for bulk polysilicon, wet chemicals, specialty gases and fab cleanroom modules",
       "source_mode": "replay",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     }
   ],
   "satellite": [
@@ -6972,14 +6972,14 @@
       "operator": "CXMT",
       "region": "China",
       "node": "DDR5/LPDDR5/HBM3",
-      "as_of_date": "2026-12-08",
-      "scenes_last_30d": 15,
-      "latest_scene_datetime": "2026-12-06T03:01:41.024000Z",
-      "cloud_cover_pct": 99.9,
+      "as_of_date": "2026-12-09",
+      "scenes_last_30d": 16,
+      "latest_scene_datetime": "2026-12-09T03:01:19.024000Z",
+      "cloud_cover_pct": 100.0,
       "thermal_anomalies": 0,
       "construction_phase": "Active Optical Monitoring",
       "source_mode": "live",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
       "fab_id": "smic_lingang",
@@ -6987,14 +6987,14 @@
       "operator": "SMIC",
       "region": "China",
       "node": "28nm/Mature",
-      "as_of_date": "2026-12-08",
-      "scenes_last_30d": 16,
+      "as_of_date": "2026-12-09",
+      "scenes_last_30d": 15,
       "latest_scene_datetime": "2026-12-08T02:41:11.025000Z",
       "cloud_cover_pct": 100.0,
       "thermal_anomalies": 0,
       "construction_phase": "Active Optical Monitoring",
       "source_mode": "live",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
       "fab_id": "ymtc_wuhan",
@@ -7002,14 +7002,14 @@
       "operator": "YMTC",
       "region": "China",
       "node": "232L+ 3D NAND",
-      "as_of_date": "2026-12-08",
-      "scenes_last_30d": 8,
-      "latest_scene_datetime": "2026-12-06T03:01:41.024000Z",
-      "cloud_cover_pct": 58.0,
+      "as_of_date": "2026-12-09",
+      "scenes_last_30d": 9,
+      "latest_scene_datetime": "2026-12-09T03:01:19.024000Z",
+      "cloud_cover_pct": 100.0,
       "thermal_anomalies": 0,
       "construction_phase": "Active Optical Monitoring",
       "source_mode": "live",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
       "fab_id": "samsung_pyeongtaek",
@@ -7017,14 +7017,14 @@
       "operator": "Samsung",
       "region": "Korea",
       "node": "DRAM/HBM4/NAND",
-      "as_of_date": "2026-12-08",
+      "as_of_date": "2026-12-09",
       "scenes_last_30d": 14,
       "latest_scene_datetime": "2026-12-07T02:20:59.024000Z",
       "cloud_cover_pct": 100.0,
       "thermal_anomalies": 0,
       "construction_phase": "Active Optical Monitoring",
       "source_mode": "live",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
       "fab_id": "skhynix_cheongju_m15x",
@@ -7032,14 +7032,14 @@
       "operator": "SK hynix",
       "region": "Korea",
       "node": "1b/HBM4",
-      "as_of_date": "2026-12-08",
+      "as_of_date": "2026-12-09",
       "scenes_last_30d": 7,
       "latest_scene_datetime": "2026-12-07T02:20:59.024000Z",
       "cloud_cover_pct": 100.0,
       "thermal_anomalies": 0,
       "construction_phase": "Active Optical Monitoring",
       "source_mode": "live",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
       "fab_id": "qatar_ras_laffan",
@@ -7047,14 +7047,14 @@
       "operator": "QatarEnergy",
       "region": "Middle East",
       "node": "35% Global He",
-      "as_of_date": "2026-12-08",
-      "scenes_last_30d": 6,
-      "latest_scene_datetime": "2026-12-04T07:12:59.024000Z",
-      "cloud_cover_pct": 90.1,
+      "as_of_date": "2026-12-09",
+      "scenes_last_30d": 7,
+      "latest_scene_datetime": "2026-12-09T07:13:01.025000Z",
+      "cloud_cover_pct": 99.9,
       "thermal_anomalies": 0,
       "construction_phase": "Active Optical Monitoring",
       "source_mode": "live",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
       "fab_id": "tsmc_baoshan_f20",
@@ -7062,14 +7062,14 @@
       "operator": "TSMC",
       "region": "Taiwan",
       "node": "2nm/A16",
-      "as_of_date": "2026-12-08",
+      "as_of_date": "2026-12-09",
       "scenes_last_30d": 20,
       "latest_scene_datetime": "2026-12-07T02:31:21.024000Z",
       "cloud_cover_pct": 95.8,
       "thermal_anomalies": 0,
       "construction_phase": "Active Optical Monitoring",
       "source_mode": "live",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
       "fab_id": "tsmc_chiayi_ap7",
@@ -7077,14 +7077,14 @@
       "operator": "TSMC",
       "region": "Taiwan",
       "node": "CoWoS-L",
-      "as_of_date": "2026-12-08",
+      "as_of_date": "2026-12-09",
       "scenes_last_30d": 20,
       "latest_scene_datetime": "2026-12-07T02:31:21.024000Z",
       "cloud_cover_pct": 85.1,
       "thermal_anomalies": 0,
       "construction_phase": "Active Optical Monitoring",
       "source_mode": "live",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
       "fab_id": "tsmc_kaohsiung_f22",
@@ -7092,14 +7092,14 @@
       "operator": "TSMC",
       "region": "Taiwan",
       "node": "2nm",
-      "as_of_date": "2026-12-08",
+      "as_of_date": "2026-12-09",
       "scenes_last_30d": 16,
       "latest_scene_datetime": "2026-12-07T02:31:21.024000Z",
       "cloud_cover_pct": 37.4,
       "thermal_anomalies": 0,
       "construction_phase": "Active Optical Monitoring",
       "source_mode": "live",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
       "fab_id": "micron_boise_id1",
@@ -7107,14 +7107,14 @@
       "operator": "Micron",
       "region": "USA",
       "node": "1-gamma",
-      "as_of_date": "2026-12-08",
-      "scenes_last_30d": 14,
-      "latest_scene_datetime": "2026-12-06T18:47:51.024000Z",
-      "cloud_cover_pct": 0.7,
+      "as_of_date": "2026-12-09",
+      "scenes_last_30d": 15,
+      "latest_scene_datetime": "2026-12-08T18:48:11.024000Z",
+      "cloud_cover_pct": 97.9,
       "thermal_anomalies": 0,
       "construction_phase": "Active Optical Monitoring",
       "source_mode": "live",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
       "fab_id": "samsung_taylor",
@@ -7122,14 +7122,14 @@
       "operator": "Samsung",
       "region": "USA",
       "node": "SF2/SF4",
-      "as_of_date": "2026-12-08",
-      "scenes_last_30d": 15,
+      "as_of_date": "2026-12-09",
+      "scenes_last_30d": 14,
       "latest_scene_datetime": "2026-12-06T17:07:11.025000Z",
       "cloud_cover_pct": 3.9,
       "thermal_anomalies": 0,
       "construction_phase": "Active Optical Monitoring",
       "source_mode": "live",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     },
     {
       "fab_id": "tsmc_phoenix_f21",
@@ -7137,14 +7137,14 @@
       "operator": "TSMC",
       "region": "USA",
       "node": "N4/N3/N2",
-      "as_of_date": "2026-12-08",
+      "as_of_date": "2026-12-09",
       "scenes_last_30d": 6,
       "latest_scene_datetime": "2026-12-07T18:17:41.025000Z",
       "cloud_cover_pct": 0.0,
       "thermal_anomalies": 0,
       "construction_phase": "Active Optical Monitoring",
       "source_mode": "live",
-      "fetched_at": "2026-12-08T17:35:51+00:00"
+      "fetched_at": "2026-12-09T19:54:29+00:00"
     }
   ],
   "indicators": [
@@ -7160,7 +7160,7 @@
       "status": "TIGHT",
       "details_json": "{\"n3_range_mw\": \"350-500\", \"n2_a16_target_mw\": 700, \"us_interconnection_queue_yrs\": \"2-4\"}",
       "source_mode": "replay",
-      "fetched_at": "2026-12-08T17:35:51+00:00",
+      "fetched_at": "2026-12-09T19:54:29+00:00",
       "details": {
         "n3_range_mw": "350-500",
         "n2_a16_target_mw": 700,
@@ -7179,7 +7179,7 @@
       "status": "TIGHT",
       "details_json": "{\"share_of_taiwan_grid_pct\": 17.0, \"forecast_2035_twh\": 110.0, \"forecast_2035_share_pct\": 30.0, \"source\": \"Taipower internal assessment (2026)\"}",
       "source_mode": "replay",
-      "fetched_at": "2026-12-08T17:35:51+00:00",
+      "fetched_at": "2026-12-09T19:54:29+00:00",
       "details": {
         "share_of_taiwan_grid_pct": 17.0,
         "forecast_2035_twh": 110.0,
@@ -7199,7 +7199,7 @@
       "status": "TIGHT",
       "details_json": "{\"three_fab_plan_mgd\": 17.0, \"reclamation_priority\": \"High\"}",
       "source_mode": "replay",
-      "fetched_at": "2026-12-08T17:35:51+00:00",
+      "fetched_at": "2026-12-09T19:54:29+00:00",
       "details": {
         "three_fab_plan_mgd": 17.0,
         "reclamation_priority": "High"
@@ -7217,7 +7217,7 @@
       "status": "TIGHT",
       "details_json": "{\"organo_q1_orders_yoy_pct\": 85.0, \"veolia_us_sg_contracts\": \"$550M + €243M\"}",
       "source_mode": "replay",
-      "fetched_at": "2026-12-08T17:35:51+00:00",
+      "fetched_at": "2026-12-09T19:54:29+00:00",
       "details": {
         "organo_q1_orders_yoy_pct": 85.0,
         "veolia_us_sg_contracts": "$550M + €243M"
@@ -7235,7 +7235,7 @@
       "status": "CRITICAL",
       "details_json": "{\"counterpoint_2027_gap_pct\": 20.0, \"goldman_gap_path\": \"14% (late 26) -> 34% (27) -> 51% (28)\", \"ai_chip_abf_multiplier\": 10.5}",
       "source_mode": "replay",
-      "fetched_at": "2026-12-08T17:35:51+00:00",
+      "fetched_at": "2026-12-09T19:54:29+00:00",
       "details": {
         "counterpoint_2027_gap_pct": 20.0,
         "goldman_gap_path": "14% (late 26) -> 34% (27) -> 51% (28)",
@@ -7254,7 +7254,7 @@
       "status": "CRITICAL",
       "details_json": "{\"forecast_2027_usd_t\": 13000.0, \"refined_supply_growth_2026_pct\": 0.4, \"critical_mineral_restrictions_9m26\": 147}",
       "source_mode": "replay",
-      "fetched_at": "2026-12-08T17:35:51+00:00",
+      "fetched_at": "2026-12-09T19:54:29+00:00",
       "details": {
         "forecast_2027_usd_t": 13000.0,
         "refined_supply_growth_2026_pct": 0.4,
@@ -7273,7 +7273,7 @@
       "status": "TIGHT",
       "details_json": "{\"utilization_pct\": 95, \"gaa_intensity_premium_pct\": 8, \"new_capacity\": \"Hemlock +10k MT (2027), Wacker Burghausen +50%, Tokuyama Vietnam (Aug 2026)\"}",
       "source_mode": "replay",
-      "fetched_at": "2026-12-08T17:35:51+00:00",
+      "fetched_at": "2026-12-09T19:54:29+00:00",
       "details": {
         "utilization_pct": 95,
         "gaa_intensity_premium_pct": 8,
@@ -7292,7 +7292,7 @@
       "status": "TIGHT",
       "details_json": "{\"window_start\": \"2026-11-28\", \"window_end\": \"2027-01-27\", \"china_primary_gallium_share_pct\": 99.0}",
       "source_mode": "replay",
-      "fetched_at": "2026-12-08T17:35:51+00:00",
+      "fetched_at": "2026-12-09T19:54:29+00:00",
       "details": {
         "window_start": "2026-11-28",
         "window_end": "2027-01-27",
@@ -7311,7 +7311,7 @@
       "status": "CRITICAL",
       "details_json": "{\"korea_import_dep_pct\": 65.0, \"taiwan_gcc_dep_pct\": 69.0, \"boil_off_window_days\": 45, \"iso_tanks_stranded_mar26\": 200}",
       "source_mode": "replay",
-      "fetched_at": "2026-12-08T17:35:51+00:00",
+      "fetched_at": "2026-12-09T19:54:29+00:00",
       "details": {
         "korea_import_dep_pct": 65.0,
         "taiwan_gcc_dep_pct": 69.0,
@@ -7331,7 +7331,7 @@
       "status": "TIGHT",
       "details_json": "{\"q1_2026\": 3275, \"q2_2026\": 3573, \"q3_2026\": 3757, \"forecast_2029\": 17034, \"top5_300mm_share_pct\": 80}",
       "source_mode": "replay",
-      "fetched_at": "2026-12-08T17:35:51+00:00",
+      "fetched_at": "2026-12-09T19:54:29+00:00",
       "details": {
         "q1_2026": 3275,
         "q2_2026": 3573,
@@ -7352,7 +7352,7 @@
       "status": "CRITICAL",
       "details_json": "{\"hbm_2027_sold_out\": true, \"dram_2027_rev_usd_b\": 1150.0, \"potential_reversal\": \"1Q28 base / 4Q27 bear\"}",
       "source_mode": "replay",
-      "fetched_at": "2026-12-08T17:35:51+00:00",
+      "fetched_at": "2026-12-09T19:54:29+00:00",
       "details": {
         "hbm_2027_sold_out": true,
         "dram_2027_rev_usd_b": 1150.0,
@@ -7371,7 +7371,7 @@
       "status": "TIGHT",
       "details_json": "{\"source\": \"TrendForce Nov 30, 2026: consumer down but AI shortage widens\"}",
       "source_mode": "replay",
-      "fetched_at": "2026-12-08T17:35:51+00:00",
+      "fetched_at": "2026-12-09T19:54:29+00:00",
       "details": {
         "source": "TrendForce Nov 30, 2026: consumer down but AI shortage widens"
       }
@@ -7388,7 +7388,7 @@
       "status": "REVERSAL",
       "details_json": "{\"contract_1q27_est_pct\": -5.0, \"bit_supply_2027_pct\": 27.5, \"trigger\": \"Chinese CSP eSSD order cuts + YMTC expansion + consumer cuts\"}",
       "source_mode": "replay",
-      "fetched_at": "2026-12-08T17:35:51+00:00",
+      "fetched_at": "2026-12-09T19:54:29+00:00",
       "details": {
         "contract_1q27_est_pct": -5.0,
         "bit_supply_2027_pct": 27.5,
@@ -7407,7 +7407,7 @@
       "status": "TIGHT",
       "details_json": "{\"latest_effective_date\": \"2027-01-01\", \"peers_raising\": [\"TI\", \"Infineon\", \"STMicro\", \"Renesas\"]}",
       "source_mode": "replay",
-      "fetched_at": "2026-12-08T17:35:51+00:00",
+      "fetched_at": "2026-12-09T19:54:29+00:00",
       "details": {
         "latest_effective_date": "2027-01-01",
         "peers_raising": [
@@ -7430,7 +7430,7 @@
       "status": "TIGHT",
       "details_json": "{\"n2_n3_wafer_hike_jan27_pct\": \"3-6%\", \"skips_equipment_renegotiation\": true}",
       "source_mode": "replay",
-      "fetched_at": "2026-12-08T17:35:51+00:00",
+      "fetched_at": "2026-12-09T19:54:29+00:00",
       "details": {
         "n2_n3_wafer_hike_jan27_pct": "3-6%",
         "skips_equipment_renegotiation": true
@@ -7448,7 +7448,7 @@
       "status": "TIGHT",
       "details_json": "{\"q3_2026_util_pct\": 92.0, \"q3_2026_shipments_k_12eq\": 1212}",
       "source_mode": "replay",
-      "fetched_at": "2026-12-08T17:35:51+00:00",
+      "fetched_at": "2026-12-09T19:54:29+00:00",
       "details": {
         "q3_2026_util_pct": 92.0,
         "q3_2026_shipments_k_12eq": 1212
@@ -7466,7 +7466,7 @@
       "status": "TIGHT",
       "details_json": "{\"y2026_growth_pct\": 32.2, \"ai_server_rev_2026_b\": 479.0, \"ai_server_rev_2027_b\": 920.0, \"vr200_rack_memory\": \"20.7TB HBM4 + 54TB LPDDR5X\"}",
       "source_mode": "replay",
-      "fetched_at": "2026-12-08T17:35:51+00:00",
+      "fetched_at": "2026-12-09T19:54:29+00:00",
       "details": {
         "y2026_growth_pct": 32.2,
         "ai_server_rev_2026_b": 479.0,
@@ -7486,7 +7486,7 @@
       "status": "CRITICAL",
       "details_json": "{\"blackwell_vs_hopper_x\": 4.0, \"advantest_q2_rev_yoy_pct\": 82.0, \"advantest_opm_pct\": 55.9, \"nvidia_kyec_advance_usd_b\": 1.1}",
       "source_mode": "replay",
-      "fetched_at": "2026-12-08T17:35:51+00:00",
+      "fetched_at": "2026-12-09T19:54:29+00:00",
       "details": {
         "blackwell_vs_hopper_x": 4.0,
         "advantest_q2_rev_yoy_pct": 82.0,
@@ -7506,7 +7506,7 @@
       "status": "CRITICAL",
       "details_json": "{\"forecast_2027_b\": 1530.0, \"yoy_2027_pct\": 60.0, \"source\": \"TrendForce Oct 14, 2026\"}",
       "source_mode": "replay",
-      "fetched_at": "2026-12-08T17:35:51+00:00",
+      "fetched_at": "2026-12-09T19:54:29+00:00",
       "details": {
         "forecast_2027_b": 1530.0,
         "yoy_2027_pct": 60.0,
@@ -7525,7 +7525,7 @@
       "status": "TIGHT",
       "details_json": "{\"optics_800g_2026_m\": 60.0, \"optics_1600g_2026_m\": 20.0, \"optics_1600g_2027_demand_m\": 100.0, \"optics_1600g_2027_supply_cap_m\": 50.0}",
       "source_mode": "replay",
-      "fetched_at": "2026-12-08T17:35:51+00:00",
+      "fetched_at": "2026-12-09T19:54:29+00:00",
       "details": {
         "optics_800g_2026_m": 60.0,
         "optics_1600g_2026_m": 20.0,
@@ -7545,7 +7545,7 @@
       "status": "NORMAL",
       "details_json": "{\"nodes\": \"SMIC N+3 on N+2 3D hybrid bond\", \"density_gain_pct\": 53.5, \"source\": \"Geekerwan / TechInsights teardown Oct 2026\"}",
       "source_mode": "replay",
-      "fetched_at": "2026-12-08T17:35:51+00:00",
+      "fetched_at": "2026-12-09T19:54:29+00:00",
       "details": {
         "nodes": "SMIC N+3 on N+2 3D hybrid bond",
         "density_gain_pct": 53.5,
@@ -7564,7 +7564,7 @@
       "status": "REVERSAL",
       "details_json": "{\"idc_q3_units_m\": 62.7, \"gartner_q3_yoy_pct\": -22.4, \"cause\": \"5x YoY DRAM contract inflation\"}",
       "source_mode": "replay",
-      "fetched_at": "2026-12-08T17:35:51+00:00",
+      "fetched_at": "2026-12-09T19:54:29+00:00",
       "details": {
         "idc_q3_units_m": 62.7,
         "gartner_q3_yoy_pct": -22.4,
@@ -7583,7 +7583,7 @@
       "status": "REVERSAL",
       "details_json": "{\"q3_2026_units_m\": 258.1, \"fy26_est_yoy_pct\": -14.0, \"fy27_est_yoy_pct\": -6.0, \"oppo_pct\": -36.0, \"vivo_pct\": -31.2, \"xiaomi_pct\": -29.2, \"apple_pct\": -1.0}",
       "source_mode": "replay",
-      "fetched_at": "2026-12-08T17:35:51+00:00",
+      "fetched_at": "2026-12-09T19:54:29+00:00",
       "details": {
         "q3_2026_units_m": 258.1,
         "fy26_est_yoy_pct": -14.0,
