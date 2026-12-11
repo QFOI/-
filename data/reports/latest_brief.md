@@ -24,9 +24,9 @@
 - **[WARNING] `LOGISTICS_CHOKEPOINT_STRESS` — 核心海空货运枢纽处于临界拥堵（DFW, PHX, bab_el_mandeb）**
   - 指标：`3 CRITICAL hubs (DFW, PHX, bab_el_mandeb)` | 规则：`any(hub.congestion_level == 'CRITICAL')`
   - 研判：检测到 3 个半导体核心运输节点处于 CRITICAL 级负荷（DFW, PHX, bab_el_mandeb）：TPE/ICN 赴美全货机满载推高 Drewry 空运至 $4.47/kg（亚欧 +15%），红海绕行与霍尔木兹液氦溢价仍存。
-- **[WATCH] `MOPS_ODM_FOUNDRY_SPREAD` — 台股 MOPS AI 服务器 ODM 营收增速显著领跑代工（机柜放量验证）**
-  - 指标：`ODM Avg +97.0% vs TSMC +59.7%` | 规则：`|odm_avg_yoy - tsmc_yoy| >= 25 pct`
-  - 研判：台湾五大 AI 服务器 ODM 最新月营收平均同比 +97.0%，高于 TSMC 单月同比 +59.7% （剪刀差 +37.3 pct），印证整机柜（GB300/VR200）高单价交付正加速变现，需持续跟踪存货周转。
+- **[OK] `MOPS_ODM_FOUNDRY_SPREAD` — 台股 MOPS AI 服务器 ODM 营收增速显著领跑代工（机柜放量验证）**
+  - 指标：`ODM Avg +84.6% vs TSMC +63.5%` | 规则：`|odm_avg_yoy - tsmc_yoy| >= 25 pct`
+  - 研判：台湾五大 AI 服务器 ODM 最新月营收平均同比 +84.6%，高于 TSMC 单月同比 +63.5% （剪刀差 +21.1 pct），印证整机柜（GB300/VR200）高单价交付正加速变现，需持续跟踪存货周转。
 
 ## 3. 10 维 OSINT 连接器运行状态
 | 维度 | 连接器 | 合规级别 | 模式 | 状态 | 入库条数 | 说明 |
