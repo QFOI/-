@@ -35,7 +35,7 @@
 | D2 | `maritime_ais` | A | replay | degraded | 5 | Live unavailable (AISSTREAM_API_KEY not configured); degraded cleanly to verified replay snapshot |
 | D3 | `air_cargo_adsb` | A | live | ok | 7 | Live ingestion succeeded (7 records) |
 | D4 | `customs_trade` | B | replay | degraded | 8 | Live unavailable (UN Comtrade public preview returned no HS 8542 records); degraded cleanly to verified replay snapshot |
-| D5 | `twse_mops` | S | live | ok | 18 | Live ingestion succeeded (18 records) |
+| D5 | `twse_mops` | S | live | ok | 15 | Live ingestion succeeded (15 records) |
 | D6 | `power_water` | B | replay | degraded | 4 | Live unavailable (Request failed for https://www.taipower.com.tw/d006/loadGraph/loadGraph/data/loadpara.json: Expecting value: line 1 column 1 (char 0)); degraded cleanly to verified replay snapshot |
 | D7 | `sec_edgar` | S | live | ok | 32 | Live ingestion succeeded (32 records) |
 | D8 | `commodities_materials` | A | replay | degraded | 6 | Live unavailable (FRED_API_KEY not configured); degraded cleanly to verified replay snapshot |
